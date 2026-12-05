@@ -24,7 +24,16 @@
   background-color:transparent !important;
 }
 @media(max-width:700px){
-  .npgw-championship-progress .npgw-progress-table { font-size:14px; }
+  .npgw-embed .npgw-tile-content.npgw-championship-progress { overflow-x:visible; }
+  .npgw-championship-progress .npgw-progress-table {
+    width:100%; min-width:0; table-layout:fixed; font-size:11px;
+  }
   .npgw-championship-progress .npgw-progress-table th,
-  .npgw-championship-progress .npgw-progress-table td { padding:10px 8px; }
+  .npgw-championship-progress .npgw-progress-table td {
+    padding:7px 4px; box-sizing:border-box; white-space:normal;
+    overflow-wrap:anywhere; line-height:1.4; font-size:11px;
+  }
+  .npgw-championship-progress .npgw-progress-table thead th:first-child { width:40%; }
+  .npgw-championship-progress .npgw-progress-table thead th:not(:first-child) { width:20%; }
+  .npgw-championship-progress .npgw-progress-table tbody th { font-size:12px; }
 }

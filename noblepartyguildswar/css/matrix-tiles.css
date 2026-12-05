@@ -67,3 +67,26 @@
 @media (max-width: 720px) {
   .npgw-player-relations { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Una riga per conteggio CON/CONTRO, con nomi e face che vanno a capo. */
+.npgw-embed .npgw-matrix-grouped-list { grid-template-columns: minmax(0,1fr); }
+.npgw-embed .npgw-matrix-group-row {
+  display: grid; grid-template-columns: 44px minmax(0,1fr);
+  gap: 10px; align-items: start;
+}
+.npgw-matrix-group-count {
+  min-width: 0; padding-top: 3px; text-align: center;
+  font-size: 20px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.npgw-matrix-group-people { margin-bottom: 8px; line-height: 2; overflow-wrap: anywhere; }
+.npgw-matrix-group-person {
+  display: inline-flex; align-items: center; gap: 5px;
+  max-width: 100%; vertical-align: middle;
+}
+.npgw-matrix-group-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+.npgw-matrix-group-comma { white-space: pre-wrap; }
+@media (max-width: 600px) {
+  .npgw-embed .npgw-matrix-group-row { grid-template-columns: 34px minmax(0,1fr); gap: 7px; padding: 9px; }
+  .npgw-embed .npgw-matrix-group-person .npgw-matrix-icon { width: 24px; height: 24px; }
+  .npgw-matrix-group-count { font-size: 18px; }
+}

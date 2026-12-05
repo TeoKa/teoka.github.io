@@ -36,8 +36,8 @@ export function renderChampionshipProgressTile(container,snapshot) {
   const table=document.createElement('table');table.className='npgw-progress-table';
   const thead=document.createElement('thead');const header=document.createElement('tr');
   for (const [it,en] of [
-    ['Voce','Item'],['Campagna e Side Quest','Campaign and Side Quests'],
-    ['Campagna','Campaign'],['Side Quest','Side Quests']
+    ['Voce','Item'],['Tutte','All'],
+    ['Ufficiali','Official'],['Side Quest','Side Quests']
   ]) {const th=document.createElement('th');th.append(lang(it,en));header.append(th);}
   thead.append(header);table.append(thead);
   const tbody=document.createElement('tbody');

@@ -1,5 +1,5 @@
 import { getNpgwSnapshot } from './tiles-loader.js';
-import { GUILD_IMAGES } from './tiles-config.js';
+import { COLORS, GUILD_IMAGES } from './tiles-config.js';
 import { warScoresUrl } from './war-story-links.js';
 
 const element = (tag, className, text) => {
@@ -44,8 +44,9 @@ export function storyDestination(story){
   return story.scope + '.html?' + query + '#npgw-story-index';
 }
 
-export function renderLatestWar(host, snapshot){
+export function renderLatestWar(host, snapshot, actionHost = host){
   host.replaceChildren(localized('h2', 'Ultima Guerra', 'Latest War'));
+  if(actionHost !== host) actionHost.replaceChildren();
   const war = latestWar(snapshot);
   if(!war){
     host.append(localized('p', 'Nessuna Guerra disputata.', 'No Wars played yet.'));
@@ -54,10 +55,10 @@ export function renderLatestWar(host, snapshot){
   host.append(element('h3', '', war.chapter));
   const game = [...war.games].sort((a, b) => dateStamp(b.date) - dateStamp(a.date))[0];
   host.append(element('p', '', game.date || ''));
-  const matchup = element('div', 'npgw-home-war-armies');
+  const matchup = element('div', 'npgw-home-war-armies npgw-campaign-versus');
   war.armies.forEach((army, index) => {
-    if(index) matchup.append(element('strong', 'npgw-home-war-score', war.score.join(' – ')));
-    const group = element('div', 'npgw-home-war-army');
+    if(index) matchup.append(element('span', 'npgw-campaign-vs', 'VS'));
+    const group = element('div', 'npgw-home-war-army npgw-campaign-army');
     for(const guild of army){
       const badge = element('span', 'npgw-home-war-guild');
       badge.title = guild;
@@ -65,14 +66,19 @@ export function renderLatestWar(host, snapshot){
       image.src = GUILD_IMAGES[guild];
       image.alt = '';
       image.addEventListener('error', () => image.remove());
-      badge.append(image, element('span', 'npgw-home-war-guild-name', guild));
+      const name = element('span', 'npgw-home-war-guild-name', guild);
+      name.style.color = COLORS[guild] || 'inherit';
+      badge.append(image, name);
       group.append(badge);
     }
     matchup.append(group);
   });
   const link = localized('a', 'Tabellino', 'War results', 'npgw-home-action');
   link.href = warScoresUrl(war.chapter);
-  host.append(matchup, link);
+  const result = element('div', 'npgw-campaign-slot-result');
+  result.append(element('strong', 'npgw-home-war-score npgw-campaign-score', war.score.join(' – ')));
+  host.append(matchup, result);
+  actionHost.append(link);
 }
 
 export function renderRelatedStories(host, stories, latest){
@@ -98,7 +104,7 @@ export async function mountHomeHighlights(root = document){
   const warTask = async () => {
     if(!warHost) return;
     try {
-      renderLatestWar(warHost, await getNpgwSnapshot());
+      renderLatestWar(warHost, await getNpgwSnapshot(), root.querySelector('[data-npgw-home-war-action]') || warHost);
     } catch {
       warHost.replaceChildren(localized('h2', 'Ultima Guerra', 'Latest War'),
         localized('p', 'Risultati non disponibili.', 'Results unavailable.'));

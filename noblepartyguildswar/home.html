@@ -44,18 +44,16 @@
     <div class="mobile-nav ">
         <p class="toggle-nav">&#10094;</p>
     </div>
-    <nav>
-<ul>
+    <nav><ul>
 <li class="nav-brand"><a href="#home" aria-label="BOXALMATCH"><img class="nav-mark" src="../img/icons/mark.png" alt="" aria-hidden="true" width="256" height="256" decoding="async"><img class="nav-word" src="../img/icons/wordmark.webp" alt="BOXALMATCH"></a></li><li class="nav-up"><a href="#home"><span class="nav-home-ic" aria-hidden="true">&#8249;</span><span lang="it">Home</span><span lang="en">Home</span></a></li>
-<li class="active"><a href="#home"><span lang="it">Benvenuti</span><span lang="en">Welcome</span></a></li>
 <li><a href="#notizie"><span lang="it">Novità</span><span lang="en">News</span></a></li>
-<li><a href="#partecipanti"><span lang="it">Partecipanti</span><span lang="en">Participants</span></a></li>
-<li><a href="#gilde"><span lang="it">Gilde</span><span lang="en">Guilds</span></a></li>
+<li><a href="#info"><span lang="it">Info</span><span lang="en">Info</span></a></li>
 <li><a href="#benvenuti"><span lang="it">Campionato</span><span lang="en">Championship</span></a></li>
+<li><a href="#gilde"><span lang="it">Gilde</span><span lang="en">Guilds</span></a></li>
+<li><a href="#partecipanti"><span lang="it">Partecipanti</span><span lang="en">Participants</span></a></li>
 <li><a href="#game-on"><span lang="it">Esplora</span><span lang="en">Explore</span></a></li>
 <li class="lang-toggle"><button type="button" data-set="it" class="on">IT</button><button type="button" data-set="en">EN</button></li>
-</ul>
-</nav>
+</ul></nav>
 
 </header>
 <main>
@@ -72,33 +70,6 @@
 		</article>
 	</section>
 
-    
-<section id="benvenuti" class="container">
-  <h1 class="highlight"><span lang="it">Scopri il Campionato</span><span lang="en">Discover the Championship</span></h1>
-  <article class="season npgw-home-intro"><p>
-    <span lang="it"><i>Noble Party Guilds War</i> è un campionato di Halo Infinite in cui i giocatori si uniscono a una delle otto Gilde per ogni Guerra. Le alleanze cambiano, le rivalità crescono e ogni partita contribuisce alle classifiche.</span>
-    <span lang="en"><i>Noble Party Guilds War</i> is a Halo Infinite championship where players join one of eight Guilds in each War. Alliances shift, rivalries grow and every match contributes to the rankings.</span>
-  </p><div data-npgw-tile="home-overview" id="campionato-in-breve"></div></article>
-</section>
-<section id="partecipanti" class="container">
-  <h1 class="highlight"><span lang="it">Partecipanti</span><span lang="en">Participants</span></h1>
-  <article class="season"><p>
-  <span lang="it">Non ci sono scadenze per unirsi al Campionato: nuovi giocatori possono entrare come Leaders o Mercenari.</span>
-  <span lang="en">There is no deadline to join the Championship: new players may join as Leaders or Mercenaries.</span>
-  </p><div data-npgw-tile="participants" id="partecipanti-npgw"></div></article>
-</section>
-<section id="gilde" class="container">
-  <h1 class="highlight"><span lang="it">Le Otto Gilde</span><span lang="en">The Eight Guilds</span></h1>
-  <article class="season"><p><span lang="it">Scopri le Gilde, le loro campagne e i Paladini.</span><span lang="en">Explore the Guilds, their campaigns and their Paladins.</span></p>
-  <div class="npgw-home-guild-grid"><a class="npgw-home-guild" style="--guild-color:#b88be5" href="ade.html"><img src="img/icons/ade.png" alt="" loading="lazy">Ade</a>
-<a class="npgw-home-guild" style="--guild-color:#77a9fa" href="aquila.html"><img src="img/icons/aquila.png" alt="" loading="lazy">Aquila</a>
-<a class="npgw-home-guild" style="--guild-color:#b88c63" href="bastione.html"><img src="img/icons/bastione.png" alt="" loading="lazy">Bastione</a>
-<a class="npgw-home-guild" style="--guild-color:#a5af53" href="cobra.html"><img src="img/icons/cobra.png" alt="" loading="lazy">Cobra</a>
-<a class="npgw-home-guild" style="--guild-color:#fa747b" href="pericolo.html"><img src="img/icons/pericolo.png" alt="" loading="lazy">Pericolo</a>
-<a class="npgw-home-guild" style="--guild-color:#f59a43" href="sciabola.html"><img src="img/icons/sciabola.png" alt="" loading="lazy">Sciabola</a>
-<a class="npgw-home-guild" style="--guild-color:#6bd3e3" href="valchiria.html"><img src="img/icons/valchiria.png" alt="" loading="lazy">Valchiria</a>
-<a class="npgw-home-guild" style="--guild-color:#e7c349" href="valore.html"><img src="img/icons/valore.png" alt="" loading="lazy">Valore</a></div></article>
-</section>
 <section id="notizie" class="container">
 		<h1 class="highlight"><span lang="it">In Evidenza</span><span lang="en">Highlights</span></h1>
 
@@ -116,12 +87,13 @@
 					</span>
 				</p>
 
-            <div class="npgw-home-highlights">
-  <article class="npgw-home-latest-war" data-npgw-home-latest-war aria-busy="true">
+            <div class="npgw-home-highlights npgw-embed">
+  <article class="npgw-home-latest-war npgw-campaign-war" data-npgw-home-latest-war aria-busy="true">
     <h2><span lang="it">Ultima Guerra</span><span lang="en">Latest War</span></h2>
     <p><span lang="it">Caricamento…</span><span lang="en">Loading…</span></p>
   </article>
   <div class="npgw-home-shortcuts">
+    <span class="npgw-home-war-action" data-npgw-home-war-action></span>
     <a class="npgw-home-action" href="chronicles.html" data-npgw-home-latest-story>
       <span lang="it">Ultimo racconto</span><span lang="en">Latest story</span>
     </a>
@@ -219,10 +191,59 @@
 		</article>
 	</section>
 
-	
+<section id="info" class="container">
+  <h2 class="highlight">Info</h2>
+  <article class="season">
+    <p>
+      <span lang="it">Sei pronto per questa avventura? <i>Noble Party Guilds War</i> è un campionato di Halo Infinite per Xbox Series X e PC, ideato da NobleBrassMan e organizzato da BOXALMATCH. Nel multiverso della Forgia, il campionato riscrive la storia fantasy di una famiglia attraverso sfide che riuniscono vecchi e nuovi giocatori.</span>
+      <span lang="en">Ready for an adventure? <i>Noble Party Guilds War</i> is a Halo Infinite championship for Xbox Series X and PC, created by NobleBrassMan and organized by BOXALMATCH. In the Forge multiverse, the championship retells a family's fantasy story through challenges that bring new and returning players together.</span>
+    </p>
+    <p>
+      <span lang="it">Ogni <strong>Guerra è composta da quattro partite</strong>. Per ogni Guerra, unisciti a una delle otto Gilde, affronta le altre squadre e conquista punti in classifica. Il campionato propone oltre 80 mappe, oltre 20 modalità e più di 10 giochi Sketch, con sfide per divertirsi insieme e un pizzico di competizione.</span>
+      <span lang="en">Each <strong>War consists of four matches</strong>. In each War, join one of the eight Guilds, take on the other teams and earn points in the rankings. The championship features more than 80 maps, over 20 modes and more than 10 Sketch games, with plenty of ways to have fun together and enjoy some friendly competition.</span>
+    </p>
+    <p>
+      <span lang="it">Il campionato segue il ritmo dei partecipanti. Le Guerre si possono giocare in qualsiasi ordine e senza scadenze. Il campionato inizia quando si conclude la prima Guerra e termina quando si sono concluse tutte le Guerre della Campagna Ufficiale. Se nessuna Guerra viene portata a termine, il campionato può non partire mai. Se restano Guerre della Campagna Ufficiale da completare, può rimanere in sospeso a tempo indeterminato.</span>
+      <span lang="en">The championship moves at the players’ pace. Wars can be played in any order, with no deadlines. The championship starts when the first War is completed and ends when all Official Campaign Wars are complete. If no War is completed, the championship may never start. If any Official Campaign Wars are left unfinished, it may remain open indefinitely.</span>
+    </p>
+    <div role="group" class="episodes">
+      <figure class="episode">
+        <img src="../img/events/guildswar-wide.webp" alt="Noble Party Guilds War" width="1372" height="772" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </article>
+</section>
+
+<section id="benvenuti" class="container">
+  <h1 class="highlight"><span lang="it">Scopri il Campionato</span><span lang="en">Discover the Championship</span></h1>
+  <article class="season npgw-home-intro"><p>
+    <span lang="it"><i>Noble Party Guilds War</i> è un campionato di Halo Infinite in cui i giocatori si uniscono a una delle otto Gilde per ogni Guerra. Le alleanze cambiano, le rivalità crescono e ogni partita contribuisce alle classifiche.</span>
+    <span lang="en"><i>Noble Party Guilds War</i> is a Halo Infinite championship where players join one of eight Guilds in each War. Alliances shift, rivalries grow and every match contributes to the rankings.</span>
+  </p><div data-npgw-tile="home-overview" id="campionato-in-breve"></div></article>
+</section>
+
+<section id="gilde" class="container">
+  <h1 class="highlight"><span lang="it">Le Otto Gilde</span><span lang="en">The Eight Guilds</span></h1>
+  <article class="season"><p><span lang="it">Scopri le Gilde, le loro campagne e i Paladini.</span><span lang="en">Explore the Guilds, their campaigns and their Paladins.</span></p>
+  <div class="npgw-home-guild-grid"><a class="npgw-home-guild" style="--guild-color:#b88be5" href="ade.html"><img src="img/icons/ade.png" alt="" loading="lazy">Ade</a>
+<a class="npgw-home-guild" style="--guild-color:#77a9fa" href="aquila.html"><img src="img/icons/aquila.png" alt="" loading="lazy">Aquila</a>
+<a class="npgw-home-guild" style="--guild-color:#b88c63" href="bastione.html"><img src="img/icons/bastione.png" alt="" loading="lazy">Bastione</a>
+<a class="npgw-home-guild" style="--guild-color:#a5af53" href="cobra.html"><img src="img/icons/cobra.png" alt="" loading="lazy">Cobra</a>
+<a class="npgw-home-guild" style="--guild-color:#fa747b" href="pericolo.html"><img src="img/icons/pericolo.png" alt="" loading="lazy">Pericolo</a>
+<a class="npgw-home-guild" style="--guild-color:#f59a43" href="sciabola.html"><img src="img/icons/sciabola.png" alt="" loading="lazy">Sciabola</a>
+<a class="npgw-home-guild" style="--guild-color:#6bd3e3" href="valchiria.html"><img src="img/icons/valchiria.png" alt="" loading="lazy">Valchiria</a>
+<a class="npgw-home-guild" style="--guild-color:#e7c349" href="valore.html"><img src="img/icons/valore.png" alt="" loading="lazy">Valore</a></div></article>
+</section>
+
+<section id="partecipanti" class="container">
+  <h1 class="highlight"><span lang="it">Partecipanti</span><span lang="en">Participants</span></h1>
+  <article class="season"><p>
+  <span lang="it">Non ci sono scadenze per unirsi al Campionato: nuovi giocatori possono entrare come Leaders o Mercenari.</span>
+  <span lang="en">There is no deadline to join the Championship: new players may join as Leaders or Mercenaries.</span>
+  </p><div data-npgw-tile="participants" id="partecipanti-npgw"></div></article>
+</section>
+
 <section id="game-on" class="character-profile container" data-npgw-game-on></section>
-
-
 </main>
 
 <footer id="npgw-footer"></footer>
