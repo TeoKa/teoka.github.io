@@ -67,7 +67,7 @@ export function renderAwardTile(container,snapshot,award,{final=false,podium=fal
   container.replaceChildren();container.classList.add('npgw-award-tile');
   if(!CATEGORIES.includes(award)){container.append(el('p','npgw-tile-error',`Award sconosciuto: ${award||'non specificato'}`));return;}
   const header=el('header','npgw-award-head');header.append(awardIcon(award));
-  const heading=el('div');heading.append(el('span','npgw-award-eyebrow','NOBLE PARTY GUILDS WAR'));
+  const heading=el('div');heading.append(el('span','npgw-award-eyebrow','GUILDS WAR'));
   heading.append(el('h2','',`${podium?'Award ':''}${AWARDS[award].name}`));
   heading.append(el('p','npgw-award-title-description',AWARDS[award].title));header.append(heading);container.append(header);
   if(award==='Guerre'){

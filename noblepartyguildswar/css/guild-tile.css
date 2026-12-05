@@ -18,8 +18,8 @@
 .npgw-embed .npgw-guild-charts {display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px;}
 .npgw-embed .npgw-guild-chart-panel {padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.045);min-width:0;}
 .npgw-embed .npgw-guild-chart-panel h3 {margin:0 0 10px;font-size:18px;color:#fff;text-align:left;}
-.npgw-embed .npgw-guild-chart-viewport {width:100%;min-width:0;overflow-x:auto;}
-.npgw-embed .npgw-guild-chart {display:block;width:100%;height:auto;min-width:420px;}
+.npgw-embed .npgw-guild-chart-viewport {width:100%;min-width:0;overflow-x:visible;}
+.npgw-embed .npgw-guild-chart {display:block;width:100%;height:auto;min-width:0;max-width:100%;}
 .npgw-embed .npgw-guild-chart-empty {padding:25px 0;color:#aeb7c4;}
 .npgw-embed .npgw-guild-footer {font-size:13px;color:#acb6c4;margin:14px 0;}
 .npgw-embed .npgw-guild-error {padding:16px;color:#ffbaba;}
@@ -47,7 +47,7 @@
 .npgw-embed .npgw-guild-compare-legend {display:flex;flex-wrap:wrap;gap:18px;margin:10px 0;}
 .npgw-embed .npgw-guild-compare-legend>span {display:inline-flex;align-items:center;gap:7px;}
 .npgw-embed .npgw-guild-compare-swatch {display:inline-block;width:13px;height:13px;border-radius:3px;}
-.npgw-embed .npgw-guild-compare-plot svg {width:100%;height:auto;min-width:420px;display:block;}
+.npgw-embed .npgw-guild-compare-plot svg {width:100%;height:auto;min-width:0;max-width:100%;display:block;}
 .npgw-embed .npgw-paladin-compare-row {display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px;}
 .npgw-embed .npgw-paladin-compare-heading {color:#fff;font-size:14px;}
 .npgw-embed .npgw-paladin-compare-heading>* {text-align:center;overflow-wrap:anywhere;}

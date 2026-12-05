@@ -67,3 +67,7 @@
  .npgw-embed .npgw-campaign-army--4{--npgw-crest-size:34px}
  .npgw-embed .npgw-campaign-army--1 .npgw-campaign-guild,.npgw-embed .npgw-campaign-army--2 .npgw-campaign-guild{font-size:13px}
 }
+
+/* Gli stemmi delle campagne aprono la Gilda selezionata. */
+.npgw-embed a.npgw-campaign-guild { text-decoration:none; }
+.npgw-embed a.npgw-campaign-guild:focus-visible { outline:3px solid #ffe290; outline-offset:3px; border-radius:6px; }

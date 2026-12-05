@@ -58,7 +58,7 @@ export function renderSovereignAwardTile(container,snapshot=null){
   container.replaceChildren();container.classList.add('npgw-sovereign-tile');
   const header=el('header','npgw-sovereign-head');
   header.append(image('./img/icons/sovrana.png','Icona Award Gilda Sovrana','award','♛'));
-  const heading=el('div');heading.append(el('span','npgw-guild-ranking-eyebrow','NOBLE PARTY GUILDS WAR'));
+  const heading=el('div');heading.append(el('span','npgw-guild-ranking-eyebrow','GUILDS WAR'));
   heading.append(el('h2','','Award GILDA SOVRANA'));
   heading.append(el('p','','la Gilda che ha ottenuto la migliore performance globale su tutte le partite'));
   header.append(heading);container.append(header);

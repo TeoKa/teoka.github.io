@@ -50,7 +50,7 @@ function graph(entries, category, key) {
   const kStep = key==='k' ? [0.5,1,2,5,10,20,50,100,200,500].find(step => max/step <= 5) || Math.ceil(max/5) : null;
   const axisMax = key==='k' ? Math.max(kStep, Math.ceil(max/kStep)*kStep) : max;
   const range=axisMax-min||1;
-  const width=760,height=260,left=56,right=18,top=18,bottom=37;
+  const width=Math.min(760,Math.max(280,(document.documentElement.clientWidth||840)-80)),height=260,left=56,right=18,top=18,bottom=37;
   const x=index=>left+(points.length===1?0.5:index/(points.length-1))*(width-left-right);
   const y=number=>top+(1-(number-min)/range)*(height-top-bottom);
   const NS='http://www.w3.org/2000/svg';

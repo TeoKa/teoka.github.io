@@ -24,7 +24,7 @@ function guildEntry(guild){
 
 export function renderGuildRankingTile(container,snapshot){
   container.replaceChildren();container.classList.add('npgw-guild-ranking-tile');
-  const header=create('header','npgw-guild-ranking-head');header.append(create('span','npgw-guild-ranking-eyebrow','NOBLE PARTY GUILDS WAR'));
+  const header=create('header','npgw-guild-ranking-head');header.append(create('span','npgw-guild-ranking-eyebrow','GUILDS WAR'));
   header.append(create('h2','','Classifica Provvisoria delle Gilde'));container.append(header);
   const ranking=snapshot.rankings?.guilds?.ranking||[];
   const classified=new Set(ranking.flatMap(row=>row.players||[]));

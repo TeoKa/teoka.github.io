@@ -37,7 +37,7 @@ function historyChart(title, history, key, color, rank = false) {
     panel.append($('p', 'npgw-guild-chart-empty', 'Nessuna posizione disponibile: accesso non ancora raggiunto.'));
     return panel;
   }
-  const W = 900, H = 265, left = 56, right = 24, top = 22, bottom = 42;
+  const W = Math.min(900, Math.max(280, (document.documentElement.clientWidth || 980) - 80)), H = 265, left = 56, right = 24, top = 22, bottom = 42;
   const minX = Math.min(...points.map(p => p.matchNumber));
   const maxX = Math.max(...points.map(p => p.matchNumber));
   const rawValues = available.map(item => item[key]);
@@ -65,7 +65,7 @@ function historyChart(title, history, key, color, rank = false) {
     node('line', { x1:left, x2:W-right, y1:py, y2:py, stroke:'rgba(255,255,255,.13)', 'stroke-width':1 });
     node('text', { x:left-9, y:py+4, 'text-anchor':'end', fill:'#bbc2cc', 'font-size':14 }, rank ? String(value) : fmt(value));
   }
-  const tickCount = Math.min(7, maxX - minX + 1);
+  const tickCount = Math.min(W < 400 ? 4 : 7, maxX - minX + 1);
   for (let i = 0; i < tickCount; i++) {
     const n = Math.round(minX + (maxX - minX) * i / (tickCount - 1 || 1));
     node('text', {x:x(n),y:H-13,'text-anchor':'middle',fill:'#bbc2cc','font-size':14}, `P${n}`);
@@ -102,7 +102,7 @@ export function renderGuildTile(container, snapshot, guild, { showActions = true
   const header = $('header','npgw-guild-head');header.style.setProperty('--npgw-guild-accent',color);
   header.append(picture(GUILD_IMAGES[guild],`Stemma ${guild}`,'npgw-guild-crest'));
   const nameBlock = $('div','npgw-guild-title');
-  nameBlock.append($('span','npgw-guild-eyebrow','NOBLE PARTY GUILDS WAR'));
+  nameBlock.append($('span','npgw-guild-eyebrow','GUILDS WAR'));
   const title = $('h2','',guild);title.style.color=color;nameBlock.append(title);
   nameBlock.append($('p','',`Leader Principale: ${leader || '—'}`));header.append(nameBlock);
   const metrics = $('div','npgw-guild-current');

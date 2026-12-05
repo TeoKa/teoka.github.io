@@ -1,9 +1,9 @@
 /** Navigazione fra tile NPGW, nella stessa pagina oppure fra pagine diverse. */
 const defaults = {
-  player: { target: '#consulta-giocatore', page: 'consulta-giocatore.html' },
-  compare: { target: '#consulta-giocatore', page: 'consulta-giocatore.html' },
-  guild: { target: '#consulta-classifica-gilde', page: 'consulta-classifica-gilde.html' },
-  'guild-compare': { target: '#consulta-classifica-gilde', page: 'consulta-classifica-gilde.html' },
+  player: { target: '#consulta-giocatore', page: 'scores.html' },
+  compare: { target: '#consulta-giocatore', page: 'scores.html' },
+  guild: { target: '#consulta-classifica-gilde', page: 'scores.html' },
+  'guild-compare': { target: '#consulta-classifica-gilde', page: 'scores.html' },
 };
 
 function config(kind) {

@@ -655,3 +655,58 @@ function setupMobileNavBar() {
 setupLangToggle();
 setupMobileNavBar();
 initPage();
+
+/* Mantiene la matematica nei riquadri anche dopo IT/EN o Espandi/Nascondi.
+   Si adatta il carattere della formula, senza zoomare l'intera pagina. */
+function initFormulaSizing() {
+    const formulas = [...document.querySelectorAll('.formula')];
+    if (!formulas.length) return;
+    const originalSizes = new WeakMap();
+    let pending = false;
+    function fit() {
+        pending = false;
+        for (const formula of formulas) {
+            if (!formula.getClientRects().length || !formula.clientWidth) continue;
+            const available = formula.clientWidth - 4;
+            for (const container of formula.querySelectorAll('mjx-container')) {
+                if (!container.getClientRects().length) continue;
+                if (!originalSizes.has(container)) originalSizes.set(container, container.style.fontSize);
+                container.style.fontSize = originalSizes.get(container);
+                const math = container.querySelector('mjx-math, svg') || container;
+                const width = Math.max(math.getBoundingClientRect().width, math.scrollWidth || 0);
+                if (width > available && available > 0) {
+                    const size = parseFloat(getComputedStyle(container).fontSize);
+                    container.style.fontSize = `${size * available / width}px`;
+                }
+            }
+        }
+    }
+    function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(fit);
+    }
+    // MathJax carica in modo asincrono: rileva l'inserimento dei suoi nodi.
+    const mutations = new MutationObserver(schedule);
+    formulas.forEach(formula => mutations.observe(formula, { childList: true, subtree: true }));
+    new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+    if (typeof ResizeObserver !== 'undefined') {
+        const widths = new WeakMap();
+        const resize = new ResizeObserver(entries => {
+            for (const entry of entries) {
+                const width = entry.contentRect.width;
+                if (widths.get(entry.target) !== width) {
+                    widths.set(entry.target, width);
+                    schedule();
+                }
+            }
+        });
+        formulas.forEach(formula => resize.observe(formula));
+    }
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule, { once: true });
+    document.fonts?.ready.then(schedule);
+    schedule();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFormulaSizing);
+else initFormulaSizing();

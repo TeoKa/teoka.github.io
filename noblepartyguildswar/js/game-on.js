@@ -3,7 +3,7 @@
   'use strict';
   const cards = [
     { page:'regolamento.html', image:'img/game_on/regolamento.webp', alt:'Come si gioca', title:'Come si gioca', enTitle:'How to play',
-      it:'Prima di giocare, leggi il Regolamento: tutte le regole e i punteggi di Noble Party Guilds War.',
+      it:'Prima di giocare, leggi il Regolamento: tutte le regole e i punteggi di Guilds War.',
       en:'Before playing, explore the Rules: everything about the championship rules and scores.' },
     { page:'punti-performance.html', image:'img/game_on/punti_e_performance.png', alt:'Punti e performance', title:'Punti e performance', enTitle:'Points and performance',
       it:'Consulta il calcolo dei punti, i bonus e i criteri di performance.',
@@ -18,8 +18,8 @@
       it:'Le Guerre del Campionato prendono vita nelle cronache di NobleBrassMan, tra imprese, rivalità e momenti indimenticabili.',
       en:'The Championship Wars come alive in NobleBrassMan’s chronicles, filled with heroic feats, rivalries and unforgettable moments.' },
     { page:'leggende.html', image:'img/game_on/leggende-tab.png', alt:'Leggende', title:'Leggende', enTitle:'Legends',
-      it:'Le storie originali nate dalla fantasia dei partecipanti: avventure, ricordi e leggende di Noble Party Guilds War.',
-      en:'Original tales from the imagination of the participants: adventures, memories and legends of Noble Party Guilds War.' },
+      it:'Le storie originali nate dalla fantasia dei partecipanti: avventure, ricordi e leggende di Guilds War.',
+      en:'Original tales from the imagination of the participants: adventures, memories and legends of Guilds War.' },
     { page:'backlog.html', image:'img/game_on/backlog.webp', alt:'Mappe e modalità', title:'Mappe e modalità', enTitle:'Maps and modes',
       it:'Esplora il Backlog: le sfide e le attività disponibili per le Gilde.',
       en:'Explore the Backlog: challenges and activities available to the Guilds.' },
@@ -33,8 +33,8 @@
       it:'Consulta le classifiche, le performance e le statistiche aggiornate del Campionato.',
       en:'Explore the championship rankings, performances and latest statistics.' },
     { page:'storia.html', image:'img/game_on/storia.webp', alt:'Storia ufficiale delle Gilde', title:'Storia ufficiale delle Gilde', enTitle:'Official Guild History',
-      it:'Scopri la Storia Ufficiale di Noble Party Guilds War: l’Aetherium, le sue origini e gli eventi che danno vita al Campionato.',
-      en:'Discover the Official Story of Noble Party Guilds War: the Aetherium, its origins and the events that bring the Championship to life.' }
+      it:'Scopri la Storia Ufficiale di Guilds War: l’Aetherium, le sue origini e gli eventi che danno vita al Campionato.',
+      en:'Discover the Official Story of Guilds War: the Aetherium, its origins and the events that bring the Championship to life.' }
   ];
   const guilds = ['Ade','Aquila','Bastione','Cobra','Pericolo','Sciabola','Valchiria','Valore'];
 

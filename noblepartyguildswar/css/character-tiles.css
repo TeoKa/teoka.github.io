@@ -56,3 +56,14 @@
   .npgw-character-description { padding:13px; background:transparent; }
   .npgw-single-character figure img { max-height:360px; }
 }
+
+/* Artwork mobile a tutta altezza, centrato e ritagliato sui lati. */
+@media(max-width:750px){
+  .npgw-character-tile[data-npgw-character] .npgw-character-image--art {
+    inset:0; width:100%; height:100%;
+    -webkit-mask-image:none; mask-image:none;
+  }
+  .npgw-character-tile[data-npgw-character] .npgw-character-image--art img {
+    width:100%; height:100%; object-fit:cover; object-position:center;
+  }
+}

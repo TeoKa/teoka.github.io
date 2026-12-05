@@ -1860,3 +1860,24 @@ body.lightbox-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .lightbox { animation: none; }
 }
+
+/* Formule e tabelle editoriali, condivise da Regolamento, Punti e Campionato. */
+.formula { min-width:0; max-width:100%; box-sizing:border-box; line-height:1.6; }
+.formula mjx-container { max-width:100%; }
+.npgw-readable-rules .season { min-width:0; max-width:100%; }
+.npgw-readable-rules .season .table-scroll,
+.npgw-readable-rules .season .npgw-rules-scroll {
+  width:100%; max-width:100%; margin:18px 0; padding:0; overflow:visible;
+}
+.npgw-readable-rules .season table {
+  width:100% !important; min-width:0; max-width:100%; table-layout:fixed;
+}
+.npgw-readable-rules .season :is(th,td) {
+  white-space:normal; overflow-wrap:anywhere; box-sizing:border-box;
+}
+@media(max-width:600px){
+  .npgw-readable-rules .season :is(th,td) {
+    padding:7px 3px !important; font-size:clamp(10px,2.8vw,13px); line-height:1.4;
+  }
+  .npgw-readable-rules .season .formula { margin:18px 0; }
+}

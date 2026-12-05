@@ -73,7 +73,7 @@ export function renderLatestWar(host, snapshot, actionHost = host){
     }
     matchup.append(group);
   });
-  const link = localized('a', 'Tabellino', 'War results', 'npgw-home-action');
+  const link = localized('a', 'Risultati della Guerra', 'War results', 'npgw-home-action');
   link.href = warScoresUrl(war.chapter);
   const result = element('div', 'npgw-campaign-slot-result');
   result.append(element('strong', 'npgw-home-war-score npgw-campaign-score', war.score.join(' – ')));

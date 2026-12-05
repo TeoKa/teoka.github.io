@@ -68,7 +68,9 @@ export function mountUnifiedProfile(host,controls,content,data,kind,field){
       const relations=create('div','npgw-player-relations');
       for(const [kind,title] of [['together','Giocato CON'],['against','Giocato CONTRO']]){
         const section=create('details','npgw-player-relation');
-        section.append(create('summary','',title));
+        const heading=create('summary','',title);
+        heading.append(create('small','npgw-player-subtitle',state.current));
+        section.append(heading);
         const body=create('div');
         renderRelationshipMatrixTile(body,data,kind,{player:state.current});
         section.append(body);

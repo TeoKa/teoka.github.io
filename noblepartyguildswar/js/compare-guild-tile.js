@@ -34,7 +34,7 @@ function historyGraph(snapshot,first,second,kind,holder){
   const all=series.flatMap(s=>s.points).filter(x=>Number.isFinite(x.matchNumber));
   const key=kind==='bwa'?'bwa':'rank';const valid=all.filter(x=>x.eligible&&Number.isFinite(x[key]));
   if(!valid.length){holder.append(el('p','npgw-guild-chart-empty','Nessuno storico disponibile.'));return;}
-  const W=900,H=280,left=58,right=22,top=22,bottom=42;
+  const W=Math.min(900,Math.max(280,(document.documentElement.clientWidth||980)-80)),H=280,left=58,right=22,top=22,bottom=42;
   const minX=Math.min(...all.map(p=>p.matchNumber)),maxX=Math.max(...all.map(p=>p.matchNumber));
   const minRaw=kind==='rank'?1:Math.min(...valid.map(p=>p[key]));
   const maxRaw=kind==='rank'?8:Math.max(...valid.map(p=>p[key]));

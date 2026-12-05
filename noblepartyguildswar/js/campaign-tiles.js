@@ -1,11 +1,12 @@
 /** Calendari statici NPGW. Leggono solo il JSON e non alterano le classifiche. */
 import { COLORS, GUILDS, GUILD_IMAGES } from './tiles-config.js';
+import { tileActionLink } from './tiles-navigation.js';
 import { attachWarLinks } from './war-story-links.js';
 
 const el=(tag,cls='',label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label!==undefined)n.textContent=String(label);return n;};
 
 function guildBadge(guild){
-  const badge=el('span','npgw-campaign-guild');
+  const badge=tileActionLink('', 'guild', guild);badge.className='npgw-campaign-guild';badge.setAttribute('aria-label',`Consulta Gilda ${guild}`);
   const icon=el('span','npgw-campaign-crest',guild.slice(0,2).toUpperCase());
   if(GUILD_IMAGES[guild]){const img=el('img');img.src=GUILD_IMAGES[guild];img.alt='';img.loading='lazy';img.addEventListener('error',()=>img.remove());icon.append(img);}
   const name=el('span','',guild);name.style.color=COLORS[guild]||'#fff';badge.append(icon,name);return badge;
@@ -39,7 +40,7 @@ function campaignWarLinks(row,war){if(war?.played)attachWarLinks(row,war.chapter
 export function renderOfficialCampaign(container,snapshot){
   container.replaceChildren();container.classList.add('npgw-campaign-tile');
   const wars=snapshot.wars?.official||[];
-  const header=el('header','npgw-campaign-head');header.append(el('span','npgw-campaign-eyebrow','NOBLE PARTY GUILDS WAR'),el('h2','','Campagna Ufficiale'));
+  const header=el('header','npgw-campaign-head');header.append(el('span','npgw-campaign-eyebrow','GUILDS WAR'),el('h2','','Campagna Ufficiale'));
   header.append(el('p','',`${wars.filter(w=>w.played).length} Guerre disputate su ${wars.length} previste`));container.append(header);
   const list=el('div','npgw-campaign-official-list');
   for(let i=0;i<wars.length;i++){
@@ -75,7 +76,7 @@ export function renderSideQuestCampaign(container,snapshot){
   container.replaceChildren();container.classList.add('npgw-campaign-tile');
   const roadmaps=snapshot.wars?.roadmaps||{},wars=snapshot.wars?.sideQuest||[];
   const byChapter=new Map(wars.map(w=>[w.chapter,w]));
-  const header=el('header','npgw-campaign-head');header.append(el('span','npgw-campaign-eyebrow','NOBLE PARTY GUILDS WAR'),el('h2','','Campagna Side Quest'));
+  const header=el('header','npgw-campaign-head');header.append(el('span','npgw-campaign-eyebrow','GUILDS WAR'),el('h2','','Campagna Side Quest'));
   header.append(el('p','','Cinque slot indipendenti per Gilda: due 1 VS 1, due 2 VS 2 e uno 3 VS 3.'));container.append(header);
   const panels=el('div','npgw-campaign-side-grid');for(const guild of GUILDS){const roadmap=roadmaps[guild];if(roadmap)renderSideGuild(panels,roadmap,byChapter);}
   container.append(panels);
@@ -93,7 +94,7 @@ export function renderGuildRoadmap(container,snapshot,guild){
   const bySide=new Map(side.map(war=>[war.chapter,war]));
   const header=el('header','npgw-campaign-head npgw-campaign-roadmap-head');
   header.style.setProperty('--npgw-campaign-guild',COLORS[guild]||'#aaa');
-  header.append(el('span','npgw-campaign-eyebrow','ROADMAP NOBLE PARTY GUILDS WAR'));
+  header.append(el('span','npgw-campaign-eyebrow','ROADMAP GUILDS WAR'));
   const title=el('div','npgw-campaign-roadmap-title');title.append(guildBadge(guild),el('h2','','Campagne della Gilda'));header.append(title);
   container.append(header);
 

@@ -58,7 +58,7 @@ export function renderGuildWarsTile(container, snapshot, guild){
     const link = element('a');
     link.className = 'npgw-war-story-link';
     link.href = warScoresUrl(war.chapter);
-    const it = element('span', 'Tabellino');
+    const it = element('span', 'Risultati della Guerra');
     it.lang = 'it';
     const en = element('span', 'War results');
     en.lang = 'en';

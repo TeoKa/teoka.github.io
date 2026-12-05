@@ -116,3 +116,9 @@
   .npgw-war-mobile-legend { display: block; font-size: 11px; line-height: 1.5; margin: 10px 0 0; }
   .npgw-war-short[title] { text-decoration: none; }
 }
+
+/* Il testo esteso del collegamento va a capo anche nelle liste compatte. */
+.npgw-embed .npgw-guild-wars .npgw-war-story-link { white-space:normal; max-width:110px; text-align:center; }
+@media(max-width:900px){
+  .npgw-embed .npgw-guild-wars li { grid-template-columns:58px minmax(0,1fr) 36px 80px; gap:4px; }
+}

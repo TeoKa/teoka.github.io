@@ -70,7 +70,7 @@ function svg(tag,attrs={},label){const node=document.createElementNS(svgNS,tag);
 /** Grafici SVG indipendenti dalle librerie: i punti null interrompono la linea. */
 function plotHistory(holder, history, names, kind, group, active) {
   holder.replaceChildren();
-  const W=900,H=275,left=54,right=20,top=20,bottom=40;
+  const W=Math.min(900,Math.max(280,(document.documentElement.clientWidth||980)-80)),H=275,left=54,right=20,top=20,bottom=40;
   const points=history||[];
   if(!points.length){holder.append(el('p','npgw-empty','Storico non disponibile.'));return;}
   const getValue=(point,name)=>{
@@ -158,7 +158,7 @@ function playerHistoryPanel(snapshot,playerName){
     }
     charts.append(legend);
     for(const [kind,title] of [['bwa','Performance BWA'],['rank','Posizione in classifica'],['count','Presenze cumulative']]){
-      const wrap=el('div','npgw-chart-wrap');wrap.append(el('h4','',title));const graphic=el('div','npgw-chart-svg');plotHistory(graphic,points,names,kind,group,selected);wrap.append(graphic);charts.append(wrap);
+      const wrap=el('div','npgw-chart-wrap');wrap.append(el('h4','',title),el('small','npgw-player-subtitle',playerName));const graphic=el('div','npgw-chart-svg');plotHistory(graphic,points,names,kind,group,selected);wrap.append(graphic);charts.append(wrap);
     }
     note.textContent=group==='guilds'?'Posizione = classifica Paladini (Leader e Mercenari separati; Leader Principali esclusi). Le assenze possono comunque modificare il BWA.':'Posizione = classifica della propria classe. Per Champions il ranking dipende solo dai primi posti da Partecipante, mentre il grafico BWA mostra la performance Champions.';
   };
@@ -185,7 +185,7 @@ export function renderPlayerTile(container, snapshot, playerName){
   avatar.append(el('span','npgw-avatar-placeholder','♟'));
   const photo=el('img');photo.src=playerImagePath(p.player);photo.alt=`Ritratto di ${p.player}`;photo.loading='lazy';
   photo.addEventListener('error',()=>photo.remove());avatar.append(photo);
-  const header=el('header','npgw-player-head');const title=el('div');title.append(el('span','eyebrow','NOBLE PARTY GUILDS WAR'),el('h2','',p.player),el('span','player-class',classLabel(p)));
+  const header=el('header','npgw-player-head');const title=el('div');title.append(el('span','eyebrow','GUILDS WAR'),el('h2','',p.player),el('span','player-class',classLabel(p)));
   const since=firstAppearanceDate(snapshot,p.player);
   if(since)title.append(el('span','npgw-player-since',`Nel Campionato dal ${since}`));
   // Un contenitore neutro evita le regole globali `nav` del sito Boxalmatch.
@@ -231,6 +231,10 @@ export function renderPlayerTile(container, snapshot, playerName){
   stats.append(boxStats('Composizione Gilda',Object.entries(s.compositions||{}).map(([name,count])=>[compositionNames[name]??name,count])));
   stats.append(boxStats('Relazioni',[['Alleato del cuore',namesList(p.relationships?.heartAllies)],['Acerrimo nemico',namesList(p.relationships?.archEnemies)],['Primi posti Champions (partecipante)',p.championWins??0]]));container.append(stats);
   const missing=prerequisites(p);if(missing.length){const panel=el('section','npgw-panel');panel.append(el('h3','','Accessi ancora da raggiungere'));for(const item of missing)panel.append(el('p','npgw-access',item));container.append(panel);}
+  for(const panel of container.querySelectorAll('.npgw-panel')){
+    const heading=panel.querySelector('h3');
+    if(heading)heading.after(el('small','npgw-player-subtitle',p.player));
+  }
   const note=el('p','npgw-footer','BWA a 3 decimali solo in visualizzazione, senza arrotondamenti nei calcoli. “—” = accesso non raggiunto. Se non hai partecipato, L e k possono comunque cambiare la performance.');container.append(note);
 }
 export async function loadSnapshot(url){const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error(`Impossibile leggere lo snapshot (${response.status})`);const data=await response.json();if(!data.players||!data.rankings)throw new Error('Formato snapshot non valido');return data;}
@@ -291,7 +295,7 @@ function comparisonTrend(container,snapshot,first,second){
     const values=paths.flatMap((rows,idx)=>activePlayers.has(idx?second:first)?rows.map(r=>r[group]?.[name]?.bwa).filter(Number.isFinite):[]);
     if(!hasData.some(Boolean)){chart.append(el('p','npgw-empty','Nessun giocatore ha ancora BWA disponibile per questa selezione.'));return;}
     if(!values.length){chart.append(el('p','npgw-empty','Attiva un’icona giocatore per visualizzare il grafico.'));return;}
-    const W=900,H=250,L=55,R=20,T=20,B=35,matches=snapshot.history.matches.map(x=>x.matchNumber);
+    const W=Math.min(900,Math.max(280,(document.documentElement.clientWidth||980)-80)),H=250,L=55,R=20,T=20,B=35,matches=snapshot.history.matches.map(x=>x.matchNumber);
     const minimum=Math.min(...values),maximum=Math.max(...values),range=Math.max(maximum-minimum,.02),min=minimum-range*.08,max=maximum+range*.08;
     const x=n=>L+(n-matches[0])/Math.max(1,matches.at(-1)-matches[0])*(W-L-R);
     const y=n=>T+(max-n)/(max-min)*(H-T-B);

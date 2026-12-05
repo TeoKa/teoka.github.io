@@ -20,7 +20,7 @@ export function attachWarLinks(host,chapter,{scores=true,videos=false}={}){
     if(!bar.isConnected)return;
     for(const story of all.filter(s=>s.type==='guerra'&&s.chapter===chapter)){
       const isChronicle=story.scope==='chronicles';
-      bar.append(link(chapterStoryUrl(story),isChronicle?'Leggi Chronicles':`Leggende · ${story.author}`,isChronicle?'Read Chronicles':`Legends · ${story.author}`));
+      bar.append(link(chapterStoryUrl(story),isChronicle?'Leggi Racconto':`Leggende · ${story.author}`,isChronicle?'Read Chronicles':`Legends · ${story.author}`));
     }
     if(videos){
       const seen = new Set();

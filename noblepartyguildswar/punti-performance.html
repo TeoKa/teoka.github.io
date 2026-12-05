@@ -55,7 +55,7 @@ html body table.npgw-rules-factors, html body table.npgw-rules-factors * {
 </style>
     <link rel="stylesheet" href="css/home-campionato.css">
 </head>
-<body>
+<body class="npgw-readable-rules">
 <header id="main-header" class="container-fluid">
     <div class="mobile-nav ">
         <p class="toggle-nav">&#10094;</p>
@@ -354,14 +354,14 @@ html body table.npgw-rules-factors, html body table.npgw-rules-factors * {
 
             <h2><span lang="it">Formule BWA del Campionato</span><span lang="en">Championship BWA formulas</span></h2>
             <p><span lang="it">Per ogni Classe (Leader e Mercenario) e per ogni categoria (Sketch, Standard, Social, Champions e Guerre) si calcolano indipendentemente L e k. La categoria Viaggiatore utilizza gli stessi parametri e la stessa BWA di Guerre, ma con requisiti di accesso aggiuntivi. Il calcolo usa tutti i giocatori con almeno una presenza nella categoria, anche quelli non ancora ammessi alla classifica.</span><span lang="en">L and k are computed independently for each Class (Leader and Mercenary) and each category (Sketch, Standard, Social, Champions and Guerre). Viaggiatore uses Guerre's parameters and BWA with additional eligibility requirements. Calculations include every player with at least one appearance in the category, including those not yet eligible for ranking.</span></p>
-            <p class="formula">\(L_{c,a}=\frac{\sum_i X_{i,c,a}}{\sum_i Y_{i,c,a}},\quad k_{c,a}=\operatorname{mediana}\{Y_{i,c,a}\mid Y_{i,c,a}>0\}\)</p>
-            <p class="formula">\(\mathrm{BWA}_{i,c,a}=\frac{X_{i,c,a}+k_{c,a}L_{c,a}}{Y_{i,c,a}+k_{c,a}},\quad a\in\{\mathrm{Sketch,Standard,Social,Champions,Guerre}\}\)</p>
+            <p class="formula">\(\begin{gathered}L_{c,a}=\frac{\sum_i X_{i,c,a}}{\sum_i Y_{i,c,a}},\\ k_{c,a}=\operatorname{mediana}\{Y_{i,c,a}\mid Y_{i,c,a}>0\}\end{gathered}\)</p>
+            <p class="formula">\(\begin{gathered}\mathrm{BWA}_{i,c,a}=\frac{X_{i,c,a}+k_{c,a}L_{c,a}}{Y_{i,c,a}+k_{c,a}},\\ a\in\{\mathrm{Sketch,Standard,Social,Champions,Guerre}\}\end{gathered}\)</p>
             <p><span lang="it">X è la somma dei punti già attribuiti a ogni partita; Y è il numero di presenze del giocatore, incluse Partecipante e Panchina. Per Guerre sono considerate tutte le partite di tutte le categorie. Una performance esiste matematicamente anche prima dell'accesso, ma in classifica è mostrata «–».</span><span lang="en">X is the sum of points assigned per match; Y is the number of appearances, including active players and bench. Guerre covers every match in every category. A performance is calculated even before eligibility, but is displayed as “–” in rankings.</span></p>
-            <p class="formula">\(\mathrm{BWA}_{i,c,\mathrm{Viaggiatore}}=\mathrm{BWA}_{i,c,\mathrm{Guerre}},\quad (L,k)_{c,\mathrm{Viaggiatore}}=(L,k)_{c,\mathrm{Guerre}}\)</p>
+            <p class="formula">\(\begin{gathered}\mathrm{BWA}_{i,c,\mathrm{Viaggiatore}}=\mathrm{BWA}_{i,c,\mathrm{Guerre}},\\ (L,k)_{c,\mathrm{Viaggiatore}}=(L,k)_{c,\mathrm{Guerre}}\end{gathered}\)</p>
             <p><span lang="it">La performance individuale con una Gilda usa solo i punti e le presenze ottenuti con quella Gilda, ma L e k della propria Classe sono quelli di Guerre:</span><span lang="en">Individual performance with a Guild uses only points and appearances with that Guild, but L and k come from Guerre for the player's Class:</span></p>
             <p class="formula">\(\mathrm{BWA}_{i,c,g}=\frac{X_{i,c,g}+k_{c,\mathrm{Guerre}}L_{c,\mathrm{Guerre}}}{Y_{i,c,g}+k_{c,\mathrm{Guerre}}}\)</p>
             <p><span lang="it">La BWA della Gilda considera i giocatori qualificati delle due Classi. Con \(n_L\) Leaders qualificati, \(n_M\) Mercenari qualificati e le rispettive medie:</span><span lang="en">Guild BWA combines qualified players from both Classes. With \(n_L\) eligible Leaders, \(n_M\) eligible Mercenaries and their respective averages:</span></p>
-            <p class="formula">\(\mathrm{BWA}_{g}=\frac{\mathrm{Leader\_avg}\cdot\mathrm{Leader\_count}+\mathrm{Merc\_avg}\cdot\mathrm{Merc\_count}}{\mathrm{Leader\_count}+\mathrm{Merc\_count}}\)</p>
+            <p class="formula">\(\mathrm{BWA}_{g}=\frac{\begin{gathered}\mathrm{Leader\_avg}\cdot\mathrm{Leader\_count}\\+\mathrm{Merc\_avg}\cdot\mathrm{Merc\_count}\end{gathered}}{\mathrm{Leader\_count}+\mathrm{Merc\_count}}\)</p>
             <p><span lang="it">Per entrare nella classifica delle Gilde servono almeno 2 Leaders e 3 Mercenari qualificati. La classifica Champions, invece, è basata sul numero di primi posti ottenuti da Partecipante, non sulla BWA Champions. Tutte le formule usano la precisione completa; l'arrotondamento a tre decimali riguarda solo la visualizzazione.</span><span lang="en">Guild rankings require at least 2 eligible Leaders and 3 eligible Mercenaries. Champions rankings instead count first-place finishes as an active participant, not Champions BWA. All formulas retain full precision; rounding to three decimal places is for display only.</span></p>
 
             <h2><span lang="it">Andamento di L e k per partita</span><span lang="en">L and k after each match</span></h2>
