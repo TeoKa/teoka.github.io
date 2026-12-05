@@ -180,6 +180,10 @@ document.addEventListener("DOMContentLoaded", initEpisodeRails);
    it, wide ones scroll within it and the page stays put. */
 function initTableScroll() {
     document.querySelectorAll("table").forEach(table => {
+        // Le matrici gestiscono già lo scorrimento e le intestazioni fisse.
+        // Un secondo overflow intermedio impedisce alle celle sticky
+        // di seguire il contenitore che l'utente sta scorrendo.
+        if (table.closest(".npgw-matrix-scroll")) return;
         softenRunTogetherLists(table);
 
         const parent = table.parentElement;

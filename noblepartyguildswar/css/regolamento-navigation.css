@@ -5,6 +5,21 @@
 .npgw-regole-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;padding-top:6px}
 .npgw-regole-links button{width:100%;min-width:0;padding:9px 10px;text-align:center;line-height:1.25;font-size:.9rem;overflow-wrap:anywhere}
 @media(max-width:700px){.npgw-regole-links{grid-template-columns:1fr}.npgw-regole-toolbar{padding:11px}}
-section.npgw-rule-collapsed> :not(h1){display:none!important}
+section.npgw-rule-collapsed> :not(h1):not(.npgw-section-toggle){display:none!important}
 .npgw-regole-back{display:block;margin:25px auto 8px}
 section#riepilogo,section#definizioni,section#regole,section#calcolo,section#performance{scroll-margin-top:75px}
+
+/* Il comando locale rimane vicino al titolo anche quando la sezione è chiusa. */
+.npgw-section-toggle {
+  display: block; margin: 8px auto 16px;
+  padding: 8px 14px; min-height: 40px;
+  border: 1px solid rgba(230,193,137,.5); border-radius: 9px;
+  background: #27211a; color: #f4dfbf; cursor: pointer; font: inherit;
+}
+.npgw-section-toggle:hover { background: #483624; }
+.npgw-section-toggle:focus-visible { outline: 2px solid #f4dfbf; outline-offset: 3px; }
+.npgw-section-content[hidden] { display: none !important; }
+section:has(> .npgw-section-toggle) { scroll-margin-top: 85px; }
+@media (max-width: 700px) {
+  .npgw-section-toggle { padding: 10px 16px; min-height: 44px; }
+}

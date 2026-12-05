@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chronicles — Noble Party Guilds War — BOXALMATCH</title>
+    <title>Racconti — Noble Party Guilds War — BOXALMATCH</title>
 <meta name="description" content="Le cronache dell'evento, puntata per puntata.">
 
 <!-- seo:start -->
@@ -16,14 +16,14 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:url" content="https://boxalmatch.com/noblepartyguildswar/chronicles.html">
-<meta property="og:title" content="Chronicles — Noble Party Guilds War — BOXALMATCH">
+<meta property="og:title" content="Racconti — Noble Party Guilds War — BOXALMATCH">
 <meta property="og:description" content="Le cronache dell'evento, puntata per puntata.">
 <meta property="og:image" content="https://boxalmatch.com/img/og/guildswar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Chronicles — Noble Party Guilds War — BOXALMATCH">
+<meta property="og:image:alt" content="Racconti — Noble Party Guilds War — BOXALMATCH">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chronicles — Noble Party Guilds War — BOXALMATCH">
+<meta name="twitter:title" content="Racconti — Noble Party Guilds War — BOXALMATCH">
 <meta name="twitter:description" content="Le cronache dell'evento, puntata per puntata.">
 <meta name="twitter:image" content="https://boxalmatch.com/img/og/guildswar.jpg">
 <!-- seo:end -->
@@ -46,7 +46,7 @@
     <nav>
         <ul>
             
-            <li class="nav-brand"><a href="#home" aria-label="BOXALMATCH"><img class="nav-mark" src="../img/icons/mark.png" alt="" aria-hidden="true" width="256" height="256" decoding="async"><img class="nav-word" src="../img/icons/wordmark.webp" alt="BOXALMATCH"></a></li><li class="nav-up"><a href="home.html"><span class="nav-home-ic" aria-hidden="true">&#8249;</span><span lang="it">Home</span><span lang="en">Home</span></a></li><li class="active"><a href="#home">Chronicles</a></li>
+            <li class="nav-brand"><a href="#home" aria-label="BOXALMATCH"><img class="nav-mark" src="../img/icons/mark.png" alt="" aria-hidden="true" width="256" height="256" decoding="async"><img class="nav-word" src="../img/icons/wordmark.webp" alt="BOXALMATCH"></a></li><li class="nav-up"><a href="home.html"><span class="nav-home-ic" aria-hidden="true">&#8249;</span><span lang="it">Home</span><span lang="en">Home</span></a></li><li class="active"><a href="#home"><span lang="it">Racconti</span><span lang="en">Chronicles</span></a></li>
             <li><a href="#game-on"><span lang="it">Esplora</span><span lang="en">Explore</span></a></li>
                     <li class="lang-toggle"><button type="button" data-set="it" class="on">IT</button><button type="button" data-set="en">EN</button></li>
         </ul>
@@ -62,7 +62,7 @@
 		</figure>
 		<article class="slide-caption center-left">
 			<img class="hero-mark" src="img/icons/hero-logo.webp" alt="" aria-hidden="true" decoding="async">
-			<h1>Chronicles</h1>
+			<h1><span lang="it">Racconti</span><span lang="en">Chronicles</span></h1>
 			<p><span lang="it">
 			Qui troverete tutti le storie che hanno accompagnato il Campionato </span><span lang="en">Here you'll find all the stories that accompanied the Championship</span><i>Noble Party Guilds War</i><span lang="it">.
 			Sono ricordi di momenti passati insieme (fantasia &egrave stata aggiunta). </span><span lang="en">. They are memories of moments spent together (fantasy has been added).</span></p>
@@ -4016,6 +4016,17 @@
 <script src="js/racconti.js" defer></script>
 
 <script src="/js/analytics.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const updateTitle = () => {
+    const name = root.dataset.lang === 'en' ? 'Chronicles' : 'Racconti';
+    document.title = name + ' — Noble Party Guilds War — BOXALMATCH';
+  };
+  new MutationObserver(updateTitle).observe(root, {attributes: true, attributeFilter: ['data-lang']});
+  updateTitle();
+})();
+</script>
 </body>
 </html>
 

@@ -14,7 +14,7 @@
     { page:'agora.html', image:'img/game_on/agora.webp', alt:'Giocatori', title:'Giocatori', enTitle:'Players',
       it:'Entra nell’Agorà, dove i Mercenari attendono e nascono nuove alleanze.',
       en:'Enter the Agora, where Mercenaries gather and new alliances are forged.' },
-    { page:'chronicles.html', image:'img/game_on/chronicles.webp', alt:'Chronicles', title:'Chronicles',
+    { page:'chronicles.html', image:'img/game_on/chronicles.webp', alt:'Racconti', title:'Racconti', enTitle:'Chronicles',
       it:'Le Guerre del Campionato prendono vita nelle cronache di NobleBrassMan, tra imprese, rivalità e momenti indimenticabili.',
       en:'The Championship Wars come alive in NobleBrassMan’s chronicles, filled with heroic feats, rivalries and unforgettable moments.' },
     { page:'leggende.html', image:'img/game_on/leggende-tab.png', alt:'Leggende', title:'Leggende', enTitle:'Legends',
