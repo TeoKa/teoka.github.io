@@ -1,4 +1,4 @@
-/* Schede Game On condivise: aggiorna QUI titoli, testi, immagini e destinazioni. */
+/* Schede Esplora condivise: aggiorna QUI titoli, testi, immagini e destinazioni. */
 (function () {
   'use strict';
   const cards = [
@@ -71,7 +71,13 @@
     mount.replaceChildren();
     const header = document.createElement('h1');
     header.className = 'highlight';
-    header.textContent = 'Game On';
+    const titleIt = document.createElement('span');
+    titleIt.lang = 'it';
+    titleIt.textContent = 'Esplora';
+    const titleEn = document.createElement('span');
+    titleEn.lang = 'en';
+    titleEn.textContent = 'Explore';
+    header.append(titleIt, titleEn);
     mount.appendChild(header);
     mount.appendChild(renderGuilds(current));
     for (const card of cards) {
