@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leggende — Noble Party Guilds War — BOXALMATCH</title>
+  <meta name="description" content="Le leggende e i racconti scritti dai partecipanti di Noble Party Guilds War.">
+  <link rel="canonical" href="https://boxalmatch.com/noblepartyguildswar/leggende.html">
+  <meta property="og:site_name" content="BOXALMATCH">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Leggende — Noble Party Guilds War">
+  <meta property="og:description" content="Le storie originali raccontate dai protagonisti del Campionato.">
+  <meta property="og:image" content="https://boxalmatch.com/img/og/guildswar.jpg">
+  <link rel="icon" href="img/game_on/leggende-tab.png" type="image/png">
+  <link href="css/main.css" rel="stylesheet" type="text/css">
+  <link href="css/responsive.css" rel="stylesheet" type="text/css">
+  <link href="css/home-campionato.css" rel="stylesheet" type="text/css">
+  <link href="css/leggende.css" rel="stylesheet" type="text/css">
+  <link href="css/racconti.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<header id="main-header" class="container-fluid">
+  <div class="mobile-nav"><p class="toggle-nav">&#10094;</p></div>
+  <nav>
+    <ul>
+      <li class="nav-brand"><a href="../index.html" aria-label="BOXALMATCH"><img class="nav-mark" src="../img/icons/mark.png" alt="" aria-hidden="true" width="256" height="256" decoding="async"><img class="nav-word" src="../img/icons/wordmark.webp" alt="BOXALMATCH"></a></li>
+      <li class="nav-up"><a href="home.html"><span class="nav-home-ic" aria-hidden="true">&#8249;</span>Home</a></li>
+      <li class="active"><a href="#home"><span lang="it">Leggende</span><span lang="en">Legends</span></a></li>
+      <li><a href="#npgw-story-index"><span lang="it">Lista</span><span lang="en">List</span></a></li>
+      <li><a href="#autore-uno"><span lang="it">Autore I</span><span lang="en">Author I</span></a></li>
+      <li><a href="#autore-due"><span lang="it">Autore II</span><span lang="en">Author II</span></a></li>
+      <li><a href="#game-on">Game On</a></li>
+      <li class="lang-toggle"><button type="button" data-set="it" class="on">IT</button><button type="button" data-set="en">EN</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="container-fluid slider">
+    <figure><img src="img/slider/guilds_world.webp" alt="" decoding="async"></figure>
+    <article class="slide-caption center-left">
+      <img class="hero-mark" src="img/icons/hero-logo.webp" alt="" aria-hidden="true" decoding="async">
+      <h1><span lang="it">Leggende</span><span lang="en">Legends</span></h1>
+      <p><span lang="it">Le storie scritte dai partecipanti di Noble Party Guilds War.</span><span lang="en">Stories written by the participants of Noble Party Guilds War.</span></p>
+    </article>
+  </section>
+
+  <section class="container npgw-legends-intro">
+    <p><span lang="it">Ogni partecipante può dare voce alle proprie leggende. Qui raccogliamo racconti originali, articolati per autore e per titolo. I testi e le immagini che seguono sono esempi da sostituire.</span><span lang="en">Every participant can tell their own legends. Original stories are organized by author and title. The texts and images below are placeholders to replace.</span></p>
+  </section>
+
+  <!-- INDICE: aggiungi qui autore e capitoli quando pubblichi nuove leggende. -->
+  <section id="lista" class="container npgw-legend-toc">
+    <h1 class="lists"><span lang="it">Lista</span><span lang="en">List</span></h1>
+    <p><span lang="it">Scegli un autore e poi il capitolo che desideri leggere.</span><span lang="en">Choose an author, then the chapter you want to read.</span></p>
+    <div class="npgw-legend-toc-grid">
+      <article class="npgw-legend-toc-author">
+        <h2><a href="#autore-uno"><span lang="it">Nome Autore I</span><span lang="en">Author Name I</span> <span aria-hidden="true">↘</span></a></h2>
+        <ol class="npgw-legend-toc-chapters">
+          <li><a href="#racconto-uno"><span class="npgw-legend-chapter-number">01</span><span lang="it">Il manoscritto dimenticato</span><span lang="en">The Forgotten Manuscript</span></a></li>
+          <li><a href="#racconto-due"><span class="npgw-legend-chapter-number">02</span><span lang="it">La voce oltre le mura</span><span lang="en">The Voice Beyond the Walls</span></a></li>
+        </ol>
+      </article>
+      <article class="npgw-legend-toc-author">
+        <h2><a href="#autore-due"><span lang="it">Nome Autore II</span><span lang="en">Author Name II</span> <span aria-hidden="true">↘</span></a></h2>
+        <ol class="npgw-legend-toc-chapters">
+          <li><a href="#racconto-tre"><span class="npgw-legend-chapter-number">01</span><span lang="it">Il giuramento della notte</span><span lang="en">The Oath of the Night</span></a></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section id="npgw-story-index" class="container" data-npgw-stories="leggende" data-legacy-target=".npgw-legends-author"></section>
+  <!-- DUPLICA QUESTO BLOCCO AUTORE per aggiungere un nuovo scrittore.
+       Cambia id, nome e collegamento nella barra di navigazione. -->
+  <section id="autore-uno" class="container npgw-legends-author">
+    <h1 class="highlight"><span lang="it">Autore: Nome Autore I</span><span lang="en">Author: Author Name I</span></h1>
+
+    <!-- DUPLICA QUESTO article per un nuovo racconto dello stesso autore. -->
+    <article class="season npgw-legend-story" id="racconto-uno">
+      <h2><span lang="it">Il manoscritto dimenticato</span><span lang="en">The Forgotten Manuscript</span></h2>
+      <p><span lang="it">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus a felis ut lacus posuere interdum. Mauris commodo luctus nisi, ac tristique ipsum efficitur sed.</span><span lang="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus a felis ut lacus posuere interdum. Mauris commodo luctus nisi, ac tristique ipsum efficitur sed.</span></p>
+      <p><span lang="it">Sed eu neque tristique, elementum ligula non, efficitur est. Duis tincidunt, ante non luctus suscipit, est erat posuere tortor, vel ultricies justo libero at neque.</span><span lang="en">Sed eu neque tristique, elementum ligula non, efficitur est. Duis tincidunt, ante non luctus suscipit, est erat posuere tortor, vel ultricies justo libero at neque.</span></p>
+
+      <!-- Immagine singola: usa lo STESSO componente .episodes del resto del sito. -->
+      <div role="group" class="episodes">
+        <div class="episode-number">No. #1</div>
+        <figure class="episode"><img src="img/game_on/leggende-tab.png" alt="Illustrazione segnaposto del racconto" loading="lazy" decoding="async"></figure>
+        <div class="controls"><button class="prev" onclick="prevEp(this)" aria-label="Immagine precedente">&#10094;</button><button class="next" onclick="nextEp(this)" aria-label="Immagine successiva">&#10095;</button></div>
+      </div>
+
+      <p><span lang="it">Praesent non neque at dolor facilisis ornare. Integer rhoncus laoreet turpis. Suspendisse semper lacus nec erat gravida, sit amet tempor arcu suscipit.</span><span lang="en">Praesent non neque at dolor facilisis ornare. Integer rhoncus laoreet turpis. Suspendisse semper lacus nec erat gravida, sit amet tempor arcu suscipit.</span></p>
+
+      <!-- Carosello identico a Chronicles: aggiungi altre figure class="episode". -->
+      <div role="group" class="episodes">
+        <div class="episode-number">No. #1</div>
+        <figure class="episode"><img src="img/game_on/leggende-tab.png" alt="Immagine esempio 1" loading="lazy" decoding="async"></figure>
+        <figure class="episode"><img src="img/game_on/chronicles.webp" alt="Immagine esempio 2" loading="lazy" decoding="async"></figure>
+        <figure class="episode"><img src="img/game_on/storia.webp" alt="Immagine esempio 3" loading="lazy" decoding="async"></figure>
+        <div class="controls"><button class="prev" onclick="prevEp(this)" aria-label="Immagine precedente">&#10094;</button><button class="next" onclick="nextEp(this)" aria-label="Immagine successiva">&#10095;</button></div>
+      </div>
+      <p><span lang="it">Per un approfondimento, visita le </span><span lang="en">For more, read the </span><a href="chronicles.html"><span lang="it">Chronicles del Campionato</span><span lang="en">Championship Chronicles</span></a>.</p>
+    </article>
+
+    <article class="season npgw-legend-story" id="racconto-due">
+      <h2><span lang="it">La voce oltre le mura</span><span lang="en">The Voice Beyond the Walls</span></h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras tincidunt mollis ex, ut tempus massa efficitur vel. Nullam tristique purus ac suscipit malesuada.</p>
+      <p>Curabitur dapibus, sapien quis venenatis ullamcorper, tellus arcu commodo metus, id luctus erat nulla vitae nisl. Integer a lectus in magna luctus elementum.</p>
+      <p><span lang="it">Leggi anche la </span><span lang="en">Explore the </span><a href="storia.html"><span lang="it">Storia ufficiale</span><span lang="en">official Story</span></a>.</p>
+    </article>
+  </section>
+
+  <section id="autore-due" class="container npgw-legends-author">
+    <h1 class="highlight"><span lang="it">Autore: Nome Autore II</span><span lang="en">Author: Author Name II</span></h1>
+    <article class="season npgw-legend-story" id="racconto-tre">
+      <h2><span lang="it">Il giuramento della notte</span><span lang="en">The Oath of the Night</span></h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas at magna id risus volutpat convallis. Suspendisse vel mi ullamcorper, iaculis dolor vel, porttitor quam.</p>
+      <p>Nam ultrices suscipit gravida. Donec ac metus vitae lacus faucibus elementum. Vivamus luctus elementum enim, vel faucibus neque volutpat eu.</p>
+      <div role="group" class="episodes">
+        <div class="episode-number">No. #1</div>
+        <figure class="episode"><img src="img/game_on/leggende-tab.png" alt="Illustrazione segnaposto" loading="lazy" decoding="async"></figure>
+        <div class="controls"><button class="prev" onclick="prevEp(this)" aria-label="Immagine precedente">&#10094;</button><button class="next" onclick="nextEp(this)" aria-label="Immagine successiva">&#10095;</button></div>
+      </div>
+      <p>Donec tincidunt leo at nibh feugiat semper. Nam aliquam arcu id turpis pellentesque dictum. Integer facilisis consequat mi, vitae consectetur augue.</p>
+    </article>
+  </section>
+
+  <section id="game-on" class="character-profile container" data-npgw-game-on></section>
+</main>
+
+<footer id="npgw-footer"></footer>
+<script src="js/game-on.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/main.js"></script>
+<script src="js/racconti.js" defer></script>
+<script src="/js/analytics.js"></script>
+</body>
+</html>

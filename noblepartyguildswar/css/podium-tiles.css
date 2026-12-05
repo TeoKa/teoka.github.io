@@ -1,0 +1,54 @@
+/* Podio finale condiviso fra Award e classifiche Gilde. */
+.npgw-embed .npgw-medal-rank-1{background:linear-gradient(125deg,#c6b384,#e3d6b5 55%,#ccbb91);border:1px solid #d1bd91;color:#28241d}
+.npgw-embed .npgw-medal-rank-2{background:linear-gradient(125deg,#b2bac1,#dbe0e3 55%,#bbc4ca);border:1px solid #c8cfd5;color:#20262d}
+.npgw-embed .npgw-medal-rank-3{background:linear-gradient(125deg,#b89580,#ddc2ae 55%,#c3a28d);border:1px solid #c8a78e;color:#2b211b}
+.npgw-embed .npgw-medal-rank-1 .npgw-award-rank,.npgw-embed .npgw-medal-rank-2 .npgw-award-rank,.npgw-embed .npgw-medal-rank-3 .npgw-award-rank{color:#202028}
+.npgw-embed .npgw-medal-rank-1 .npgw-award-score,.npgw-embed .npgw-medal-rank-2 .npgw-award-score,.npgw-embed .npgw-medal-rank-3 .npgw-award-score{color:#212020}
+.npgw-embed .npgw-medal-pending{font-weight:600;opacity:.8}
+.npgw-embed .npgw-sovereign-tile{color:#fff;min-width:0;font:16px/1.45 var(--font,Inter,system-ui,sans-serif)}
+.npgw-embed .npgw-sovereign-head{display:flex;align-items:center;gap:16px;padding:18px;margin-bottom:14px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.05)}
+.npgw-embed .npgw-sovereign-head h2{font-size:clamp(23px,4vw,32px);margin:4px 0;text-align:left}
+.npgw-embed .npgw-sovereign-head p{font-size:14px;color:#bdc9d6;margin:5px 0 0}
+.npgw-embed .npgw-sovereign-picture{width:56px;height:56px;flex:0 0 56px;position:relative;display:grid;place-items:center;overflow:hidden;background:rgba(20,20,20,.2);border-radius:9px}
+.npgw-embed .npgw-sovereign-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.npgw-embed .npgw-sovereign-picture.award{width:76px;height:76px;flex-basis:76px;border:1px dashed rgba(255,255,255,.4)}
+.npgw-embed .npgw-sovereign-placeholder{font-size:22px;color:#51545c}
+.npgw-embed .npgw-sovereign-list{display:grid;gap:12px}
+.npgw-embed .npgw-sovereign-row{display:grid;grid-template-columns:45px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:13px}
+.npgw-embed .npgw-sovereign-rank{font-size:24px;text-align:center;font-variant-numeric:tabular-nums}
+.npgw-embed .npgw-sovereign-guilds{display:grid;gap:11px;min-width:0}
+.npgw-embed .npgw-sovereign-guild{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:0;padding:4px 0 12px;border-bottom:1px solid rgba(0,0,0,.18)}
+.npgw-embed .npgw-sovereign-guild:last-child{border-bottom:none;padding-bottom:0}
+.npgw-embed .npgw-sovereign-guild-identity{display:grid;grid-template-columns:56px minmax(80px,1fr) minmax(140px,220px);gap:12px;align-items:center;min-width:0}
+.npgw-embed .npgw-sovereign-picture.crest{border:2px solid var(--npgw-sovereign-accent)}
+.npgw-embed .npgw-sovereign-picture.leader{border:2px solid var(--npgw-sovereign-accent)}
+.npgw-embed .npgw-sovereign-picture.leader img{object-fit:cover}
+.npgw-embed .npgw-sovereign-guild-name{font-size:clamp(17px,2.5vw,23px);overflow-wrap:anywhere}
+.npgw-embed .npgw-sovereign-principal{display:flex;align-items:center;gap:9px;min-width:0}
+.npgw-embed .npgw-sovereign-principal>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.npgw-embed .npgw-sovereign-principal>div span{font-size:11px;font-weight:650;color:#34291f}
+.npgw-embed .npgw-sovereign-principal>div strong{font-size:14px;overflow-wrap:anywhere}
+.npgw-embed .npgw-sovereign-paladins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.npgw-embed .npgw-sovereign-paladins{min-width:0;display:flex;flex-direction:column;gap:7px;padding:9px;border-radius:9px;background:rgba(0,0,0,.085);align-self:stretch}
+.npgw-embed .npgw-sovereign-paladins-label{font-size:13px;font-weight:800;color:#352b25}
+.npgw-embed .npgw-sovereign-paladin-people{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+.npgw-embed .npgw-sovereign-paladin-person{display:flex;align-items:center;gap:7px;min-width:0;flex:1 1 135px;max-width:100%}
+.npgw-embed .npgw-sovereign-picture.paladin{width:39px;height:39px;flex-basis:39px;border:1px solid rgba(0,0,0,.25)}
+.npgw-embed .npgw-sovereign-picture.paladin img{object-fit:cover}
+.npgw-embed .npgw-sovereign-paladin-info{display:flex;flex-direction:column;gap:1px;min-width:0}
+.npgw-embed .npgw-sovereign-paladin-info strong{font-size:13px;overflow-wrap:anywhere}
+.npgw-embed .npgw-sovereign-paladin-info small{font-size:10px;color:#392c22}
+@media(max-width:900px){
+ .npgw-embed .npgw-sovereign-guild-identity{grid-template-columns:48px minmax(0,1fr)}
+ .npgw-embed .npgw-sovereign-principal{grid-column:1/-1}
+ .npgw-embed .npgw-sovereign-paladins-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .npgw-embed .npgw-sovereign-picture{width:48px;height:48px;flex-basis:48px}
+}
+@media(max-width:540px){
+ .npgw-embed .npgw-sovereign-row{grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px}
+ .npgw-embed .npgw-sovereign-rank{font-size:19px}
+ .npgw-embed .npgw-sovereign-head{padding:12px}
+ .npgw-embed .npgw-sovereign-picture.award{width:56px;height:56px;flex-basis:56px}
+ .npgw-embed .npgw-sovereign-paladins-grid{grid-template-columns:1fr}
+ .npgw-embed .npgw-sovereign-paladin-person{flex:1 1 125px}
+}

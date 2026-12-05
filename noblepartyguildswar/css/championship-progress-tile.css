@@ -1,0 +1,30 @@
+/* Progresso complessivo: stesso tema vetro scuro delle altre tabelle NPGW. */
+.npgw-embed:has(.npgw-championship-progress) { width:100%; min-width:0; }
+.npgw-embed .npgw-tile-content.npgw-championship-progress { overflow-x:auto; min-width:0; }
+.npgw-championship-progress .npgw-progress-table {
+  width:100%; min-width:540px; margin:0 auto; text-align:center;
+  font-family:Arial,sans-serif; font-weight:600;
+}
+.npgw-championship-progress .npgw-progress-table thead th {
+  background:var(--glass-strong,rgba(255,255,255,.08)) !important;
+  color:var(--ink,#f2f4f7) !important;
+}
+.npgw-championship-progress .npgw-progress-table tbody th {
+  text-align:left; color:var(--ink,#f2f4f7);
+  font-weight:600; white-space:normal;
+}
+.npgw-championship-progress .npgw-progress-table tbody td {
+  font-variant-numeric:tabular-nums; color:var(--ink,#f2f4f7);
+}
+.npgw-championship-progress .npgw-progress-table .npgw-progress-percent {
+  color:#a5e3b5 !important; font-weight:700;
+}
+.npgw-championship-progress .npgw-progress-table tbody tr:hover th,
+.npgw-championship-progress .npgw-progress-table tbody tr:hover td {
+  background-color:transparent !important;
+}
+@media(max-width:700px){
+  .npgw-championship-progress .npgw-progress-table { font-size:14px; }
+  .npgw-championship-progress .npgw-progress-table th,
+  .npgw-championship-progress .npgw-progress-table td { padding:10px 8px; }
+}

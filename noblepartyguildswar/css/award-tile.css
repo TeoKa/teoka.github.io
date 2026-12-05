@@ -1,0 +1,47 @@
+/* Award: classifica riutilizzabile, indipendente dalla pagina che la ospita. */
+.npgw-embed .npgw-award-tile{min-width:0;color:#fff;font:16px/1.45 var(--font,Inter,system-ui,sans-serif)}
+.npgw-embed .npgw-award-head{display:flex;align-items:center;gap:15px;padding:17px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.055)}
+.npgw-embed .npgw-award-icon{--npgw-award-accent:#aaa;display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;position:relative;border-radius:11px;border:2px solid var(--npgw-award-accent);overflow:hidden;background:rgba(255,255,255,.06)}
+.npgw-embed .npgw-award-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.npgw-embed .npgw-award-icon-fallback{font-size:20px;color:#bbc6d3;font-weight:750}
+.npgw-embed .npgw-award-eyebrow{display:block;color:#bbc5d4;font-size:11px;letter-spacing:.15em}
+.npgw-embed .npgw-award-head h2{font-size:clamp(22px,3.5vw,30px);line-height:1.15;margin:6px 0;text-align:left}
+.npgw-embed .npgw-award-title-description{font-size:14px;color:#c4cbd5;margin:6px 0 0}
+.npgw-embed .npgw-award-class-description{color:#b8c5d4;font-size:12px;margin:-6px 0 12px}
+.npgw-embed .npgw-award-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.npgw-embed .npgw-award-ranking{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.045);padding:14px;border-radius:13px;min-width:0}
+.npgw-embed .npgw-award-ranking h3{font-size:19px;margin:0 0 12px;text-align:left}
+.npgw-embed .npgw-award-ranking-row{display:grid;grid-template-columns:35px minmax(0,1fr) 72px;gap:8px;align-items:start;border-top:1px solid rgba(255,255,255,.12);padding:10px 0}
+/* Nei podi statici la fascia con i giocatori è indipendente dal punteggio:
+   ex aequo numerosi aumentano l'altezza senza nascondere BWA/numero vittorie. */
+.npgw-embed .npgw-award-ranking-row:is(.npgw-medal-rank-1,.npgw-medal-rank-2,.npgw-medal-rank-3){
+  grid-template-columns:minmax(0,1fr) max-content;
+  grid-template-rows:auto auto;
+  align-items:center;
+  gap:10px 12px;
+  padding:12px;
+  margin-top:8px;
+  border-radius:10px;
+}
+.npgw-embed .npgw-award-ranking-row:is(.npgw-medal-rank-1,.npgw-medal-rank-2,.npgw-medal-rank-3) .npgw-award-rank{grid-column:1;grid-row:1;font-size:17px}
+.npgw-embed .npgw-award-ranking-row:is(.npgw-medal-rank-1,.npgw-medal-rank-2,.npgw-medal-rank-3) .npgw-award-score{grid-column:2;grid-row:1;min-width:68px;justify-self:end;white-space:nowrap;font-size:17px}
+.npgw-embed .npgw-award-ranking-row:is(.npgw-medal-rank-1,.npgw-medal-rank-2,.npgw-medal-rank-3) .npgw-award-players{grid-column:1/-1;grid-row:2;align-self:start;min-width:0}
+.npgw-embed .npgw-award-rank{color:#acbad1;font-weight:650}
+.npgw-embed .npgw-award-players{min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.npgw-embed .npgw-award-players strong{font-weight:650}
+.npgw-embed .npgw-award-player{display:inline-flex;gap:8px;align-items:center;min-width:0;max-width:100%}
+.npgw-embed .npgw-award-player strong{overflow-wrap:anywhere}
+.npgw-embed .npgw-award-player-portrait{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;position:relative;overflow:hidden;border-radius:8px;background:rgba(24,27,30,.12);border:1px solid rgba(38,35,31,.22)}
+.npgw-embed .npgw-award-player-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.npgw-embed .npgw-award-player-placeholder{font-size:18px;color:rgba(30,34,40,.5)}
+.npgw-embed .npgw-award-score{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+.npgw-embed .npgw-award-notice{color:#a4dbbb;font-size:11px}
+.npgw-embed .npgw-award-description,.npgw-embed .npgw-award-footer{font-size:13px;color:#b8c7d7;margin:12px 0}
+.npgw-embed .npgw-award-empty{color:#aab8c6;font-size:14px}
+@media(max-width:700px){
+  .npgw-embed .npgw-award-grid{grid-template-columns:1fr}
+  .npgw-embed .npgw-award-ranking{padding:12px}
+  .npgw-embed .npgw-award-ranking-row{grid-template-columns:28px minmax(0,1fr) 62px;font-size:14px}
+  .npgw-embed .npgw-award-ranking-row:is(.npgw-medal-rank-1,.npgw-medal-rank-2,.npgw-medal-rank-3){grid-template-columns:minmax(0,1fr) max-content;padding:10px;gap:8px}
+  .npgw-embed .npgw-award-player-portrait{flex-basis:34px;width:34px;height:34px}
+}

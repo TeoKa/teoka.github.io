@@ -1,0 +1,58 @@
+/* Agorà e Gilde: card panoramiche con nickname completo e artwork non ritagliato. */
+.npgw-character-tile {
+  position:relative; isolation:isolate; scroll-margin-top:85px;
+  display:grid; grid-template-columns:minmax(220px,38%) minmax(0,1fr);
+  align-items:center; gap:clamp(18px,3vw,36px); min-width:0;
+  margin:22px 0; padding:clamp(16px,2.5vw,30px);
+  border:1px solid rgba(255,255,255,.23); border-radius:17px;
+  background:linear-gradient(125deg,#161a20,#090c10); color:#fff; overflow:hidden;
+}
+.npgw-character-tile[hidden] { display:none!important; }
+.npgw-character-gallery { position:relative; z-index:2; display:flex; flex-direction:column; align-items:flex-start; gap:15px; min-width:0; }
+.npgw-character-image { display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; }
+.npgw-character-image--face {
+  position:relative; flex:0 0 auto; width:clamp(105px,15vw,155px); aspect-ratio:1;
+  border:3px solid var(--npgw-character-face-border,#939AA3); border-radius:14px;
+  background:linear-gradient(145deg,#334c6c,#15253b);
+}
+.npgw-character-image--face img { display:block; width:100%; height:100%; object-fit:cover; }
+.npgw-character-image--nickname {
+  width:100%; min-height:90px; max-height:220px; padding:0;
+  background:transparent; border:0; border-radius:0;
+}
+.npgw-character-image--nickname img {
+  display:block; width:100%; max-height:220px; height:auto;
+  object-fit:contain; object-position:left center;
+}
+.npgw-character-image--art {
+  position:absolute; z-index:1; inset:0 0 0 auto; width:62%; height:100%;
+  display:flex; justify-content:flex-end; align-items:center;
+  pointer-events:none; opacity:.86;
+  -webkit-mask-image:linear-gradient(90deg,transparent,black 24%);
+  mask-image:linear-gradient(90deg,transparent,black 24%);
+}
+.npgw-character-image--art img {
+  display:block; width:100%; height:100%; object-fit:contain; object-position:right center;
+}
+.npgw-character-image-placeholder { display:grid; place-items:center; font-size:clamp(30px,6vw,65px); color:#93a9c0; opacity:.55; }
+.npgw-character-description {
+  position:relative; z-index:2; min-width:0; padding:18px;
+  border-radius:13px; background:transparent; overflow-wrap:break-word;
+  text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.65);
+}
+.npgw-character-description h2 { margin:0 0 12px; color:#fff; font-size:clamp(22px,3vw,32px); line-height:1.2; }
+.npgw-character-description p { margin:0; line-height:1.65; color:#f3f3f3; }
+/* I personaggi di lore delle Gilde hanno una sola immagine completa, mai tagliata. */
+.npgw-character-tile.npgw-single-character { grid-template-columns:minmax(190px,37%) minmax(0,1fr); }
+.npgw-single-character figure { position:relative; z-index:1; min-width:0; margin:0; display:grid; place-items:center; }
+.npgw-single-character figure img { display:block; width:100%; max-height:470px; height:auto; object-fit:contain; border-radius:10px; }
+@media(max-width:750px){
+  .npgw-character-tile,.npgw-character-tile.npgw-single-character { grid-template-columns:minmax(0,1fr); gap:12px; padding:14px; }
+  .npgw-character-gallery { display:grid; grid-template-columns:90px minmax(0,1fr); align-items:center; gap:12px; }
+  .npgw-character-image--face { width:90px; }
+  .npgw-character-image--nickname { width:100%; min-height:55px; max-height:130px; }
+  .npgw-character-image--nickname img { max-height:130px; }
+  .npgw-character-image--art { width:100%; opacity:.7; }
+  .npgw-character-description { padding:13px; background:transparent; }
+  .npgw-single-character figure img { max-height:360px; }
+}

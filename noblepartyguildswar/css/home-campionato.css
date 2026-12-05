@@ -1,0 +1,50 @@
+/* Solo per la nuova Home e pagina Campionato. Non modifica i componenti globali. */
+.npgw-home-intro { max-width:900px; margin:0 auto 24px; text-align:center; }
+.npgw-home-guild-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:20px auto 28px; }
+.npgw-home-guild { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:136px; min-width:0; padding:18px 10px; border:1px solid color-mix(in srgb,var(--guild-color) 65%,transparent); border-radius:14px; background:rgba(255,255,255,.045); color:var(--guild-color); text-decoration:none; font-size:19px; font-weight:800; }
+.npgw-home-guild:hover,.npgw-home-guild:focus-visible { background:rgba(255,255,255,.12); transform:translateY(-2px); }
+.npgw-home-guild img { display:block; width:62px; height:62px; object-fit:contain; }
+.npgw-home-action { display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.11); border-radius:10px; padding:11px 18px; color:#fff; font-weight:700; text-decoration:none; }
+.npgw-home-action:hover { background:rgba(255,255,255,.2); color:#fff; }
+.npgw-home-overview { margin:22px auto; max-width:670px; }
+.npgw-home-progress-card { display:flex; flex-direction:column; align-items:center; gap:12px; padding:22px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.05); border-radius:15px; text-align:center; }
+.npgw-home-progress-card strong { font-size:clamp(28px,5vw,46px); color:#fff; }
+.npgw-home-progress-track { height:10px; border-radius:20px; overflow:hidden; width:100%; background:rgba(255,255,255,.18); }
+.npgw-home-progress-fill { height:100%; background:#107c10; border-radius:20px; }
+.npgw-campaign-section { padding-top:18px; }
+.npgw-campaign-section .npgw-tile-content { margin-top:12px; }
+@media(max-width:700px){.npgw-home-guild-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.npgw-home-guild{min-height:116px;font-size:16px}.npgw-home-guild img{width:48px;height:48px}}
+
+/* Nelle schede Game On l'immagine rimane indipendente; titolo e intero testo sono cliccabili. */
+.character-profile .character .character-bio { min-width:0; max-width:100%; }
+.character-profile .character-bio .npgw-gameon-link {
+  display:block; box-sizing:border-box; width:100%; max-width:100%; min-width:0; text-decoration:none; color:inherit;
+  padding:14px 18px; border:1px solid rgba(255,255,255,.22);
+  border-radius:12px; background:rgba(255,255,255,.045);
+  transition:background .18s ease,border-color .18s ease;
+}
+.character-profile .character-bio .npgw-gameon-link:hover,
+.character-profile .character-bio .npgw-gameon-link:focus-visible {
+  background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.52);
+  color:#fff; outline-offset:3px;
+}
+.character-profile .character-bio .npgw-gameon-link h1 {
+  display:block; position:static; width:auto; max-width:100%; min-width:0;
+  margin:0 0 10px; font-size:clamp(1.2rem,3vw,1.85rem); line-height:1.2;
+  white-space:normal; overflow-wrap:anywhere; word-break:normal;
+}
+.character-profile .character-bio .npgw-gameon-link p {
+  max-width:100%; margin:0; white-space:normal; overflow-wrap:break-word;
+}
+
+/* La scheda Gilde non è un link: lo sono solo gli stemmi. */
+.character-profile .npgw-gameon-guild-card .character-bio{min-width:0;width:100%;max-width:100%;overflow:hidden}
+.character-profile .npgw-gameon-guild-card .character-bio>h1{
+  position:static;width:auto;max-width:100%;margin:0 0 14px;
+  font-size:clamp(1.2rem,3vw,1.85rem);line-height:1.2;white-space:normal;
+}
+.npgw-gameon-guilds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:100%;min-width:0}
+.npgw-gameon-guilds>a{display:flex;min-width:0;min-height:64px;align-items:center;justify-content:center;padding:7px;border:1px solid rgba(255,255,255,.15);border-radius:11px;background:rgba(255,255,255,.035)}
+.npgw-gameon-guilds>a:hover,.npgw-gameon-guilds>a:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
+.npgw-gameon-guilds img{display:block;width:min(100%,66px);height:66px;max-height:100%;object-fit:contain}
+@media(max-width:520px){.npgw-gameon-guilds{gap:6px}.npgw-gameon-guilds>a{padding:4px;min-height:48px}.npgw-gameon-guilds img{width:min(100%,48px);height:48px}}

@@ -1,0 +1,10 @@
+.npgw-regole-toolbar{display:flex;flex-wrap:wrap;align-items:start;gap:8px;margin:24px auto;padding:14px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:rgba(255,255,255,.04)}
+.npgw-regole-toolbar button,.npgw-regole-back{border:1px solid rgba(230,193,137,.5);background:#27211a;color:#f4dfbf;border-radius:9px;padding:10px 13px;cursor:pointer}
+.npgw-regole-toolbar button:hover,.npgw-regole-back:hover{background:#483624}
+.npgw-regole-toolbar>button{padding:7px 12px;font-size:.88rem}
+.npgw-regole-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;padding-top:6px}
+.npgw-regole-links button{width:100%;min-width:0;padding:9px 10px;text-align:center;line-height:1.25;font-size:.9rem;overflow-wrap:anywhere}
+@media(max-width:700px){.npgw-regole-links{grid-template-columns:1fr}.npgw-regole-toolbar{padding:11px}}
+section.npgw-rule-collapsed> :not(h1){display:none!important}
+.npgw-regole-back{display:block;margin:25px auto 8px}
+section#riepilogo,section#definizioni,section#regole,section#calcolo,section#performance{scroll-margin-top:75px}

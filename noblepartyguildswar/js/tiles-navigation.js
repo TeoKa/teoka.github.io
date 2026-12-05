@@ -1,0 +1,77 @@
+/** Navigazione fra tile NPGW, nella stessa pagina oppure fra pagine diverse. */
+const defaults = {
+  player: { target: '#consulta-giocatore', page: 'consulta-giocatore.html' },
+  compare: { target: '#consulta-giocatore', page: 'consulta-giocatore.html' },
+  guild: { target: '#consulta-classifica-gilde', page: 'consulta-classifica-gilde.html' },
+  'guild-compare': { target: '#consulta-classifica-gilde', page: 'consulta-classifica-gilde.html' },
+};
+
+function config(kind) {
+  const navigation=globalThis.NPGW_TILE_NAVIGATION||{};
+  const fallback=kind==='compare'?'player':kind==='guild-compare'?'guild':kind;
+  const configured=(fallback!==kind?navigation[fallback]:null)||navigation[kind]||{};
+  const base = { ...defaults[kind], ...configured };
+  if (!configured.page && location.pathname.endsWith('-offline.html')) {
+    base.page = defaults[kind].page.replace('.html', '-offline.html');
+  }
+  return base;
+}
+
+function params(kind, player) {
+  return kind === 'compare' ? { first: player,mode:'compare' } :
+    kind === 'guild-compare' ? { firstGuild:player,mode:'compare' } :
+    kind === 'guild' ? { guild: player } : { player };
+}
+
+export function tileDestination(kind, player) {
+  const { page, target } = config(kind);
+  const url = new URL(page, location.href);
+  for (const [key, value] of Object.entries(params(kind, player))) url.searchParams.set(key, value);
+  if (target?.startsWith('#')) url.hash = target;
+  return url.href;
+}
+
+function localHost(kind) {
+  const { target } = config(kind);
+  const configured = target ? document.querySelector(target) : null;
+  const compatible=kind==='compare'?'player':kind==='guild-compare'?'guild':kind;
+  return [kind,compatible].includes(configured?.dataset.npgwTile) ? configured :
+    document.querySelector(`[data-npgw-tile="${compatible}"]`)||document.querySelector(`[data-npgw-tile="${kind}"]`);
+}
+
+export function selectTilePlayer(host, kind, player) {
+  if(host.npgwCompositeController)return host.npgwCompositeController.navigate(kind,player);
+  const first = host.querySelector('[data-npgw-select="first"]');
+  if (!first || ![...first.options].some(option => option.value === player)) return false;
+  first.value = player;
+  if (kind === 'compare') {
+    const second = host.querySelector('[data-npgw-select="second"]');
+    if (second && second.value === player) {
+      const different = [...second.options].find(option => option.value !== player);
+      if (different) second.value = different.value;
+    }
+  }
+  first.dispatchEvent(new Event('change', { bubbles: true }));
+  host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return true;
+}
+
+export function tileActionLink(label, kind, player) {
+  const link = document.createElement('a');
+  link.className = 'npgw-action-link';
+  link.textContent = label;
+  link.href = tileDestination(kind, player);
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const source=link.closest('[data-npgw-tile]');
+    if(source?.npgwCompositeController){
+      const requested=new CustomEvent('npgw:local-navigation',{bubbles:true,cancelable:true,detail:{kind,entity:player}});
+      source.dispatchEvent(requested);
+      if(requested.defaultPrevented){event.preventDefault();return;}
+    }
+    const host = localHost(kind);
+    if (!host || !selectTilePlayer(host, kind, player)) return;
+    event.preventDefault();
+  });
+  return link;
+}

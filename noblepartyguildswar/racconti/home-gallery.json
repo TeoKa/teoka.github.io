@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "src": "racconti/chronicles/ribellione-veleno/VELENO_1_sootz_patrifu.png"
+    },
+    {
+      "src": "racconti/leggende/karmic/ribellione-veleno/veleno_7.jpg"
+    },
+    {
+      "src": "racconti/chronicles/ribellione-veleno/VELENO_3_swine_3.png"
+    },
+    {
+      "src": "racconti/leggende/karmic/ribellione-veleno/veleno_8.jpg"
+    },
+    {
+      "src": "racconti/chronicles/ribellione-veleno/VELENO_1_baudo.png"
+    },
+    {
+      "src": "racconti/leggende/karmic/ribellione-veleno/veleno_5.jpg"
+    },
+    {
+      "src": "racconti/chronicles/ribellione-amici/AMICI_4_maul_pericolo_.png"
+    },
+    {
+      "src": "racconti/leggende/karmic/ribellione-amici/ribellione-amici-19.webp"
+    },
+    {
+      "src": "racconti/chronicles/ribellione-amici/AMICI_3_veicolo_copter_noble.png"
+    },
+    {
+      "src": "racconti/chronicles/ribellione-amici/AMICI_4_scrigno_0.png"
+    },
+    {
+      "src": "racconti/leggende/karmic/ribellione-amici/ribellione-amici-27.webp"
+    },
+    {
+      "src": "racconti/chronicles/the-blackmail/MAIL_tigro_pino.webp"
+    },
+    {
+      "src": "racconti/chronicles/il-terzo-match/TERZO_karmic_copter.webp"
+    },
+    {
+      "src": "racconti/chronicles/impatto/IMPATTO_campioni.webp"
+    },
+    {
+      "src": "racconti/chronicles/vasellina/VASELLINA_bottega.jpg"
+    },
+    {
+      "src": "racconti/chronicles/cena-di-natale/NATALE_regali.webp"
+    },
+    {
+      "src": "racconti/chronicles/notte-del-solstizio/NOTTE_aquila_1.webp"
+    },
+    {
+      "src": "racconti/chronicles/fondatori/FOND_valore_sandtrap.webp"
+    },
+    {
+      "src": "racconti/chronicles/the-great-lan-pt2/TGL_2_pericolo.webp"
+    },
+    {
+      "src": "racconti/chronicles/the-great-lan-pt2/TGL_2_cobra.webp"
+    },
+    {
+      "src": "racconti/chronicles/mr-glimpse-3-sec/SIDE_GLIMPSE_Sootz.webp"
+    },
+    {
+      "src": "racconti/chronicles/the-great-lan-pt1/TGL_1_tigrozzo.webp"
+    },
+    {
+      "src": "racconti/chronicles/the-great-lan-pt1/TGL_1.webp"
+    },
+    {
+      "src": "racconti/chronicles/lan/LAN.webp"
+    },
+    {
+      "src": "racconti/chronicles/lan/LAN_1.webp"
+    }
+  ],
+  "diagnostics": {
+    "errors": [],
+    "notices": []
+  }
+}

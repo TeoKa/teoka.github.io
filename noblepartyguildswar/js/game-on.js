@@ -1,0 +1,109 @@
+/* Schede Game On condivise: aggiorna QUI titoli, testi, immagini e destinazioni. */
+(function () {
+  'use strict';
+  const cards = [
+    { page:'regolamento.html', image:'img/game_on/regolamento.webp', alt:'Rules!', title:'Rules!',
+      it:'Prima di giocare, leggi il Regolamento: tutte le regole e i punteggi di Noble Party Guilds War.',
+      en:'Before playing, explore the Rules: everything about the championship rules and scores.' },
+    { page:'campionato.html', image:'img/game_on/campionato-tab.png', alt:'Campionato', title:'Campionato',
+      it:'Segui il Campionato: Guerre, risultati, roadmap e Side Quest ancora proponibili.',
+      en:'Follow the Championship: Wars, results, roadmap and Side Quests you can still propose.' },
+    { page:'agora.html', image:'img/game_on/agora.webp', alt:'Agorà', title:'Agorà',
+      it:'Entra nell’Agorà, dove i Mercenari attendono e nascono nuove alleanze.',
+      en:'Enter the Agora, where Mercenaries gather and new alliances are forged.' },
+    { page:'chronicles.html', image:'img/game_on/chronicles.webp', alt:'Chronicles', title:'Chronicles',
+      it:'Le Guerre del Campionato prendono vita nelle cronache di NobleBrassMan, tra imprese, rivalità e momenti indimenticabili.',
+      en:'The Championship Wars come alive in NobleBrassMan’s chronicles, filled with heroic feats, rivalries and unforgettable moments.' },
+    { page:'leggende.html', image:'img/game_on/leggende-tab.png', alt:'Leggende', title:'Leggende', enTitle:'Legends',
+      it:'Le storie originali nate dalla fantasia dei partecipanti: avventure, ricordi e leggende di Noble Party Guilds War.',
+      en:'Original tales from the imagination of the participants: adventures, memories and legends of Noble Party Guilds War.' },
+    { page:'backlog.html', image:'img/game_on/backlog.webp', alt:'Backlog', title:'Backlog',
+      it:'Esplora il Backlog: le sfide e le attività disponibili per le Gilde.',
+      en:'Explore the Backlog: challenges and activities available to the Guilds.' },
+    { page:'awards.html', image:'img/game_on/awards.webp', alt:'Awards', title:'Awards',
+      it:'Scopri gli Award e i premi assegnati ai migliori giocatori e alle Gilde.',
+      en:'Discover the Awards and honors earned by the best players and Guilds.' },
+    { page:'scores.html', image:'img/game_on/scores.webp', alt:'Scores', title:'Scores',
+      it:'Consulta le classifiche, le performance e le statistiche aggiornate del Campionato.',
+      en:'Explore the championship rankings, performances and latest statistics.' },
+    { page:'storia.html', image:'img/game_on/storia.webp', alt:'Storia Ufficiale', title:'Storia Ufficiale', enTitle:'Official Story',
+      it:'Scopri la Storia Ufficiale di Noble Party Guilds War: l’Aetherium, le sue origini e gli eventi che danno vita al Campionato.',
+      en:'Discover the Official Story of Noble Party Guilds War: the Aetherium, its origins and the events that bring the Championship to life.' }
+  ];
+  const guilds = ['Ade','Aquila','Bastione','Cobra','Pericolo','Sciabola','Valchiria','Valore'];
+
+  function renderGuilds(current) {
+    const article=document.createElement('article');
+    article.className='character npgw-gameon-guild-card';
+    const figure=document.createElement('figure');
+    const cover=document.createElement('img');
+    cover.src='img/game_on/gilde.webp';cover.alt='Gilde';cover.loading='lazy';cover.decoding='async';
+    figure.append(cover);
+    const bio=document.createElement('section');bio.className='character-bio';
+    const heading=document.createElement('h1');heading.className='mb-1';
+    const it=document.createElement('span');it.lang='it';it.textContent='Gilde';
+    const en=document.createElement('span');en.lang='en';en.textContent='Guilds';
+    heading.append(it,en);
+    const grid=document.createElement('div');grid.className='npgw-gameon-guilds';
+    for(const guild of guilds) {
+      const slug=guild.toLowerCase();
+      if(current===`${slug}.html`)continue;
+      const link=document.createElement('a');link.href=`${slug}.html`;
+      link.setAttribute('aria-label',guild);link.title=guild;
+      const icon=document.createElement('img');icon.src=`img/icons/${slug}.png`;
+      icon.alt=guild;icon.loading='lazy';icon.decoding='async';
+      link.append(icon);grid.append(link);
+    }
+    bio.append(heading,grid);article.append(figure,bio);
+    return article;
+  }
+
+  function render() {
+    const mount = document.querySelector('[data-npgw-game-on]');
+    if (!mount) return;
+    const current = decodeURIComponent(window.location.pathname.split('/').pop() || 'home.html').toLowerCase();
+    mount.replaceChildren();
+    const header = document.createElement('h1');
+    header.className = 'highlight';
+    header.textContent = 'Game On';
+    mount.appendChild(header);
+    mount.appendChild(renderGuilds(current));
+    for (const card of cards) {
+      if (card.page === current) continue;
+      const article = document.createElement('article');
+      article.className = 'character';
+      const figure = document.createElement('figure');
+      const image = document.createElement('img');
+      image.src = card.image;
+      image.alt = card.alt;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      figure.appendChild(image);
+      const bio = document.createElement('section');
+      bio.className = 'character-bio';
+      const link = document.createElement('a');
+      link.className = 'npgw-gameon-link';
+      link.href = card.page;
+      const title = document.createElement('h1');
+      title.className = 'mb-1';
+      if (card.enTitle) {
+        const it = document.createElement('span'); it.lang = 'it'; it.textContent = card.title;
+        const en = document.createElement('span'); en.lang = 'en'; en.textContent = card.enTitle;
+        title.append(it, en);
+      } else title.textContent = card.title;
+      const paragraph = document.createElement('p');
+      for (const lang of ['it','en']) {
+        const span = document.createElement('span');
+        span.lang = lang;
+        span.textContent = card[lang];
+        paragraph.appendChild(span);
+      }
+      link.append(title,paragraph);
+      bio.appendChild(link);
+      article.append(figure,bio);
+      mount.appendChild(article);
+    }
+  }
+  // Script incluso dopo <main>: monta prima che main.js inizializzi il cambio lingua.
+  render();
+})();

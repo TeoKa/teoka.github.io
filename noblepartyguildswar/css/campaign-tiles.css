@@ -1,0 +1,69 @@
+/* Campagne NPGW — visualizzazione senza selettori, con snapshot fissabile. */
+.npgw-embed .npgw-campaign-tile{color:#fff;min-width:0;font:16px/1.45 var(--font,Inter,system-ui,sans-serif)}
+.npgw-embed .npgw-campaign-head{padding:18px;margin-bottom:14px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.05)}
+.npgw-embed .npgw-campaign-head h2{margin:5px 0;text-align:left;font-size:clamp(23px,4vw,34px)}
+.npgw-embed .npgw-campaign-eyebrow{font-size:11px;letter-spacing:.15em;color:#b8c6d4}
+.npgw-embed .npgw-campaign-head p{font-size:14px;color:#c2ccd5;margin:8px 0 0}
+.npgw-embed .npgw-campaign-official-list{display:grid;gap:12px}
+.npgw-embed .npgw-campaign-war{padding:15px;border:1px solid rgba(255,255,255,.18);border-radius:13px;background:rgba(255,255,255,.045)}
+.npgw-embed .npgw-campaign-war.unplayed{opacity:.7}
+.npgw-embed .npgw-campaign-war-heading{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px}
+.npgw-embed .npgw-campaign-war-heading h3{font-size:18px;margin:0;flex:1 1 160px;text-align:left}
+.npgw-embed .npgw-campaign-index{font-size:13px;color:#b4c1cc;font-variant-numeric:tabular-nums}
+.npgw-embed .npgw-campaign-score{white-space:nowrap;font-size:19px;font-variant-numeric:tabular-nums}
+.npgw-embed .npgw-campaign-score.pending{font-size:13px;font-weight:500;color:#c4c8d1}
+.npgw-embed .npgw-campaign-versus{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);align-items:center;gap:6px}
+.npgw-embed .npgw-campaign-vs{text-align:center;font-size:12px;font-weight:800;color:#bfc9d5}
+.npgw-embed .npgw-campaign-army{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-width:0}
+.npgw-embed .npgw-campaign-guild{display:inline-flex;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.npgw-embed .npgw-campaign-crest{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;position:relative;background:#252832;border-radius:6px;overflow:hidden;color:#a8b6c7;font-size:10px}
+.npgw-embed .npgw-campaign-crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.npgw-embed .npgw-campaign-tie{font-size:12px;color:#e0c38e;margin:10px 0 0}
+.npgw-embed .npgw-campaign-side-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.npgw-embed .npgw-campaign-side-guild{border:1px solid var(--npgw-campaign-guild);border-radius:13px;background:rgba(255,255,255,.04);padding:14px;min-width:0}
+.npgw-embed .npgw-campaign-side-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.npgw-embed .npgw-campaign-side-campaign{font-size:13px;color:#c5cdd5}
+.npgw-embed .npgw-campaign-slot{padding:10px 0;border-top:1px solid rgba(255,255,255,.13)}
+.npgw-embed .npgw-campaign-slot.available{opacity:.7}
+.npgw-embed .npgw-campaign-slot-heading{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;margin:0 0 8px}
+.npgw-embed .npgw-campaign-slot-heading span{color:#c7d0d8;font-size:12px}
+.npgw-embed .npgw-campaign-slot-heading strong{font-size:14px}
+.npgw-embed .npgw-campaign-slot-result{text-align:center;margin-top:6px}
+.npgw-embed .npgw-campaign-footnote{font-size:13px;color:#b8c6d5;margin:16px 0}
+.npgw-embed .npgw-campaign-roadmap-head{border-color:var(--npgw-campaign-guild,#888)}
+.npgw-embed .npgw-campaign-roadmap-title{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:8px}
+.npgw-embed .npgw-campaign-roadmap-title .npgw-campaign-guild{font-size:21px}
+.npgw-embed .npgw-campaign-roadmap-title .npgw-campaign-crest{width:42px;height:42px;flex-basis:42px}
+.npgw-embed .npgw-campaign-roadmap-title h2{font-size:clamp(20px,3vw,28px);margin:0}
+.npgw-embed .npgw-campaign-roadmap-section{margin:18px 0 28px;min-width:0}
+.npgw-embed .npgw-campaign-roadmap-section>h3{font-size:23px;margin:0 0 4px;text-align:left}
+.npgw-embed .npgw-campaign-roadmap-campaign{font-size:14px;color:#c0c9d4;margin:0 0 12px}
+.npgw-embed .npgw-campaign-roadmap-section .npgw-campaign-side-guild{max-width:none}
+@media(max-width:680px){
+  .npgw-embed .npgw-campaign-side-grid{grid-template-columns:1fr}
+  .npgw-embed .npgw-campaign-guild{font-size:12px}
+  .npgw-embed .npgw-campaign-crest{width:25px;height:25px;flex-basis:25px}
+  .npgw-embed .npgw-campaign-war{padding:12px}
+}
+.npgw-embed .npgw-campaign-war .npgw-campaign-slot-result,.npgw-embed .npgw-campaign-slot .npgw-campaign-slot-result{text-align:center;margin:14px auto 5px;padding:7px 12px;max-width:max-content;border:1px solid rgba(255,255,255,.15);border-radius:9px;background:rgba(255,255,255,.035)}
+.npgw-embed .npgw-campaign-slot-result .npgw-campaign-score{font-size:clamp(23px,3vw,30px);line-height:1.2;font-weight:800;letter-spacing:.03em}
+.npgw-embed .npgw-campaign-versus{grid-template-columns:minmax(0,1fr) minmax(35px,55px) minmax(0,1fr);gap:10px}
+.npgw-embed .npgw-campaign-vs{font-size:clamp(15px,2.2vw,20px);font-weight:900;color:#f3d6a8}
+.npgw-embed .npgw-campaign-army{gap:10px}
+.npgw-embed .npgw-campaign-guild{font-size:clamp(13px,1.7vw,16px);gap:7px}
+.npgw-embed .npgw-campaign-crest{width:clamp(38px,4vw,49px);height:clamp(38px,4vw,49px);flex:0 0 clamp(38px,4vw,49px);background:transparent}
+@media(max-width:600px){.npgw-embed .npgw-campaign-versus{gap:4px;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}.npgw-embed .npgw-campaign-guild{flex-direction:column;text-align:center;font-size:12px}.npgw-embed .npgw-campaign-crest{width:38px;height:38px;flex-basis:38px}}
+/* Stemmi dinamici: ogni Gilda riceve più spazio nelle Armate più piccole. */
+.npgw-embed .npgw-campaign-army--1{--npgw-crest-size:clamp(65px,7vw,86px)}
+.npgw-embed .npgw-campaign-army--2{--npgw-crest-size:clamp(53px,5.5vw,70px)}
+.npgw-embed .npgw-campaign-army--3{--npgw-crest-size:clamp(43px,4.8vw,58px)}
+.npgw-embed .npgw-campaign-army--4{--npgw-crest-size:clamp(36px,4vw,49px)}
+.npgw-embed .npgw-campaign-army .npgw-campaign-crest{width:var(--npgw-crest-size);height:var(--npgw-crest-size);flex:0 0 var(--npgw-crest-size)}
+.npgw-embed .npgw-campaign-army--1 .npgw-campaign-guild,.npgw-embed .npgw-campaign-army--2 .npgw-campaign-guild{font-size:clamp(15px,1.8vw,19px)}
+@media(max-width:600px){
+ .npgw-embed .npgw-campaign-army--1{--npgw-crest-size:66px}
+ .npgw-embed .npgw-campaign-army--2{--npgw-crest-size:50px}
+ .npgw-embed .npgw-campaign-army--3{--npgw-crest-size:40px}
+ .npgw-embed .npgw-campaign-army--4{--npgw-crest-size:34px}
+ .npgw-embed .npgw-campaign-army--1 .npgw-campaign-guild,.npgw-embed .npgw-campaign-army--2 .npgw-campaign-guild{font-size:13px}
+}

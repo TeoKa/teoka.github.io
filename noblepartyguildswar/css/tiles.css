@@ -1,0 +1,127 @@
+/* Componente inseribile nel sito Boxalmatch; nessuna regola globale. */
+@import url('./player-tile.css');
+@import url('./guild-tile.css');
+@import url('./award-tile.css');
+@import url('./war-match-tile.css');
+@import url('./campaign-tiles.css');
+@import url('./guild-ranking-tile.css');
+@import url('./podium-tiles.css');
+@import url('./matrix-tiles.css');
+@import url('./participants-tile.css');
+@import url('./war-proposal-tile.css');
+@import url('./character-tiles.css');
+@import url('./bwa-parameters-tile.css');
+
+.npgw-embed {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink, #fff);
+  font-family: var(--font, Inter, system-ui, sans-serif);
+}
+.npgw-embed, .npgw-embed * { box-sizing: border-box; }
+.npgw-embed .npgw-player-tile {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  --panel: rgba(255,255,255,.045);
+  --border: rgba(255,255,255,.17);
+  color: var(--ink, #fff);
+  font-family: inherit;
+}
+.npgw-embed .npgw-player-head,
+.npgw-embed .npgw-compare-profile {
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.24);
+}
+.npgw-embed .npgw-player-head { flex-wrap: wrap; }
+.npgw-embed .npgw-panel,
+.npgw-embed .npgw-highlight {
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.17);
+}
+.npgw-embed .npgw-metric-head,
+.npgw-embed .npgw-metric-row,
+.npgw-embed .npgw-line,
+.npgw-embed .npgw-compare-row { border-bottom-color: rgba(255,255,255,.12); }
+.npgw-embed .npgw-player-head h2,
+.npgw-embed .npgw-compare-profile h2 {
+  margin: 2px 0;
+  text-align: left;
+  font-size: clamp(24px,3vw,38px);
+  color: #fff;
+}
+.npgw-embed .npgw-panel h3,
+.npgw-embed .npgw-chart-wrap h4 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  text-align: left;
+  color: #fff;
+}
+.npgw-embed button,
+.npgw-embed select,
+.npgw-embed input {
+  width: auto;
+  max-width: 100%;
+  margin-top: 0;
+  font-family: inherit;
+}
+.npgw-embed button { color: inherit; }
+.npgw-embed button:hover { background-color: rgba(255,255,255,.12); }
+.npgw-embed .npgw-chart-tab.selected { background-color: rgba(255,255,255,.18); }
+.npgw-embed .npgw-chart-tab { border-radius: 10px; }
+.npgw-embed .npgw-action-link { color: #fff; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.25); }
+.npgw-embed .npgw-action-link:hover { background: rgba(255,255,255,.16); }
+.npgw-embed .npgw-profile-actions {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  gap: 9px;
+  margin-top: 14px;
+}
+.npgw-embed .npgw-profile-actions .npgw-action-link {
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.npgw-embed .npgw-icon-toggle:hover { background-color: transparent; }
+.npgw-embed .npgw-icon-toggle.active { background-color: transparent; }
+.npgw-embed .npgw-compare-icon-button.active { background-color: rgba(255,255,255,.08); }
+.npgw-embed .npgw-history { margin-top: 14px; }
+.npgw-embed .npgw-tile-controls {
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;
+  margin-bottom:16px;
+}
+.npgw-embed .npgw-tile-controls label { font-size:15px;font-weight:600;color:#fff; }
+.npgw-embed .npgw-tile-controls select {
+  appearance:none;
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:10px;
+  background:#18181b;
+  color:#fff;
+  padding:9px 30px 9px 12px;
+  font-size:16px;
+  min-width:160px;
+}
+.npgw-embed .npgw-tile-error { color:#ffabab;font-size:14px; }
+@media(max-width:620px){
+  .npgw-embed .npgw-tile-controls { align-items:stretch; }
+  .npgw-embed .npgw-tile-controls select { flex:1;min-width:0; }
+  .npgw-embed .npgw-profile-actions .npgw-action-link { flex: 1 1 100%; }
+}
+/* Link tra le tile e i racconti, condivisi fra Scores e calendari. */
+.npgw-war-story-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:12px auto 16px;max-width:100%;}
+.npgw-war-story-link,.npgw-character-scores-link,.npgw-editor-score-link{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:6px;border:1px solid rgba(168,173,180,.55);border-radius:9px;background:#1a1d1b;color:#e3e7e5!important;padding:8px 12px;text-decoration:none!important;font-size:.88rem;font-weight:600;min-height:36px;max-width:100%;}
+.npgw-war-story-link:hover,.npgw-character-scores-link:hover,.npgw-editor-score-link:hover{border-color:#107c10;background:#253429;}
+.npgw-character-scores-link{margin-top:14px;position:relative;z-index:3;}
+.npgw-participant-clickable{cursor:pointer;}
+.npgw-participant-clickable:focus-visible{outline:2px solid #107c10;outline-offset:3px;}
+.npgw-editor-entry>.npgw-editor-score-link{margin:8px 10px 8px auto;}
+#npgw-scores-indice{scroll-margin-top:85px;}
+#npgw-scores-indice .npgw-regole-links button{max-width:100%;white-space:normal;}
+section#categoria,section#gilde,section#statistiche,section#accesso,section#con-contro,section#guerre,section#errata-corrige,[data-npgw-tile]{scroll-margin-top:85px;}

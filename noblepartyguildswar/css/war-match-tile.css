@@ -1,0 +1,37 @@
+/* Tabellino partita NPGW: tutti i selettori circoscritti al componente. */
+.npgw-embed .npgw-war-tile{min-width:0;color:#fff;font:16px/1.45 var(--font,Inter,system-ui,sans-serif)}
+.npgw-embed .npgw-war-head,.npgw-embed .npgw-war-panel{padding:18px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.045);min-width:0;margin-bottom:14px}
+.npgw-embed .npgw-war-eyebrow{display:block;font-size:12px;letter-spacing:.12em;color:#b8c6d5}
+.npgw-embed .npgw-war-head h2{font-size:clamp(23px,4vw,34px);text-align:left;margin:5px 0 18px}
+.npgw-embed .npgw-war-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.npgw-embed .npgw-war-score>strong{font-size:clamp(22px,4vw,38px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.npgw-embed .npgw-war-army{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-width:0;padding:9px;border:1px solid rgba(255,255,255,.13);border-radius:10px}
+.npgw-embed .npgw-war-guild{display:inline-flex;align-items:center;gap:5px;min-width:0;font-size:14px;font-weight:700}
+.npgw-embed .npgw-war-crest{width:30px;height:30px;flex:0 0 30px;position:relative;display:grid;place-items:center;border-radius:6px;background:#222831;color:#bac5d2;font-size:10px;overflow:hidden}
+.npgw-embed .npgw-war-crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.npgw-embed .npgw-war-tie-note,.npgw-embed .npgw-war-result{font-size:13px;color:#d2bd8d;margin:10px 0 0}
+.npgw-embed .npgw-war-panel h3{font-size:19px;text-align:left;margin:0 0 12px}
+.npgw-embed .npgw-war-match-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px}
+.npgw-embed .npgw-war-match-tab{font:inherit;color:#dee9f5;background:#202731;border:1px solid #65707f;border-radius:9px;padding:9px 12px;cursor:pointer}
+.npgw-embed .npgw-war-match-tab.selected{border-color:#e1e9f4;background:#364555;color:#fff}
+.npgw-embed .npgw-war-match-heading h3{margin:8px 0 4px;font-size:20px}
+.npgw-embed .npgw-war-match-heading p{color:#bcc6d4;font-size:13px;margin:0 0 14px}
+.npgw-embed .npgw-war-versus{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.npgw-embed .npgw-war-versus .npgw-war-army{flex:1 1 100px}
+.npgw-embed .npgw-war-vs{font-size:13px;font-weight:800;color:#c7b6b6}
+.npgw-embed .npgw-war-rank{font-size:12px;color:#d6e4f4;white-space:nowrap}
+.npgw-embed .npgw-war-winner{border-color:#3dbb7c;background:rgba(61,187,124,.07)}
+.npgw-embed .npgw-war-table-scroll{overflow-x:auto;min-width:0}
+.npgw-embed .npgw-war-table{border-collapse:collapse;width:100%;min-width:590px;font-size:14px}
+.npgw-embed .npgw-war-table th,.npgw-embed .npgw-war-table td{padding:9px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+.npgw-embed .npgw-war-table th{color:#c8d4e0;font-size:12px;font-weight:700}
+.npgw-embed .npgw-war-table .npgw-war-bench{opacity:.66}
+.npgw-embed .npgw-war-points{font-weight:750;font-variant-numeric:tabular-nums}
+.npgw-embed .npgw-war-pending{padding:20px 0;color:#bec9d7}
+@media(max-width:600px){
+ .npgw-embed .npgw-war-panel,.npgw-embed .npgw-war-head{padding:12px}
+ .npgw-embed .npgw-war-score{gap:5px}
+ .npgw-embed .npgw-war-guild{font-size:12px}
+ .npgw-embed .npgw-war-crest{width:24px;height:24px;flex-basis:24px}
+ .npgw-embed .npgw-war-match-tab{font-size:13px;padding:8px}
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campionato NPGW — BOXALMATCH</title>
+<meta name="description" content="Gilde, armate, classifiche e una lore tutta sua, su Halo Infinite.">
+
+<!-- seo:start -->
+<link rel="canonical" href="https://boxalmatch.com/noblepartyguildswar/campionato.html">
+
+<!-- Link preview. og:image is absolute because a crawler has no page to
+     resolve a relative path against. 1200x630 is what every platform crops. -->
+<meta property="og:site_name" content="BOXALMATCH">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://boxalmatch.com/noblepartyguildswar/campionato.html">
+<meta property="og:title" content="Campionato NPGW — BOXALMATCH">
+<meta property="og:description" content="Gilde, armate, classifiche e una lore tutta sua, su Halo Infinite.">
+<meta property="og:image" content="https://boxalmatch.com/img/og/guildswar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Campionato NPGW — BOXALMATCH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Campionato NPGW — BOXALMATCH">
+<meta name="twitter:description" content="Gilde, armate, classifiche e una lore tutta sua, su Halo Infinite.">
+<meta name="twitter:image" content="https://boxalmatch.com/img/og/guildswar.jpg">
+<!-- seo:end -->
+	<!-- Favicon -->
+	<link rel="icon" type="image/png" href="img/game_on/campionato-tab.png">
+
+    <!-- main css -->
+    <link href="css/main.css" rel="stylesheet" type="text/css">
+    <link href="css/responsive.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="css/tiles.css">
+    <link rel="stylesheet" href="css/championship-progress-tile.css">
+    <link rel="stylesheet" href="css/home-campionato.css">
+</head>
+<body>
+<header id="main-header" class="container-fluid">
+    <div class="mobile-nav ">
+        <p class="toggle-nav">&#10094;</p>
+    </div>
+    <nav>
+<ul>
+<li class="nav-brand"><a href="../index.html" aria-label="BOXALMATCH"><img class="nav-mark" src="../img/icons/mark.png" alt="" aria-hidden="true" width="256" height="256" decoding="async"><img class="nav-word" src="../img/icons/wordmark.webp" alt="BOXALMATCH"></a></li>
+<li class="active"><a href="home.html"><span lang="it">Home</span><span lang="en">Home</span></a></li>
+<li><a href="#progresso"><span lang="it">Progresso</span><span lang="en">Progress</span></a></li>
+<li><a href="#ufficiale"><span lang="it">Campagna Ufficiale</span><span lang="en">Official Campaign</span></a></li>
+<li><a href="#side-quest"><span lang="it">Side Quest</span><span lang="en">Side Quest</span></a></li>
+<li><a href="#proponi"><span lang="it">Proponi Guerra</span><span lang="en">Propose a War</span></a></li>
+<li><a href="#combinazioni"><span lang="it">Combinazioni</span><span lang="en">Combinations</span></a></li>
+<li class="lang-toggle"><button type="button" data-set="it" class="on">IT</button><button type="button" data-set="en">EN</button></li>
+</ul>
+</nav>
+
+</header>
+<main>
+<section id="campionato" class="container-fluid slider">
+  <figure>
+    <img src="img/slider/guilds_world.webp" alt="Mondo di Noble Party Guilds War" decoding="async">
+  </figure>
+  <article class="slide-caption center-left">
+    <img class="hero-mark" src="img/icons/hero-logo.webp" alt="" aria-hidden="true" decoding="async">
+    <h1><span lang="it">Campionato</span><span lang="en">Championship</span></h1>
+    <p>
+      <span lang="it">Segui le Guerre, consulta i risultati e scopri quali Side Quest si possono ancora proporre.</span>
+      <span lang="en">Follow the Wars, explore the results and discover which Side Quests can still be proposed.</span>
+    </p>
+  </article>
+</section>
+<section id="progresso" class="container npgw-campaign-section"><article class="season"><h2><span lang="it">Progresso Complessivo del Campionato</span><span lang="en">
+					Overall Championship Progress</span></h2>
+
+			<!-- TILE NPGW: la tabella si aggiorna dal JSON a ogni nuovo snapshot. -->
+<div data-npgw-tile="championship-progress" id="progresso-campionato"></div>
+
+
+			</article></section>
+<section id="ufficiale" class="container npgw-campaign-section"><article class="season"><h2><span lang="it">Campagna Ufficiale</span><span lang="en">Official Campaign</span></h2>
+			<p>
+				<span lang="it">
+					Il Campionato si conclude quando tutte le Guerre di questa Campagna Ufficiale sono concluse.
+					Una Guerra si conclude esponendo il punteggio finale.
+	                Una Guerra corrisponde a 4 partite. Conclusa una partita: il punteggio &egrave 1 per la Gilda o Armata che vince (quindi fino ad un massimo di 4 punti per Guerra) e 0 per quella che perde.
+					Il Capitolo 5 ha due partite obbligatorie (Dinastia e Il Giorno Maledetto) per questa ultima Guerra dove tutte le Gilde parteciperanno.
+				</span>
+				<span lang="en">
+					The Championship ends when all the Wars of this Official Campaign are concluded.
+					A War ends by revealing the final score.
+					A War corresponds to 4 matches. Once a match is over: the score is 1 for the Guild or Army that wins (so up to a maximum of 4 points per War) and 0 for the one that loses.
+					Chapter 5 has two mandatory matches (Dynasty and The Cursed Day) for this final War in which all Guilds will take part.
+				</span>
+			</p>
+<div data-npgw-tile="campaign-official" id="campagna-ufficiale-npgw"></div>
+
+			<p>
+				<span lang="it">La Roadmap del Campionato. Sguardo alle milestones della Campagna Ufficiale.</span>
+				<span lang="en">The Championship Roadmap. A look at the Official Campaign's milestones.</span>
+			</p>
+
+			<div role="group" class="episodes">
+				<!-- Episode counter -->
+				<div class="episode-number">No. #1</div>
+
+				<!-- Episode 1 -->
+				<figure class="episode">
+					<img src="img/HP/roadmap.webp" alt="guerre" loading="lazy" decoding="async">
+				</figure>
+
+				<!-- Episode controls -->
+				<div class="controls">
+					<button class="prev">&#9746;</button>
+					<button class="next">&#9746;</button>
+				</div>
+			</div>
+
+			</article></section>
+<section id="side-quest" class="container npgw-campaign-section"><article class="season"><h2>Side Quest</h2><p>
+				<span lang="it">
+					La Roadmap della Side Quest di Ciascuna Gilda.
+					Sguardo agli Slots della Campagna Side Quests intrapresa da ciascuna Gilda.
+					A differenza della Campagna Ufficiale dove un Capitolo pu&ograve includere pi&ugrave Guerre, qui: 1 Capitolo = 1 Guerra = 1 Slot.
+					Quindi Slots nome intercambiabile con Guerre o Capitoli.
+				</span>
+				<span lang="en">
+					The Roadmap of Each Guild's Side Quest.
+					A look at the Slots of the Side Quests Campaign undertaken by each Guild.
+					Unlike the Official Campaign where a Chapter can include multiple Wars, here: 1 Chapter = 1 War = 1 Slot.
+					So "Slots" is interchangeable with "Wars" or "Chapters".
+				</span>
+			</p>
+
+<div data-npgw-tile="campaign-sidequest" id="campagna-sidequest-npgw"></div>
+
+</article></section>
+<section id="proponi" class="container npgw-campaign-section"><article class="season"><h2><span lang="it">Proponi una Guerra</span><span lang="en">Propose a War</span></h2>
+			<p><span lang="it">Costruisci due Armate selezionando le Gilde per verificare se la Guerra è già stata disputata, è prevista nella Campagna Ufficiale o può essere proposta come Side Quest.</span><span lang="en">Build two Armies by selecting Guilds to check whether a War has already been played, is scheduled in the Official Campaign, or can be proposed as a Side Quest.</span></p>
+			<div data-npgw-tile="war-proposal" id="proposta-guerra-npgw"></div>
+
+			</article></section>
+<section id="combinazioni" class="container npgw-campaign-section"><article class="season"><!-- MathJax (LaTeX rendering) -->
+			<!-- polyfill.io removed: it was a render-blocking script from a domain
+			     that was sold and then used to serve malicious code in 2024, and it
+			     stalled first paint here. MathJax 3 needs no ES6 polyfill on any
+			     browser of the last decade. -->
+			<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+			<!-- ( opzionale ) KaTeX example could be added similarly -->
+
+			<h2><span lang="it">Combinazioni di Scontri Possibili</span><span lang="en">Possible Matchup Combinations</span></h2>
+
+			<p>
+				<span lang="it">Il numero di scontri possibili segue la formula:</span>
+				<span lang="en">The number of possible matchups follows the formula:</span>
+			</p>
+			<p class="formula"><span lang="it">\(\mathrm{Numero\ Scontri}(N,G) = \dfrac{\binom{N}{G}\,\binom{N-G}{G}}{2}\)</span><span lang="en">\(\mathrm{Number\ of\ Clashes}(N,G) = \dfrac{\binom{N}{G}\,\binom{N-G}{G}}{2}\)</span></p>
+			<p>
+				<span lang="it">
+					Nel Nostro Campionato, N sono le Gilde quindi 8, e questa formula rappresenta il
+					numero di modi per estrarre squadre da G Gilde ciascuna (quindi G pu&ograve essere 1, 2, 3, 4), corrispondenti a Guerre con 2, 4, 6 o 8 Gilde complessive, senza ordine tra le due squadre
+					e creando scontri unici (grazie alla divisione per 2).
+					La Campagna e le Side Quests non permettono tutte le combinazioni possibili ma limitano il Campionato a soli 51 scontri (invece di 553).
+				</span>
+				<span lang="en">
+					In Our Championship, N is the number of Guilds, so 8, and this formula represents the number of ways to form two teams of G Guilds each (so G can be 1, 2, 3, 4), corresponding to Wars with a total of 2, 4, 6 or 8 Guilds, with no order between the two teams
+					and creating unique matchups (thanks to the division by 2).
+					The Campaign and Side Quests don't allow every possible combination but limit the Championship to just 51 matchups (instead of 553).
+				</span>
+			</p>
+
+			<table border="1" cellspacing="0" cellpadding="8" style="border-collapse: collapse; width: 70%; text-align: center; font-family: Arial, sans-serif; font-weight: bold;">
+			  <thead style="background-color: #228B22; color: white;">
+				<tr>
+				  <th><span lang="it">Numero di Gilde per Armata (G)</span><span lang="en">Number of Guilds per Army (G)</span></th>
+				  <th><span lang="it">Totale Guerre Possibili</span><span lang="en">Total Possible Wars</span></th>
+				  <th>NPGW <span lang="it">Campagna</span><span lang="en">Campaign</span></th>
+				  <th>NPGW Side Quest</th>
+				  <th>NPGW TOTAL</th>
+				</tr>
+			  </thead>
+
+			  <tbody>
+				<tr style="background-color: white; color: black;">
+				  <td>1</td><td>28</td><td>4</td><td>16</td><td>20</td>
+				</tr>
+				<tr style="background-color: white; color: black;">
+				  <td>2</td><td>210</td><td>6</td><td>16</td><td>22</td>
+				</tr>
+				<tr style="background-color: white; color: black;">
+				  <td>3</td><td>280</td><td>0</td><td>8</td><td>8</td>
+				</tr>
+				<tr style="background-color: white; color: black;">
+				  <td>4</td><td>35</td><td>1</td><td>0</td><td>1</td>
+				</tr>
+				<tr style="background-color: white; color: black;">
+				  <td>(1,2,3,4)</td><td>553</td><td>11</td><td>40</td><td>51</td>
+				</tr>
+			  </tbody>
+			</table>
+</article></section>
+</main>
+
+<footer>
+    <span lang="it">&copy; 2026 BOXALMATCH. Tutti i diritti riservati.</span>
+    <span lang="en">&copy; 2026 BOXALMATCH. All rights reserved.</span><br>
+    <span lang="it">Un gruppo di amici con la passione per l'intrattenimento collettivo.</span>
+    <span lang="en">A group of friends with a passion for collective entertainment.</span><br>
+    <span lang="it">Seguici su</span><span lang="en">Follow us on</span>
+    <a href="https://www.instagram.com/boxalmatch/">Instagram</a>
+    <span lang="it">e</span><span lang="en">and</span>
+    <a href="https://www.youtube.com/@BOXALMATCH">YouTube</a><br><br>
+
+    <span lang="it">Evento <strong>Noble Party Guilds War</strong> ideato da <span style="font-weight:bold;">NobleBrassMan</span> insieme a BOXALMATCH.</span>
+    <span lang="en">The <strong>Noble Party Guilds War</strong> event, conceived by <span style="font-weight:bold;">NobleBrassMan</span> together with BOXALMATCH.</span><br><br>
+</footer>
+
+<script src="js/main.js"></script>
+
+<script src="/js/analytics.js"></script>
+<script type="module">
+  import { mountNpgwTiles } from './js/tiles-loader.js';
+  mountNpgwTiles();
+</script>
+</body>
+</html>

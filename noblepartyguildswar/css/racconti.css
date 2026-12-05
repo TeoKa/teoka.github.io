@@ -1,0 +1,58 @@
+/* Motore editoriale NPGW: componenti riutilizzabili in Home, Chronicles, Leggende. */
+[data-npgw-stories], [data-npgw-home-gallery]{max-width:100%;min-width:0}
+#npgw-story-index.container{width:100%;max-width:980px;box-sizing:border-box;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+#npgw-story-index .npgw-editor-index-list,#npgw-story-index .npgw-editor-selected,#npgw-story-index .npgw-editor-author-stories{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+#npgw-story-index .npgw-editor-story{box-sizing:border-box;width:100%;max-width:100%;margin-left:0;margin-right:0}
+#campagna[hidden],.npgw-legends-author[hidden],.npgw-legend-toc[hidden]{display:none!important}
+.npgw-editor-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.npgw-editor-toolbar button,.npgw-editor-back{border:1px solid rgba(223,185,126,.55);border-radius:9px;padding:10px 15px;background:#28211d;color:#f5dcc0;cursor:pointer}
+.npgw-editor-toolbar button:hover,.npgw-editor-back:hover{background:#443026}
+.npgw-editor-index-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0 25px}
+.npgw-editor-entry{padding:12px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.035);min-width:0}
+.npgw-editor-entry-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.45}
+.npgw-editor-entry-label input{margin-top:5px;accent-color:#d9b581;flex-shrink:0}
+#npgw-legacy-home-gallery{display:none!important}
+.npgw-editor-entry{transition:background .18s,border-color .18s;cursor:pointer}
+.npgw-editor-entry:hover{border-color:rgba(225,189,131,.55);background:rgba(225,189,131,.085)}
+.npgw-editor-entry.selected{border-color:#d3b07c;background:rgba(210,156,75,.13)}
+.npgw-editor-entry-label input{position:absolute;width:1px;height:1px;opacity:0}
+.npgw-editor-entry-label:focus-within{outline:2px solid #d3b07c;outline-offset:4px;border-radius:6px}
+.npgw-editor-entry-marker{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid rgba(221,184,122,.58);border-radius:8px;color:#e5c18c;font-weight:800;font-size:18px}
+.npgw-editor-entry.selected .npgw-editor-entry-marker{background:#aa824c;color:#12100e}
+.npgw-editor-entry-copy{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.npgw-editor-entry-copy strong{font-size:1rem;color:#f1e2cc}
+.npgw-editor-entry-copy small{font-size:.82rem;color:#b8a995}
+.npgw-editor-videos{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.npgw-editor-video{display:inline-flex;border:1px solid rgba(221,182,111,.55);border-radius:999px;padding:6px 11px;text-decoration:none!important;background:rgba(162,111,48,.2);color:#f0d2a4!important;font-size:.87rem}
+.npgw-editor-video:hover{background:rgba(162,111,48,.35)}
+.npgw-editor-author{display:inline-flex;box-sizing:border-box;flex:0 0 130px;width:130px;max-width:100%;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:12px;background:#171717;color:#fff;text-align:center;cursor:pointer}
+.npgw-editor-chronicles-author{display:flex;width:130px;max-width:100%;margin:0 auto 22px;cursor:default}
+/* Verde Xbox del confronto giocatori, senza il verde acceso dei bottoni globali. */
+button.npgw-editor-author:hover{background:rgba(16,124,16,.14)!important;border-color:#107C10!important;color:#fff!important;box-shadow:0 0 0 1px rgba(16,124,16,.26)!important}
+.npgw-editor-author img,.npgw-editor-face-missing{width:76px;height:76px;border-radius:10px;object-fit:cover;background:#263449;display:grid;place-items:center}
+.npgw-editor-authors{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px;margin-bottom:25px}
+.npgw-editor-select-author{margin:20px 0 16px;font-size:clamp(21px,3vw,28px)}
+.npgw-editor-author-hint{border:1px dashed rgba(222,187,129,.48);border-radius:11px;padding:18px;color:#cdbb9f}
+.npgw-editor-author.active{border-color:#e3bc81;box-shadow:0 0 0 2px rgba(227,188,129,.25)}
+.npgw-editor-story{box-sizing:border-box;max-width:100%;min-width:0;border:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.035);border-radius:16px;padding:clamp(16px,3vw,32px);margin:20px 0;scroll-margin-top:85px}
+.npgw-editor-story>h2{font-size:clamp(24px,3vw,34px);margin:0 0 10px}
+.npgw-editor-story-meta{color:#c7b08f;margin:0 0 25px}
+.npgw-editor-body{line-height:1.8;overflow-wrap:anywhere}
+.npgw-editor-body h3{font-size:clamp(20px,2.3vw,28px);margin:24px 0 12px;color:#ebd3ac}
+.npgw-editor-body h4{font-size:19px;margin:20px 0 10px}
+.npgw-editor-body p{margin-bottom:17px}
+/* Il carosello è quello originale di main.css/main.js: qui limitiamo solo
+   lo spazio disponibile quando vive dentro la tile di un racconto. */
+.npgw-editor-story .episodes-wrap{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;--rail-bleed:0px!important}
+.npgw-editor-story .episodes-wrap>.episodes{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0!important;padding-left:0!important;padding-right:0!important;overflow-x:auto!important;overflow-y:hidden!important;--rail-bleed:0px!important}
+.npgw-editor-story .episodes-wrap>.controls{max-width:100%;box-sizing:border-box}
+.npgw-editor-body a{color:#e6c18d}
+.npgw-editor-image{width:100%;max-width:100%;min-width:0;margin:20px 0;display:grid;place-items:center;box-sizing:border-box}
+.npgw-editor-image img{max-width:100%;max-height:620px;object-fit:contain;border-radius:9px}
+.npgw-editor-back{margin-top:20px}
+.npgw-editor-alert{border:1px solid #aa7655;background:rgba(114,67,31,.15);color:#e6c8b0;padding:13px;border-radius:10px;margin:12px 0;font-size:.95rem;overflow-wrap:anywhere}
+.npgw-editor-errors{margin:20px 0;border:1px solid rgba(235,155,84,.5);border-radius:11px;padding:13px}
+.npgw-editor-errors summary{cursor:pointer;color:#f0cb9b}
+@media(max-width:600px){.npgw-editor-index-list{grid-template-columns:1fr}.npgw-editor-story{padding:14px}.npgw-editor-author img{width:66px;height:66px}}
+.npgw-editor-score-link{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(168,173,180,.55);border-radius:9px;background:#1a1d1b;color:#e3e7e5!important;padding:8px 12px;text-decoration:none!important;font-size:.88rem;font-weight:600;min-height:36px;margin:6px 10px 6px auto;}
+.npgw-editor-score-link:hover{border-color:#107c10;background:#253429;}

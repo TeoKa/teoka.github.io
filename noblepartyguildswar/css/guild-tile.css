@@ -1,0 +1,67 @@
+/* Tile classifiche Gilde: tutti i selettori locali, nessun effetto sul sito ospitante. */
+.npgw-embed .npgw-guild-tile { width:100%;min-width:0;color:#fff;font:16px/1.5 var(--font,Inter,system-ui,sans-serif); }
+.npgw-embed .npgw-guild-head {display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.055);}
+.npgw-embed .npgw-guild-picture {width:96px;height:96px;flex:0 0 96px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#202328;}
+.npgw-embed .npgw-guild-picture img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.npgw-embed .npgw-guild-image-fallback {font-size:46px;color:#818891;}
+.npgw-embed .npgw-guild-crest {border:2px solid var(--npgw-guild-accent,#888);}
+.npgw-embed .npgw-guild-leader {width:82px;height:82px;flex:0 0 82px;border:2px solid var(--npgw-guild-accent,#888);}
+.npgw-embed .npgw-guild-leader img {object-fit:cover;}
+.npgw-embed .npgw-guild-title {min-width:0;flex:1 1 170px;}
+.npgw-embed .npgw-guild-eyebrow {font-size:12px;letter-spacing:.18em;color:#bbc5d4;}
+.npgw-embed .npgw-guild-title h2 {font-size:clamp(24px,3vw,36px);margin:2px 0;line-height:1.2;text-align:left;}
+.npgw-embed .npgw-guild-title p {margin:5px 0 0;color:#c3cad4;font-size:14px;}
+.npgw-embed .npgw-guild-current {display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+.npgw-embed .npgw-guild-current>div {display:flex;flex-direction:column;align-items:flex-end;}
+.npgw-embed .npgw-guild-current span {font-size:12px;color:#c1c9d6;letter-spacing:.08em;}
+.npgw-embed .npgw-guild-current strong {font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;}
+.npgw-embed .npgw-guild-charts {display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px;}
+.npgw-embed .npgw-guild-chart-panel {padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.045);min-width:0;}
+.npgw-embed .npgw-guild-chart-panel h3 {margin:0 0 10px;font-size:18px;color:#fff;text-align:left;}
+.npgw-embed .npgw-guild-chart-viewport {width:100%;min-width:0;overflow-x:auto;}
+.npgw-embed .npgw-guild-chart {display:block;width:100%;height:auto;min-width:420px;}
+.npgw-embed .npgw-guild-chart-empty {padding:25px 0;color:#aeb7c4;}
+.npgw-embed .npgw-guild-footer {font-size:13px;color:#acb6c4;margin:14px 0;}
+.npgw-embed .npgw-guild-error {padding:16px;color:#ffbaba;}
+.npgw-embed .npgw-guild-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+.npgw-embed .npgw-guild-paladins {margin-top:14px;padding:18px;border:1px solid rgba(255,255,255,.17);border-radius:14px;background:rgba(255,255,255,.045);}
+.npgw-embed .npgw-guild-paladins>h2 {font-size:20px;text-align:left;margin:0 0 12px;}
+.npgw-embed .npgw-paladins-grid,.npgw-embed .npgw-paladins-compare-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.npgw-embed .npgw-paladins-column {min-width:0;padding:14px;border:1px solid rgba(255,255,255,.16);border-radius:10px;}
+.npgw-embed .npgw-paladins-column h3 {font-size:17px;text-align:left;margin:0 0 10px;}
+.npgw-embed .npgw-paladin-entry {display:grid;grid-template-columns:32px minmax(0,1fr) 58px;gap:8px;align-items:start;border-top:1px solid rgba(255,255,255,.09);padding:9px 0;font-size:14px;}
+.npgw-embed .npgw-paladin-rank {color:#b8c7d7;}
+.npgw-embed .npgw-paladin-names {overflow-wrap:anywhere;min-width:0;}
+.npgw-embed .npgw-paladin-bwa {text-align:right;font-variant-numeric:tabular-nums;}
+.npgw-embed .npgw-guild-compare {min-width:0;}
+.npgw-embed .npgw-guild-compare-head {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px;}
+.npgw-embed .npgw-guild-compare-profile {display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid rgba(255,255,255,.24);border-radius:14px;background:rgba(255,255,255,.05);}
+.npgw-embed .npgw-guild-compare-profile-body {min-width:0;flex:1 1 150px;}
+.npgw-embed .npgw-guild-compare-profile h2 {font-size:clamp(20px,3vw,30px);margin:0;text-align:left;}
+.npgw-embed .npgw-guild-compare-profile p {font-size:14px;margin:5px 0;}
+.npgw-embed .npgw-guild-compare-profile .npgw-guild-compare-score {font-size:18px;font-weight:750;}
+.npgw-embed .npgw-guild-compare-profile .npgw-action-link {margin-top:10px;}
+.npgw-embed .npgw-guild-compare-history {margin-top:14px;}
+.npgw-embed .npgw-guild-compare-filter {display:flex;align-items:center;gap:10px;margin:8px 0 12px;}
+.npgw-embed .npgw-guild-compare-filter select {font:inherit;background:#1c2735;color:white;border:1px solid #67778a;border-radius:8px;padding:8px 12px;}
+.npgw-embed .npgw-guild-compare-legend {display:flex;flex-wrap:wrap;gap:18px;margin:10px 0;}
+.npgw-embed .npgw-guild-compare-legend>span {display:inline-flex;align-items:center;gap:7px;}
+.npgw-embed .npgw-guild-compare-swatch {display:inline-block;width:13px;height:13px;border-radius:3px;}
+.npgw-embed .npgw-guild-compare-plot svg {width:100%;height:auto;min-width:420px;display:block;}
+.npgw-embed .npgw-paladin-compare-row {display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px;}
+.npgw-embed .npgw-paladin-compare-heading {color:#fff;font-size:14px;}
+.npgw-embed .npgw-paladin-compare-heading>* {text-align:center;overflow-wrap:anywhere;}
+.npgw-embed .npgw-paladin-compare-rank {text-align:center;color:#bdc9d4;}
+.npgw-embed .npgw-paladin-compare-cell {display:flex;flex-direction:column;min-width:0;gap:3px;}
+.npgw-embed .npgw-paladin-compare-cell:last-child {text-align:right;}
+.npgw-embed .npgw-paladin-compare-cell .npgw-paladin-bwa {text-align:inherit;color:#c7d3df;}
+@media(max-width:700px){
+  .npgw-embed .npgw-guild-head {gap:12px;padding:14px;}
+  .npgw-embed .npgw-guild-picture {width:72px;height:72px;flex-basis:72px;}
+  .npgw-embed .npgw-guild-leader {width:64px;height:64px;flex-basis:64px;}
+  .npgw-embed .npgw-guild-current {flex:1 1 100%;justify-content:space-between;gap:12px;}
+  .npgw-embed .npgw-guild-current>div {align-items:flex-start;}
+  .npgw-embed .npgw-guild-chart-panel {padding:12px;}
+  .npgw-embed .npgw-paladins-grid,.npgw-embed .npgw-paladins-compare-grid,.npgw-embed .npgw-guild-compare-head {grid-template-columns:1fr;}
+  .npgw-embed .npgw-guild-paladins {padding:12px;}
+}

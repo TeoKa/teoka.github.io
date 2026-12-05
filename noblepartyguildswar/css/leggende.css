@@ -1,0 +1,51 @@
+/* Racconti dei partecipanti: contenuto editoriale separato da Game On. */
+.npgw-legends-intro{max-width:900px;margin:22px auto 30px;text-align:center}
+.npgw-legends-author{scroll-margin-top:76px;margin-bottom:52px}
+.npgw-legend-story{box-sizing:border-box;width:100%;margin:20px 0 30px;padding:clamp(18px,3vw,34px);min-width:0;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.035)}
+.npgw-legend-story h2{margin:0 0 22px;font-size:clamp(24px,3vw,34px);line-height:1.25}
+.npgw-legend-story p{max-width:85ch;line-height:1.8;margin:0 0 17px;overflow-wrap:break-word}
+.npgw-legend-story a{color:#e6c28d;text-decoration:underline;text-underline-offset:3px}
+.npgw-legend-story>.episodes,.npgw-legend-story>.episodes-wrap{margin-top:24px;margin-bottom:24px}
+/* I caroselli standard possono allargarsi oltre la pagina per mostrare un'anteprima.
+   Dentro i nuovi riquadri limitiamo questo effetto allo spazio disponibile. */
+.npgw-legend-story .episodes-wrap{box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow:hidden}
+.npgw-legend-story .episodes{
+  --rail-bleed:0px !important;
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  margin-left:0!important;margin-right:0!important;
+  padding-left:4px!important;padding-right:4px!important;
+  overflow-x:auto;overflow-y:hidden;
+}
+.npgw-legend-story .controls{max-width:100%;box-sizing:border-box}
+/* Chronicles: stesso riquadro editoriale, nessuna divisione per autore. */
+.npgw-chronicle-story{scroll-margin-top:90px}
+.npgw-chronicle-story h2[id]{scroll-margin-top:90px}
+.npgw-chronicles-index{padding:clamp(16px,2vw,25px);border:1px solid rgba(255,255,255,.17);border-radius:14px;background:rgba(255,255,255,.025);margin:12px 0 32px}
+.npgw-chronicles-byline{text-align:center;margin:8px 0 22px;color:#d8c1a0;font-size:1rem}
+/* Indice Chronicles: periodi, racconti e pulsanti dedicati ai video. */
+.npgw-story-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin:22px 0 8px}
+.npgw-story-period{min-width:0;padding:17px;border:1px solid rgba(226,188,125,.23);border-radius:13px;background:rgba(219,167,81,.045)}
+.npgw-story-period h3{margin:0 0 13px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.12);font-size:1.08rem;color:#e9c99c}
+.npgw-story-index-list{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+.npgw-story-index-item{min-width:0;padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(0,0,0,.18)}
+.npgw-story-index-type{display:block;margin-bottom:6px;color:#bfb2a1;text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;font-weight:700}
+.npgw-story-index-link{display:block;overflow-wrap:anywhere;font-weight:700;font-size:1.04rem;line-height:1.45;color:#f4e1c3!important;text-decoration:none!important}
+.npgw-story-index-link:hover,.npgw-story-index-link:focus-visible{text-decoration:underline!important;text-underline-offset:4px}
+.npgw-story-video-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.npgw-story-video-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;max-width:100%;padding:6px 12px;box-sizing:border-box;border:1px solid rgba(222,185,126,.45);border-radius:999px;background:rgba(153,91,40,.21);color:#f3d6a7!important;text-decoration:none!important;font-size:.84rem;font-weight:700;transition:background .16s,border-color .16s}
+.npgw-story-video-button:hover,.npgw-story-video-button:focus-visible{background:rgba(188,125,61,.38);border-color:#eacb9c}
+/* Indice Leggende: un riquadro per autore, capitoli numerati e link diretti. */
+.npgw-legend-toc{scroll-margin-top:85px;margin-bottom:36px}
+.npgw-legend-toc>p{margin:0 0 18px;color:#d3c6b5}
+.npgw-legend-toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:17px}
+.npgw-legend-toc-author{min-width:0;border:1px solid rgba(226,188,125,.28);border-radius:14px;padding:18px;background:rgba(255,255,255,.035)}
+.npgw-legend-toc-author h2{font-size:1.22rem;line-height:1.35;margin:0 0 14px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.13)}
+.npgw-legend-toc-author h2 a{color:#f1d4a8;text-decoration:none;overflow-wrap:anywhere}
+.npgw-legend-toc-author h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.npgw-legend-toc-chapters{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.npgw-legend-toc-chapters a{display:flex;align-items:baseline;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.13);border-radius:9px;background:rgba(0,0,0,.15);color:#f2e4cf;text-decoration:none;line-height:1.45}
+.npgw-legend-toc-chapters a:hover,.npgw-legend-toc-chapters a:focus-visible{background:rgba(226,188,125,.12);border-color:rgba(226,188,125,.55)}
+.npgw-legend-chapter-number{flex:none;font-size:.78rem;font-weight:700;color:#dcb984}
+.npgw-legend-story[id]{scroll-margin-top:90px}
+@media(max-width:600px){.npgw-legend-story{padding:14px}.npgw-legends-author{margin-bottom:34px}}
+@media(max-width:600px){.npgw-story-period,.npgw-legend-toc-author{padding:13px}.npgw-story-index-item{padding:11px}}
