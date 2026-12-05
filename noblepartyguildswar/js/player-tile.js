@@ -320,6 +320,9 @@ export function renderComparisonTile(container,snapshot,firstName,secondName){
   container.append(top);
   const grid=el('div','npgw-grid');grid.append(comparisonSection('Performance per categoria',CATEGORIES,{...a.categories,Viaggiatore:a.viaggiatore},{...b.categories,Viaggiatore:b.viaggiatore},firstName,secondName),comparisonSection('Performance per Gilda',GUILDS,a.guilds,b.guilds,firstName,secondName,true));container.append(grid);
   const stats=el('section','npgw-panel npgw-compare-section');stats.append(el('h3','','Statistiche cumulative'));
+  const cumulativeHeading=comparisonStat('',firstName,secondName);
+  cumulativeHeading.classList.add('npgw-compare-column-heading');
+  stats.append(cumulativeHeading);
   const sa=a.statistics,sb=b.statistics;
   const pairs=[['Partite',sa.appearances,sb.appearances],['Partecipante',sa.participant,sb.participant],['Panchina',sa.bench,sb.bench],...['1','2','3','4','lower'].map(k=>[k==='lower'?'5° o inferiore':`${k}°`,sa.placements[k],sb.placements[k]]),...CATEGORIES.slice(0,4).map(k=>[`Presenze ${k}`,sa.categories[k],sb.categories[k]]),['GA',sa.equipmentGA,sb.equipmentGA],['Sayans',sa.sayans??0,sb.sayans??0],['Penalità EC',sa.penaltiesEC,sb.penaltiesEC],['Gilda sbilanciata',sa.unbalancedGuild,sb.unbalancedGuild],...['TS','FFA','MTS'].map(k=>[k,sa.modes[k],sb.modes[k]])];
   for(const [label,x,y] of pairs)stats.append(comparisonStat(label,x??0,y??0));container.append(stats);

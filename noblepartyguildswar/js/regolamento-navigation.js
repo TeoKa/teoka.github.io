@@ -1,7 +1,7 @@
 /* Navigazione del Regolamento: la navbar apre automaticamente il contenuto. */
 (()=>{'use strict';
 document.addEventListener('DOMContentLoaded',()=>{
-  const ids=['riepilogo','definizioni','regole','calcolo','performance'];
+  const ids=['riepilogo','definizioni','regole','calcolo','performance','approfondimenti'];
   const sections=ids.map(id=>document.getElementById(id)).filter(Boolean);
   const toolbar=document.createElement('div');toolbar.className='npgw-regole-toolbar container';toolbar.id='npgw-regole-indice';
   const all=document.createElement('button'),none=document.createElement('button');

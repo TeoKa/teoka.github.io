@@ -88,3 +88,31 @@
   .npgw-embed .npgw-guild-wars-badge img { width: 16px; height: 16px; }
   .npgw-guild-wars-armies { gap: 4px; }
 }
+
+/* I collegamenti fanno parte degli stemmi e delle celle del tabellino. */
+.npgw-embed a.npgw-war-guild { text-decoration: none; }
+.npgw-embed a.npgw-war-guild:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.npgw-embed .npgw-war-table a.npgw-action-link {
+  display: inline; padding: 0; margin: 0; border: 0; border-radius: 0;
+  background: transparent; color: inherit; text-decoration: underline; font: inherit;
+}
+.npgw-war-short, .npgw-war-mobile-legend { display: none; }
+@media (max-width: 600px) {
+  .npgw-embed .npgw-war-table-scroll { overflow: visible; }
+  .npgw-embed .npgw-war-table { width: 100%; min-width: 0; table-layout: fixed; font-size: 11px; }
+  .npgw-embed .npgw-war-table th, .npgw-embed .npgw-war-table td {
+    padding: 6px 2px; box-sizing: border-box; font-size: 11px; white-space: normal; overflow-wrap: anywhere;
+  }
+  .npgw-embed .npgw-war-table th:nth-child(1) { width: 7%; }
+  .npgw-embed .npgw-war-table th:nth-child(2) { width: 31%; }
+  .npgw-embed .npgw-war-table th:nth-child(3) { width: 12%; }
+  .npgw-embed .npgw-war-table th:nth-child(4) { width: 12%; }
+  .npgw-embed .npgw-war-table th:nth-child(5) { width: 14%; }
+  .npgw-embed .npgw-war-table th:nth-child(6) { width: 24%; }
+  .npgw-embed .npgw-war-table .npgw-war-guild-name, .npgw-war-full { display: none; }
+  .npgw-war-short { display: inline; }
+  .npgw-embed .npgw-war-table .npgw-war-crest { width: 18px; height: 18px; flex-basis: 18px; }
+  .npgw-embed .npgw-war-table .npgw-war-guild { gap: 0; }
+  .npgw-war-mobile-legend { display: block; font-size: 11px; line-height: 1.5; margin: 10px 0 0; }
+  .npgw-war-short[title] { text-decoration: none; }
+}

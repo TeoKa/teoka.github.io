@@ -1,7 +1,7 @@
 /** Navigazione a sezioni degli Scores; Informazioni rimane sempre visibile. */
 (()=>{'use strict';
 document.addEventListener('DOMContentLoaded',()=>{
-  const ids=['categoria','gilde','statistiche','accesso','con-contro','guerre','errata-corrige'];
+  const ids=['categoria','gilde','statistiche','accesso'];
   const sections=ids.map(id=>document.getElementById(id)).filter(Boolean);
   if(!sections.length)return;
   const toolbar=document.createElement('div');toolbar.id='npgw-scores-indice';toolbar.className='npgw-regole-toolbar container';
@@ -43,8 +43,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   // iniziale precede spesso il caricamento della Gilda sopra il Giocatore.
   // Aspettiamo la tile effettiva per completare il jump profondo.
   const deepId=decodeURIComponent(location.hash.slice(1));
-  if(deepId==='consulta-giocatore'||deepId==='consulta-classifica-gilde'||deepId==='tabellino-guerra'){
-    const host=document.getElementById(deepId);
+  if(['consulta-giocatore','consulta-classifica-gilde','tabellino-guerra','con-contro','giocato-con','giocato-contro'].includes(deepId)){
+    const host=document.getElementById(['con-contro','giocato-con','giocato-contro'].includes(deepId)?'consulta-giocatore':deepId);
     if(host){
       let completed=false;
       const settle=()=>{

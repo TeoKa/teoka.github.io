@@ -74,8 +74,8 @@ export async function mountCharacterCards(root = document, { filterResults = fal
     image(card, 'art', third);
     const jump=document.createElement('a');jump.className='npgw-character-scores-link';
     jump.href=`scores.html?player=${encodeURIComponent(code)}#consulta-giocatore`;
-    const it=document.createElement('span');it.lang='it';it.textContent='Consulta giocatore';
-    const en=document.createElement('span');en.lang='en';en.textContent='View player';
+    const it=document.createElement('span');it.lang='it';it.textContent=filterResults?'Vedi statistiche':'Consulta giocatore';
+    const en=document.createElement('span');en.lang='en';en.textContent=filterResults?'View statistics':'View player';
     jump.append(it,en);card.querySelector('.npgw-character-description')?.append(jump);
   }
   // Un target inizialmente nascosto (Agorà) non viene raggiunto dallo scroll

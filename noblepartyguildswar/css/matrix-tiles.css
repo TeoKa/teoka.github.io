@@ -50,3 +50,20 @@
 .npgw-embed .npgw-matrix-versus{font-weight:700;color:#b9c6d4}
 .npgw-embed .npgw-matrix-empty{padding:22px!important;color:#c0cbd6;text-align:center!important}
 @media(max-width:600px){.npgw-embed .npgw-matrix-field{flex:1 1 100%}.npgw-embed .npgw-matrix-table .npgw-matrix-name{min-width:123px;max-width:145px}.npgw-embed .npgw-matrix-table th,.npgw-embed .npgw-matrix-table td{padding:5px}.npgw-embed .npgw-matrix-focus .npgw-action-link{margin-left:0}.npgw-embed .npgw-matrix-scroll{max-height:540px}}
+
+/* Relazioni del giocatore selezionato: due pannelli apribili nella scheda. */
+.npgw-player-section { min-width: 0; }
+.npgw-player-relations {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px; margin-top: 20px; align-items: start;
+}
+.npgw-player-relation {
+  min-width: 0; padding: 12px; border: 1px solid rgba(180, 195, 215, .25);
+  border-radius: 10px;
+}
+.npgw-player-relation > summary { cursor: pointer; font-weight: 650; padding: 8px 0; }
+.npgw-player-relation .npgw-matrix-scroll { max-width: 100%; }
+.npgw-player-relation select, .npgw-player-relation input { max-width: 100%; }
+@media (max-width: 720px) {
+  .npgw-player-relations { grid-template-columns: minmax(0, 1fr); }
+}

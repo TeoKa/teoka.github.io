@@ -53,21 +53,22 @@ function matrixCount(data,kind,a,b){return Number(data.relationships?.[kind]?.[a
 function detailCard(name,count,kind){const card=node('div','npgw-matrix-detail');card.append(playerFace(name),node('span','',name),node('strong','',`${count} partite`));card.dataset.tone=kind;return card;}
 
 /** Un unico renderer per le matrici simmetriche CON e CONTRO. */
-export function renderRelationshipMatrixTile(host,data,kind='together'){
+export function renderRelationshipMatrixTile(host,data,kind='together',{player:fixedPlayer}={}){
   if(!['together','against'].includes(kind))throw new Error('Relazione sconosciuta');
   host.replaceChildren();host.classList.add('npgw-matrix-tile');host.dataset.matrixKind=kind;
   const withPlayer=kind==='together';host.append(heading(withPlayer?'Giocato CON':'Giocato CONTRO','Si contano soltanto le partite in cui entrambi erano Partecipanti.'));
   const names=namesOf(data), controls=node('div','npgw-matrix-controls');
   const view=selectField('Visualizzazione',[['player','Per giocatore'],['matrix','Matrice completa']]);const player=selectField('Giocatore',names.map(n=>[n,n]));
+  if(names.includes(fixedPlayer))player.select.value=fixedPlayer;
   controls.append(view.holder,player.holder);const search=mountSearch(controls,()=>render());host.append(controls);
   const content=node('div','npgw-matrix-content');host.append(content);
   let selectedPair=null;
   function render(){
     content.replaceChildren();const query=search.value.trim().toLocaleLowerCase('it');
     if(view.select.value==='player'){
-      player.holder.hidden=false;search.parentElement.hidden=false;
+      player.holder.hidden=names.includes(fixedPlayer);search.parentElement.hidden=false;
       const chosen=player.select.value;const entries=names.filter(n=>n!==chosen&&n.toLocaleLowerCase('it').includes(query)).map(n=>({name:n,count:matrixCount(data,kind,chosen,n)})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'it'));
-      const intro=node('div','npgw-matrix-focus');intro.append(playerFace(chosen),node('strong','',chosen));intro.append(tileActionLink('Consulta giocatore','player',chosen));content.append(intro);
+      const intro=node('div','npgw-matrix-focus');intro.append(playerFace(chosen),node('strong','',chosen));if(!fixedPlayer)intro.append(tileActionLink('Consulta giocatore','player',chosen));content.append(intro);
       const list=node('div','npgw-matrix-list');const max=Math.max(1,...entries.map(e=>e.count));
       for(const e of entries){const row=node('div','npgw-matrix-list-row');row.append(playerFace(e.name));const info=node('div','npgw-matrix-list-info'),line=node('div','npgw-matrix-list-line');line.append(node('span','',e.name),node('strong','',String(e.count)));info.append(line);const track=node('div','npgw-matrix-bar'),fill=node('span');fill.style.width=`${e.count/max*100}%`;track.append(fill);info.append(track);row.append(info);list.append(row);}
       if(!entries.length)list.append(node('p','npgw-matrix-empty','Nessun giocatore trovato.'));

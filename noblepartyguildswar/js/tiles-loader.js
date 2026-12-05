@@ -63,7 +63,19 @@ export function mountUnifiedProfile(host,controls,content,data,kind,field){
     if(comparing){
       if(player)renderComparisonTile(content,data,...state.pair);
       else renderGuildComparisonTile(content,data,...state.pair);
-    }else if(player)renderPlayerTile(content,data,state.current);
+    }else if(player){
+      renderPlayerTile(content,data,state.current);
+      const relations=create('div','npgw-player-relations');
+      for(const [kind,title] of [['together','Giocato CON'],['against','Giocato CONTRO']]){
+        const section=create('details','npgw-player-relation');
+        section.append(create('summary','',title));
+        const body=create('div');
+        renderRelationshipMatrixTile(body,data,kind,{player:state.current});
+        section.append(body);
+        relations.append(section);
+      }
+      content.append(relations);
+    }
     else renderGuildTile(content,data,state.current);
   };
   const navigate=(target,value)=>{

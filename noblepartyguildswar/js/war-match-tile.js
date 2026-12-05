@@ -1,14 +1,15 @@
 /** Tabellino Guerra NPGW: da snapshot, senza ricalcolare punti o risultati. */
 import { COLORS, GUILD_IMAGES } from './tiles-config.js';
 import { attachWarLinks } from './war-story-links.js';
+import { tileActionLink } from './tiles-navigation.js';
 
 const el=(tag,cls='',value)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=String(value);return node;};
 const fmt=value=>Number.isFinite(value)?Number(value).toFixed(1):'—';
 
 function guildBadge(guild){
-  const badge=el('span','npgw-war-guild');const icon=el('span','npgw-war-crest');icon.append(el('span','',guild.slice(0,2).toUpperCase()));
+  const badge=tileActionLink('', 'guild', guild);badge.className='npgw-war-guild';badge.setAttribute('aria-label',guild);const icon=el('span','npgw-war-crest');icon.append(el('span','',guild.slice(0,2).toUpperCase()));
   if(GUILD_IMAGES[guild]){const image=el('img');image.src=GUILD_IMAGES[guild];image.alt='';image.loading='lazy';image.addEventListener('error',()=>image.remove());icon.append(image);}
-  const label=el('span','',guild);label.style.color=COLORS[guild]||'#fff';badge.append(icon,label);return badge;
+  const label=el('span','npgw-war-guild-name',guild);label.style.color=COLORS[guild]||'#fff';badge.append(icon,label);return badge;
 }
 
 function armyBadge(guilds){
@@ -49,18 +50,42 @@ function matchup(war,game){
   return section;
 }
 
+function compactCell(value,short){
+  const cell=el('td');
+  cell.append(el('span','npgw-war-full',value));
+  const compact=el('abbr','npgw-war-short',short);
+  compact.title=value;
+  cell.append(compact);
+  return cell;
+}
+
 function matchTable(game){
   const section=el('section','npgw-war-panel');section.append(el('h3','','Classifica giocatori e punti'));
   const viewport=el('div','npgw-war-table-scroll');const table=el('table','npgw-war-table');
-  const head=el('thead');const headers=el('tr');for(const label of ['RNK','Giocatore','Gilda','Classe','Stato','Punti'])headers.append(el('th','',label));head.append(headers);table.append(head);
+  const head=el('thead');const headers=el('tr');for(const [label,short] of [['RNK','#'],['Giocatore','Giocatore'],['Gilda','Gilda'],['Classe','Cl.'],['Stato','St.'],['Punti','Punti']]){
+    const cell=el('th');
+    cell.scope='col';
+    cell.append(el('span','npgw-war-full',label),el('span','npgw-war-short',short));
+    headers.append(cell);
+  }head.append(headers);table.append(head);
   const body=el('tbody');const players=[...game.players].sort((a,b)=>a.ranking-b.ranking||b.points-a.points||a.name.localeCompare(b.name,'it'));
   for(const p of players){
     const row=el('tr');if(p.status==='Panchina')row.classList.add('npgw-war-bench');
-    row.append(el('td','',p.ranking),el('td','',p.name));
+    const playerCell=el('td');
+    playerCell.append(tileActionLink(p.name,'player',p.name));
+    row.append(el('td','',p.ranking),playerCell);
     const guildCell=el('td');guildCell.append(guildBadge(p.guild));row.append(guildCell);
-    row.append(el('td','',p.class),el('td','',p.status),el('td','npgw-war-points',fmt(p.points)));body.append(row);
+    row.append(compactCell(p.class,p.class==='Leader'?'L':'M'),compactCell(p.status,p.status==='Panchina'?'B':'P'),el('td','npgw-war-points',fmt(p.points)));body.append(row);
   }
-  table.append(body);viewport.append(table);section.append(viewport);return section;
+  table.append(body);viewport.append(table);section.append(viewport);
+  const legend=el('p','npgw-war-mobile-legend');
+  const it=el('span','','L = Leader · M = Mercenario · P = Partecipante · B = Panchina');
+  it.lang='it';
+  const en=el('span','','L = Leader · M = Mercenary · P = Participant · B = Bench');
+  en.lang='en';
+  legend.append(it,en);
+  section.append(legend);
+  return section;
 }
 
 export function renderWarMatchTile(container,war){
@@ -79,13 +104,6 @@ export function renderWarMatchTile(container,war){
   campaign.append(campaignIt, campaignEn);
   campaign.href = 'campionato.html#' + (war.type === 'Primaria' ? 'ufficiale' : 'side-quest');
   context.append(campaign);
-  for(const guild of new Set(war.armies.flat())){
-    const destination = Object.keys(GUILD_IMAGES).includes(guild) ? guild.toLowerCase() + '.html#campagne' : null;
-    if(!destination) continue;
-    const link = el('a', 'npgw-war-story-link', guild);
-    link.href = destination;
-    context.append(link);
-  }
   top.append(context);
   container.append(top);
   attachWarLinks(container,war.chapter,{scores:false,videos:true});
