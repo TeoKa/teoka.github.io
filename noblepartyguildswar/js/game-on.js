@@ -26,7 +26,7 @@
     { page:'awards.html', image:'img/game_on/awards.webp', alt:'Premi', title:'Premi', enTitle:'Awards',
       it:'Scopri gli Award e i premi assegnati ai migliori giocatori e alle Gilde.',
       en:'Discover the Awards and honors earned by the best players and Guilds.' },
-    { page:'guerre.html', image:'img/game_on/scores.webp', alt:'Guerre', title:'Guerre', enTitle:'Wars',
+    { page:'guerre.html', image:'img/icons/guerre.png', alt:'Guerre', title:'Guerre', enTitle:'Wars',
       it:'Apri i tabellini delle Guerre, i racconti e i video disponibili.',
       en:'View War results, stories and available videos.' },
     { page:'scores.html', image:'img/game_on/scores.webp', alt:'Risultati e classifiche', title:'Risultati e classifiche', enTitle:'Results and rankings',

@@ -48,3 +48,41 @@
 .npgw-gameon-guilds>a:hover,.npgw-gameon-guilds>a:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
 .npgw-gameon-guilds img{display:block;width:min(100%,66px);height:66px;max-height:100%;object-fit:contain}
 @media(max-width:520px){.npgw-gameon-guilds{gap:6px}.npgw-gameon-guilds>a{padding:4px;min-height:48px}.npgw-gameon-guilds img{width:min(100%,48px);height:48px}}
+
+
+/* Riepilogo compatto della Home, prima del carosello. */
+.npgw-home-highlights {
+  margin: 16px 0 20px; padding: 14px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 12px; background: rgba(255,255,255,.055);
+}
+.npgw-home-latest-war {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  align-items: center; gap: 5px 12px; min-width: 0;
+}
+.npgw-home-latest-war h2 { grid-column: 1; grid-row: 1; margin: 0; font-size: 13px; }
+.npgw-home-latest-war h3 { grid-column: 1; grid-row: 2; margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.npgw-home-latest-war > p { grid-column: 2; grid-row: 1; margin: 0; font-size: 12px; }
+.npgw-home-latest-war > .npgw-home-action { grid-column: 2; grid-row: 2 / 4; }
+.npgw-home-war-armies { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0; }
+.npgw-home-war-army { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.npgw-home-war-guild { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; }
+.npgw-home-war-guild img { width: 22px; height: 22px; object-fit: contain; }
+.npgw-home-war-score { font-size: 19px; font-weight: 750; white-space: nowrap; }
+.npgw-home-shortcuts, .npgw-home-related-stories { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.npgw-home-shortcuts { margin-top: 10px; }
+.npgw-home-related-stories:empty { display: none; }
+.npgw-home-highlights .npgw-home-action { padding: 6px 10px; font-size: 13px; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .npgw-home-highlights { padding: 10px; }
+  .npgw-home-latest-war { gap: 5px 8px; }
+  .npgw-home-latest-war h3 { font-size: 17px; }
+  .npgw-home-war-armies { grid-column: 1 / -1; grid-row: 3; gap: 6px; }
+  .npgw-home-war-guild-name {
+    position: absolute; width: 1px; height: 1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .npgw-home-latest-war > .npgw-home-action { grid-row: 2; }
+  .npgw-home-highlights .npgw-home-action { font-size: 12px; padding: 7px 9px; }
+  .npgw-home-shortcuts, .npgw-home-related-stories { gap: 6px; }
+}

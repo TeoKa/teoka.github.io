@@ -116,6 +116,21 @@
 					</span>
 				</p>
 
+            <div class="npgw-home-highlights">
+  <article class="npgw-home-latest-war" data-npgw-home-latest-war aria-busy="true">
+    <h2><span lang="it">Ultima Guerra</span><span lang="en">Latest War</span></h2>
+    <p><span lang="it">Caricamento…</span><span lang="en">Loading…</span></p>
+  </article>
+  <div class="npgw-home-shortcuts">
+    <a class="npgw-home-action" href="chronicles.html" data-npgw-home-latest-story>
+      <span lang="it">Ultimo racconto</span><span lang="en">Latest story</span>
+    </a>
+    <span class="npgw-home-related-stories" data-npgw-home-related-stories></span>
+    <a class="npgw-home-action" href="scores.html#categoria">
+      <span lang="it">Classifiche</span><span lang="en">Rankings</span>
+    </a>
+  </div>
+</div>
             <div data-npgw-home-gallery data-legacy-target="#npgw-legacy-home-gallery"></div>
 			<div role="group" class="episodes" id="npgw-legacy-home-gallery" hidden>
 				<!-- Episode counter -->
@@ -221,6 +236,8 @@
 <script type="module">
   import { mountNpgwTiles } from './js/tiles-loader.js';
   mountNpgwTiles();
+  const { mountHomeHighlights } = await import('./js/home-highlights.js');
+  mountHomeHighlights();
 </script>
 </body>
 </html>

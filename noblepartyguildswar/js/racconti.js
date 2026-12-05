@@ -92,6 +92,7 @@ function storyCard(story){
 }
 const requestedChapter=new URLSearchParams(location.search).get('chapter');
 const requestedAuthor=new URLSearchParams(location.search).get('author');
+const requestedStory=new URLSearchParams(location.search).get('story');
 const scoresJump=story=>`guerre.html?war=${encodeURIComponent(story.chapter)}#guerre`;
 function storyResultLink(story){
   const a=localized('a','npgw-editor-score-link','Risultati della Guerra','War results');
@@ -102,7 +103,7 @@ function indexFor(root,stories){
   show.type=hide.type='button';top.append(show,hide);root.append(top);
   const list=make('div','npgw-editor-index-list'),read=make('div','npgw-editor-selected');root.append(list,read);
   const chosen=new Set();
-  const initiallySelected=stories.find(s=>requestedChapter&&s.type==='guerra'&&s.chapter===requestedChapter);
+  const initiallySelected=stories.find(s=>requestedStory?s.id===requestedStory:requestedChapter&&s.type==='guerra'&&s.chapter===requestedChapter);
   if(initiallySelected)chosen.add(initiallySelected.id);
   const render=()=>{
     list.replaceChildren();read.replaceChildren();
@@ -173,7 +174,7 @@ async function mountStories(root){
       b.append(img,make('strong','',name));b.onclick=()=>selectAuthor(name);faces.append(b);
     }
     selected.append(localized('p','npgw-editor-author-hint','Seleziona una foto per visualizzare la Lista dei racconti di quell’autore.','Select an author portrait to see their story list.'));
-    const matching=stories.find(s=>requestedChapter&&s.type==='guerra'&&s.chapter===requestedChapter&&(!requestedAuthor||s.author.toLowerCase()===requestedAuthor.toLowerCase()));
+    const matching=stories.find(s=>requestedStory?s.id===requestedStory:requestedChapter&&s.type==='guerra'&&s.chapter===requestedChapter&&(!requestedAuthor||s.author.toLowerCase()===requestedAuthor.toLowerCase()));
     if(matching)selectAuthor(matching.author);
   }
   showProblems(root,data.diagnostics);
