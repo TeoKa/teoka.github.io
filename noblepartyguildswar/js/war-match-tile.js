@@ -70,8 +70,20 @@ export function renderWarMatchTile(container,war){
   top.append(el('h2','',war.chapter));
   const score=el('div','npgw-war-score');score.append(armyBadge(war.armies[0]),el('strong','',`${war.score?.[0]??0} – ${war.score?.[1]??0}`),armyBadge(war.armies[1]));top.append(score);
   if(war.tiedGames)top.append(el('p','npgw-war-tie-note',`${war.tiedGames} partite con pareggio: in queste entrambe le Armate ottengono +1, quindi la somma dei punteggi può superare il numero delle partite.`));
+  const context = el('div', 'npgw-war-story-links');
+  const campaign = el('a', 'npgw-war-story-link', 'Campagna / Campaign');
+  campaign.href = 'campionato.html#' + (war.type === 'Primaria' ? 'ufficiale' : 'side-quest');
+  context.append(campaign);
+  for(const guild of new Set(war.armies.flat())){
+    const destination = Object.keys(GUILD_IMAGES).includes(guild) ? guild.toLowerCase() + '.html#campagne' : null;
+    if(!destination) continue;
+    const link = el('a', 'npgw-war-story-link', guild);
+    link.href = destination;
+    context.append(link);
+  }
+  top.append(context);
   container.append(top);
-  attachWarLinks(container,war.chapter,{scores:false});
+  attachWarLinks(container,war.chapter,{scores:false,videos:true});
   if(!war.games?.length){container.append(el('p','npgw-war-pending','Guerra non ancora disputata. Nessuna partita da mostrare.'));return;}
   const list=el('section','npgw-war-panel');list.append(el('h3','','Tutte le partite della Guerra'));
   const tabs=el('div','npgw-war-match-tabs');const details=el('div','npgw-war-match-details');list.append(tabs,details);container.append(list);
@@ -101,6 +113,14 @@ export function mountWarSelector(select,container,snapshot){
   const requested=new URLSearchParams(location.search).get('war');
   const initial=wars.find(w=>w.chapter===requested)||wars.find(w=>w.games?.length)||wars[0];
   if(initial)select.value=`${initial.type}|${initial.chapter}`;
-  const update=()=>{const war=wars.find(w=>`${w.type}|${w.chapter}`===select.value);renderWarMatchTile(container,war);};
+  const update=()=>{
+    const war=wars.find(w=>`${w.type}|${w.chapter}`===select.value);
+    renderWarMatchTile(container,war);
+    if(war){
+      const destination = new URL(location.href);
+      destination.searchParams.set('war', war.chapter);
+      history.replaceState(null, '', destination.href);
+    }
+  };
   select.addEventListener('change',update);update();
 }

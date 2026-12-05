@@ -35,3 +35,10 @@
  .npgw-embed .npgw-war-crest{width:24px;height:24px;flex-basis:24px}
  .npgw-embed .npgw-war-match-tab{font-size:13px;padding:8px}
 }
+
+/* Elenco delle Guerre già giocate dalla Gilda. */
+.npgw-guild-wars ul { list-style: none; padding: 0; display: grid; gap: 16px; }
+.npgw-guild-wars li { padding: 20px; border: 1px solid currentColor; border-radius: 12px; }
+.npgw-guild-wars strong { display: block; margin: 12px 0; }
+.npgw-guild-wars a { display: inline-block; }
+.npgw-war-story-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }

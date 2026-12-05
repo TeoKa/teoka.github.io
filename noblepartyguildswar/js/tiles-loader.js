@@ -1,3 +1,4 @@
+import { renderGuildWarsTile } from './guild-wars-tile.js';
 import { loadSnapshot, mountPlayerSelector, renderPlayerTile, renderComparisonTile } from './player-tile.js';
 import { mountComparisonSelectors } from './compare-tile.js';
 import { mountGuildSelector, renderGuildTile } from './guild-tile.js';
@@ -108,7 +109,7 @@ export function mountUnifiedProfile(host,controls,content,data,kind,field){
 export async function mountNpgwTile(host,{type,snapshotUrl}={}) {
   if(!(host instanceof Element))throw new Error('Contenitore NPGW non valido');
   const kind=type??host.dataset.npgwTile;
-  if(!['player','compare','guild','guild-compare','guild-profile','guild-ranking','guild-sovereign','guild-roadmap','guild-official','guild-sidequest','award','award-static','war','campaign-official','campaign-sidequest','access-matrix','played-with','played-against','championship-progress','participants','war-proposal','home-overview','bwa-parameters-history','bwa-parameters-final'].includes(kind))throw new Error(`Tipo tile sconosciuto: ${kind}`);
+  if(!['player','compare','guild','guild-compare','guild-profile','guild-ranking','guild-sovereign','guild-roadmap','guild-wars','guild-official','guild-sidequest','award','award-static','war','campaign-official','campaign-sidequest','access-matrix','played-with','played-against','championship-progress','participants','war-proposal','home-overview','bwa-parameters-history','bwa-parameters-final'].includes(kind))throw new Error(`Tipo tile sconosciuto: ${kind}`);
   host.replaceChildren();delete host.npgwCompositeController;host.classList.add('npgw-embed');
   watchTileLanguage(host);
   const controls=create('div','npgw-tile-controls');const content=create('div','npgw-tile-content');
@@ -117,7 +118,7 @@ export async function mountNpgwTile(host,{type,snapshotUrl}={}) {
     const text=create('label','',label);const select=create('select');select.id=`npgw-${kind}-${id}-${controls.children.length}`;text.htmlFor=select.id;
     controls.append(text,select);return select;
   };
-  const isStatic=['guild-profile','guild-ranking','guild-sovereign','guild-roadmap','guild-official','guild-sidequest','award-static','campaign-official','campaign-sidequest','access-matrix','played-with','played-against','championship-progress','participants','war-proposal','home-overview','bwa-parameters-history','bwa-parameters-final'].includes(kind);
+  const isStatic=['guild-profile','guild-ranking','guild-sovereign','guild-roadmap','guild-wars','guild-official','guild-sidequest','award-static','campaign-official','campaign-sidequest','access-matrix','played-with','played-against','championship-progress','participants','war-proposal','home-overview','bwa-parameters-history','bwa-parameters-final'].includes(kind);
   const unified=kind==='player'||kind==='guild';
   const selectA=isStatic||unified?null:field(kind==='guild-compare'?'Gilda A':kind==='award'?'Award':kind==='war'?'Guerra':'Giocatore A');
   const selectB=kind==='compare'||kind==='guild-compare'?field(kind==='guild-compare'?'Gilda B':'Giocatore B'):null;
@@ -157,6 +158,7 @@ export async function mountNpgwTile(host,{type,snapshotUrl}={}) {
     else if(kind==='guild-sovereign')renderSovereignAwardTile(content,data);
     else if(kind==='access-matrix')renderAccessMatrixTile(content,data);
     else if(kind==='played-with'||kind==='played-against')renderRelationshipMatrixTile(content,data,kind==='played-with'?'together':'against');
+    else if(kind==='guild-wars')renderGuildWarsTile(content,data,host.dataset.npgwGuild);
     else if(kind==='guild-roadmap')renderGuildRoadmap(content,data,host.dataset.npgwGuild);
     else if(kind==='guild-official')renderGuildOfficialCampaign(content,data,host.dataset.npgwGuild);
     else if(kind==='guild-sidequest')renderGuildSideQuestCampaign(content,data,host.dataset.npgwGuild);

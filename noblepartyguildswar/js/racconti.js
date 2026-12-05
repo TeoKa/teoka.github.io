@@ -92,7 +92,7 @@ function storyCard(story){
 }
 const requestedChapter=new URLSearchParams(location.search).get('chapter');
 const requestedAuthor=new URLSearchParams(location.search).get('author');
-const scoresJump=story=>`scores.html?war=${encodeURIComponent(story.chapter)}#guerre`;
+const scoresJump=story=>`guerre.html?war=${encodeURIComponent(story.chapter)}#guerre`;
 function storyResultLink(story){
   const a=localized('a','npgw-editor-score-link','Risultati della Guerra','War results');
   a.href=scoresJump(story);return a;
