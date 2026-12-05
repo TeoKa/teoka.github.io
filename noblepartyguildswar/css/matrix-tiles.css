@@ -90,3 +90,48 @@
   .npgw-embed .npgw-matrix-group-person .npgw-matrix-icon { width: 24px; height: 24px; }
   .npgw-matrix-group-count { font-size: 18px; }
 }
+
+/* Accesso: tabella unica su desktop, due blocchi leggibili alle larghezze ridotte. */
+.npgw-access-layout, .npgw-access-full, .npgw-access-compact, .npgw-access-group { min-width: 0; max-width: 100%; }
+.npgw-access-compact { display: none; }
+.npgw-embed .npgw-access-scroll {
+  overflow-x: hidden; overflow-y: auto; position: relative; isolation: isolate;
+  max-height: min(65vh,620px);
+}
+.npgw-embed .npgw-access-table { width: 100%; min-width: 0; table-layout: fixed; }
+.npgw-embed .npgw-access-table th, .npgw-embed .npgw-access-table td {
+  box-sizing: border-box; padding: 6px 2px; min-width: 0;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.npgw-embed .npgw-access-table .npgw-matrix-name {
+  width: 22%; min-width: 0; max-width: none; font-size: 12px;
+}
+.npgw-embed .npgw-access-table thead th:not(.npgw-matrix-name) { min-width: 0; padding: 5px 1px; }
+.npgw-embed .npgw-access-table .npgw-matrix-icon { width: 24px; height: 24px; max-width: 100%; }
+.npgw-embed .npgw-access-table .npgw-matrix-name .npgw-matrix-icon { margin-right: 4px; }
+.npgw-access-group h3 { margin: 14px 0 8px; }
+@media (max-width: 1100px) {
+  .npgw-access-full { display: none; }
+  .npgw-access-compact { display: grid; gap: 16px; }
+  .npgw-embed .npgw-access-table { font-size: 12px; }
+  .npgw-embed .npgw-access-table .npgw-matrix-name { width: 27%; }
+}
+@media (max-width: 600px) {
+  .npgw-embed .npgw-access-table th, .npgw-embed .npgw-access-table td { padding: 5px 1px; font-size: 11px; }
+  .npgw-embed .npgw-access-table .npgw-matrix-name { width: 26%; font-size: 11px; }
+  .npgw-embed .npgw-access-table .npgw-matrix-icon { width: 18px; height: 18px; font-size: 8px; }
+  .npgw-embed .npgw-access-table .npgw-matrix-name .npgw-matrix-icon { margin-right: 2px; }
+}
+/* Header e colonna giocatori mantengono sfondi opachi durante lo scroll. */
+.npgw-embed .npgw-relation-scroll { position: relative; isolation: isolate; overflow: auto; }
+.npgw-embed .npgw-matrix-table thead th {
+  position: sticky; top: 0; z-index: 4;
+  background: #1b2028 !important;
+}
+.npgw-embed .npgw-matrix-table tbody th.npgw-matrix-name {
+  position: sticky; left: 0; z-index: 3;
+  background: #171b22 !important;
+}
+.npgw-embed .npgw-matrix-table thead th.npgw-matrix-name {
+  left: 0; z-index: 5; background: #1b2028 !important;
+}

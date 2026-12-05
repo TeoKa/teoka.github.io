@@ -11,7 +11,13 @@ function heading(title,explanation){const top=node('div','npgw-matrix-heading');
 function selectField(label,choices,initial){const holder=node('label','npgw-matrix-field');holder.append(node('span','',label));const select=node('select');choices.forEach(([value,text])=>select.append(option(value,text)));if(initial!==undefined)select.value=initial;holder.append(select);return {holder,select};}
 function mountSearch(root,render){const label=node('label','npgw-matrix-field');label.append(node('span','','Cerca giocatore'));const input=node('input');input.type='search';input.placeholder='Nome giocatore';input.autocomplete='off';input.addEventListener('input',render);label.append(input);root.append(label);return input;}
 function makeCell(value,kind,limit){const cell=node('td','npgw-matrix-cell');const count=Number(value)||0;cell.textContent=String(count);cell.dataset.tone=kind==='access'?(count>=limit?'complete':count===limit-1?'near':'pending'):count===0?'zero':count<=4?'low':count<=10?'medium':count<=20?'high':'highest';return cell;}
-function tableWrapper(){const scroll=node('div','npgw-matrix-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Tabella scorrevole orizzontalmente');return scroll;}
+function tableWrapper(access=false){
+  const scroll=node('div','npgw-matrix-scroll'+(access?' npgw-access-scroll':' npgw-relation-scroll'));
+  scroll.tabIndex=0;
+  scroll.setAttribute('role','region');
+  scroll.setAttribute('aria-label',access?'Accesso agli Award':'Matrice CON/CONTRO');
+  return scroll;
+}
 
 /** Conteggio delle presenze e stato di accesso effettivamente calcolati nel JSON. */
 export function renderAccessMatrixTile(host,data){
@@ -19,19 +25,39 @@ export function renderAccessMatrixTile(host,data){
   host.append(heading('Accesso agli Award','Presenze per Gilda e categoria. ✓ = requisito raggiunto; — = accesso non raggiunto.'));
   const controls=node('div','npgw-matrix-controls');const filter=selectField('Classe',[['all','Tutti i giocatori'],['Leader','Leader'],['Mercenario','Mercenari'],['eligible','Con almeno un accesso']],'all');controls.append(filter.holder);
   const search=mountSearch(controls,()=>render());host.append(controls);
-  const scroll=tableWrapper();host.append(scroll);
+  const tables=node('div','npgw-access-layout');host.append(tables);
   const fields=[...GUILDS.map(g=>({name:g,kind:'guild',required:4,image:GUILD_IMAGES[g]})),...['Standard','Social','Sketch','Champions','Guerre','Viaggiatore'].map(name=>({name,kind:'category',required:{Standard:6,Social:6,Sketch:4,Champions:1}[name],image:CATEGORY_IMAGES[name]}))];
   function render(){
-    scroll.replaceChildren();const table=node('table','npgw-matrix-table npgw-access-table');const thead=node('thead'),row=node('tr');const nameHeader=node('th','npgw-matrix-name','Giocatore');nameHeader.scope='col';row.append(nameHeader);
-    for(const f of fields){const th=node('th');th.scope='col';th.title=f.name;th.append(icon(f.image,f.name));row.append(th);}thead.append(row);table.append(thead);
-    const body=node('tbody');const query=search.value.trim().toLocaleLowerCase('it');let shown=0;
-    for(const name of namesOf(data)){
-      const p=data.players[name],a=p.access||{};
-      if(query&&!name.toLocaleLowerCase('it').includes(query))continue;
-      if(filter.select.value==='eligible'&&!([...Object.values(a.guilds||{}),...Object.values(a.categories||{}),a.guerre,a.viaggiatore].some(v=>v?.eligible)))continue;
-      if(filter.select.value!=='all'&&filter.select.value!=='eligible'&&p.class!==filter.select.value)continue;
-      shown++;const tr=node('tr');const th=node('th','npgw-matrix-name');th.scope='row';th.append(playerFace(name),node('span','',name));tr.append(th);
-      for(const f of fields){
+    tables.replaceChildren();
+    const query=search.value.trim().toLocaleLowerCase('it');
+    const names=namesOf(data).filter(name=>{
+      const player=data.players[name],access=player.access||{};
+      if(query&&!name.toLocaleLowerCase('it').includes(query))return false;
+      if(filter.select.value==='eligible'){
+        return [...Object.values(access.guilds||{}),...Object.values(access.categories||{}),access.guerre,access.viaggiatore].some(value=>value?.eligible);
+      }
+      return filter.select.value==='all'||player.class===filter.select.value;
+    });
+    function renderTable(columns){
+      const scroll=tableWrapper(true);
+      const table=node('table','npgw-matrix-table npgw-access-table');
+      const thead=node('thead'),row=node('tr');
+      const nameHeader=node('th','npgw-matrix-name','Giocatore');
+      nameHeader.scope='col';
+      row.append(nameHeader);
+      for(const field of columns){
+        const th=node('th');
+        th.scope='col';th.title=field.name;
+        th.append(icon(field.image,field.name));
+        row.append(th);
+      }
+      thead.append(row);table.append(thead);
+      const body=node('tbody');
+      for(const name of names){
+        const a=data.players[name].access||{};
+        const tr=node('tr'),th=node('th','npgw-matrix-name');
+        th.scope='row';th.append(playerFace(name),node('span','',name));tr.append(th);
+        for(const f of columns){
         const detail=f.kind==='guild'?a.guilds?.[f.name]:f.name==='Guerre'?a.guerre:f.name==='Viaggiatore'?a.viaggiatore:a.categories?.[f.name];let td;
         if(f.name==='Guerre'||f.name==='Viaggiatore'){
           td=node('td','npgw-matrix-cell npgw-matrix-status',detail?.eligible?'✓':'—');td.dataset.tone=detail?.eligible?'complete':'pending';
@@ -39,12 +65,27 @@ export function renderAccessMatrixTile(host,data){
         }else{
           td=makeCell(detail?.played||0,'access',f.required);td.title=`${name} · ${f.name}: ${detail?.played||0}/${f.required} presenze${detail?.eligible?' · accesso raggiunto':''}`;
         }
-        tr.append(td);
+
+          tr.append(td);
+        }
+        body.append(tr);
       }
-      body.append(tr);
+      if(!names.length){
+        const tr=node('tr'),td=node('td','npgw-matrix-empty','Nessun giocatore trovato.');
+        td.colSpan=columns.length+1;tr.append(td);body.append(tr);
+      }
+      table.append(body);scroll.append(table);
+      return scroll;
     }
-    if(!shown){const tr=node('tr'),td=node('td','npgw-matrix-empty','Nessun giocatore trovato.');td.colSpan=fields.length+1;tr.append(td);body.append(tr);}
-    table.append(body);scroll.append(table);
+    const full=node('div','npgw-access-full');
+    full.append(renderTable(fields));
+    const compact=node('div','npgw-access-compact');
+    for(const [kind,title] of [['guild','Gilde'],['category','Categorie']]){
+      const group=node('section','npgw-access-group');
+      group.append(node('h3','',title),renderTable(fields.filter(field=>field.kind===kind)));
+      compact.append(group);
+    }
+    tables.append(full,compact);
   }
   filter.select.addEventListener('change',render);render();
 }
