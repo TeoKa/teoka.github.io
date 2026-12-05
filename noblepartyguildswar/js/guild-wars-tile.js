@@ -1,3 +1,4 @@
+import { GUILD_IMAGES } from './tiles-config.js';
 import { warScoresUrl } from './war-story-links.js';
 
 const element = (tag, text) => {
@@ -20,23 +21,51 @@ export function renderGuildWarsTile(container, snapshot, guild){
     container.append(it, en);
     return;
   }
+  const viewport = element('div');
+  viewport.className = 'npgw-guild-wars-scroll';
+  viewport.tabIndex = 0;
+  viewport.setAttribute('role', 'region');
+  viewport.setAttribute('aria-label', guild + ' · Guerre / Wars');
   const list = element('ul');
   for(const war of wars){
     const item = element('li');
-    const heading = element('h3', war.chapter);
-    const date = element('p', war.games[0]?.date || '');
-    const matchup = element('p', war.armies.map(army => army.join(' + ')).join(' VS '));
+    const heading = element('span', war.chapter);
+    heading.className = 'npgw-guild-wars-title';
+    heading.title = war.chapter;
+    const date = element('span', war.games[0]?.date || '');
+    date.className = 'npgw-guild-wars-date';
+    const matchup = element('span');
+    matchup.className = 'npgw-guild-wars-armies';
+    war.armies.forEach((army, index) => {
+      if(index) matchup.append(element('span', 'VS'));
+      const group = element('span');
+      group.className = 'npgw-guild-wars-army';
+      for(const name of army){
+        const badge = element('span');
+        badge.className = 'npgw-guild-wars-badge';
+        badge.title = name;
+        const image = element('img');
+        image.src = GUILD_IMAGES[name];
+        image.alt = name;
+        image.loading = 'lazy';
+        image.addEventListener('error', () => badge.replaceChildren(element('span', name)));
+        badge.append(image);
+        group.append(badge);
+      }
+      matchup.append(group);
+    });
     const score = element('strong', war.score.join(' – '));
     const link = element('a');
     link.className = 'npgw-war-story-link';
     link.href = warScoresUrl(war.chapter);
-    const it = element('span', 'Apri il tabellino');
+    const it = element('span', 'Tabellino');
     it.lang = 'it';
-    const en = element('span', 'Open War results');
+    const en = element('span', 'War results');
     en.lang = 'en';
     link.append(it, en);
-    item.append(heading, date, matchup, score, link);
+    item.append(date, heading, matchup, score, link);
     list.append(item);
   }
-  container.append(list);
+  viewport.append(list);
+  container.append(viewport);
 }

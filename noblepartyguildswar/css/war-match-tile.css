@@ -36,9 +36,29 @@
  .npgw-embed .npgw-war-match-tab{font-size:13px;padding:8px}
 }
 
-/* Elenco delle Guerre già giocate dalla Gilda. */
-.npgw-guild-wars ul { list-style: none; padding: 0; display: grid; gap: 16px; }
-.npgw-guild-wars li { padding: 20px; border: 1px solid currentColor; border-radius: 12px; }
-.npgw-guild-wars strong { display: block; margin: 12px 0; }
-.npgw-guild-wars a { display: inline-block; }
+/* Una riga per Guerra; sui display stretti scorre soltanto l'elenco. */
+.npgw-guild-wars-scroll { overflow-x: auto; }
+.npgw-guild-wars-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.npgw-embed .npgw-guild-wars ul {
+  list-style: none; padding: 0; margin: 0; min-width: 700px;
+}
+.npgw-embed .npgw-guild-wars li {
+  display: grid; grid-template-columns: 90px minmax(160px, 1fr) 230px 55px 105px;
+  align-items: center; gap: 12px; padding: 8px 0;
+  border-bottom: 1px solid rgba(180, 195, 215, .22);
+  font-size: 14px; line-height: 1.4; white-space: nowrap;
+}
+.npgw-guild-wars-title { font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
+.npgw-guild-wars-armies, .npgw-guild-wars-army {
+  display: flex; align-items: center; gap: 5px;
+}
+.npgw-guild-wars-armies { gap: 8px; }
+.npgw-guild-wars-badge { display: inline-flex; align-items: center; }
+.npgw-embed .npgw-guild-wars-badge img {
+  width: 24px; height: 24px; object-fit: contain; margin: 0; flex: none;
+}
+.npgw-embed .npgw-guild-wars strong { margin: 0; font-variant-numeric: tabular-nums; }
+.npgw-embed .npgw-guild-wars .npgw-war-story-link {
+  display: inline-block; padding: 5px 8px; margin: 0; font-size: 13px;
+}
 .npgw-war-story-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }

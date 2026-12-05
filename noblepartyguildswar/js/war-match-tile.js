@@ -71,7 +71,12 @@ export function renderWarMatchTile(container,war){
   const score=el('div','npgw-war-score');score.append(armyBadge(war.armies[0]),el('strong','',`${war.score?.[0]??0} – ${war.score?.[1]??0}`),armyBadge(war.armies[1]));top.append(score);
   if(war.tiedGames)top.append(el('p','npgw-war-tie-note',`${war.tiedGames} partite con pareggio: in queste entrambe le Armate ottengono +1, quindi la somma dei punteggi può superare il numero delle partite.`));
   const context = el('div', 'npgw-war-story-links');
-  const campaign = el('a', 'npgw-war-story-link', 'Campagna / Campaign');
+  const campaign = el('a', 'npgw-war-story-link');
+  const campaignIt = el('span', '', 'Campagne');
+  campaignIt.lang = 'it';
+  const campaignEn = el('span', '', 'Campaigns');
+  campaignEn.lang = 'en';
+  campaign.append(campaignIt, campaignEn);
   campaign.href = 'campionato.html#' + (war.type === 'Primaria' ? 'ufficiale' : 'side-quest');
   context.append(campaign);
   for(const guild of new Set(war.armies.flat())){
