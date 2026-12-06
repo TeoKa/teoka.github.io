@@ -64,6 +64,8 @@ export function readResults(csv) {
     headers.forEach((name, ix) => { raw[name === 'Factor' ? `Factor_${++factor}` : name] = values[ix].trim(); });
     const matchNumber = number(raw['match n.']);
     const points = number(raw.points);
+    const ec = number(raw.EC) ?? 0;
+    if (raw.EC && number(raw.EC) === null) issues.push({ row: i + 1, code: 'BAD_EC' });
     const ranking = number(raw.Ranking);
     const army = number(raw.Armata);
     const category = raw.Categoria === 'Special' ? 'Champions' : raw.Categoria;
@@ -88,7 +90,7 @@ export function readResults(csv) {
     if (type === 'Primaria' && !official.has(raw.Capitolo)) issues.push({ row: i + 1, code: 'UNKNOWN_OFFICIAL_CHAPTER', detail: raw.Capitolo });
     if (!['Yes', 'No'].includes(raw['2L Support Point'])) issues.push({ row: i + 1, code: 'BAD_2L_SUPPORT' });
     rows.push({ sourceRow: i + 1, raw, matchNumber, player: raw.Player, class: raw.Classe, guild: raw.Gilda,
-      points, chapter: raw.Capitolo, campaign, campaignType: type, status, category, mode: raw.Mode,
+      points, ec, chapter: raw.Capitolo, campaign, campaignType: type, status, category, mode: raw.Mode,
       ranking, army, twoLeaderSupport: raw['2L Support Point'],
       date: raw.Data.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, (_, day, month, year) => `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year}`), eventName: raw['note pt.'] });
   }

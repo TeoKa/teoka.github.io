@@ -122,3 +122,13 @@
 @media(max-width:900px){
   .npgw-embed .npgw-guild-wars li { grid-template-columns:58px minmax(0,1fr) 36px 80px; gap:4px; }
 }
+
+.npgw-war-options { margin:12px 0; font-size:14px; line-height:1.5; }
+.npgw-war-options p { margin:5px 0; }
+.npgw-war-ec { margin-top:16px; padding:14px; border:1px solid rgba(255,255,255,.2);border-radius:12px;min-width:0; }
+.npgw-war-ec[hidden] { display:none; }
+.npgw-embed .npgw-war-ec-table { width:100%; min-width:0; table-layout:fixed; font-size:14px; }
+.npgw-embed .npgw-war-ec-table :is(th,td) { padding:8px 5px; overflow-wrap:anywhere;white-space:normal; }
+.npgw-embed .npgw-war-ec-table :is(th,td):last-child { width:48px; text-align:center; }
+.npgw-war-ec-notes p { line-height:1.6; white-space:pre-line; }
+@media(max-width:600px){.npgw-war-ec{padding:10px}.npgw-embed .npgw-war-ec-table{font-size:12px}}

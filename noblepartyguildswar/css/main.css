@@ -1881,3 +1881,14 @@ body.lightbox-open { overflow: hidden; }
   }
   .npgw-readable-rules .season .formula { margin:18px 0; }
 }
+
+/* Schede testuali nello stesso carosello episodes del sito. */
+.episodes.npgw-card-rail { --rail-bleed:0px; margin:0; padding:4px 0 8px; align-items:flex-start; }
+.episodes.npgw-card-rail > .episode { width:min(94%,760px); flex:0 0 min(94%,760px); aspect-ratio:auto; height:auto; opacity:1; overflow:visible; box-sizing:border-box; }
+.npgw-card-slide { padding:16px; border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.04); }
+.npgw-card-slide > h3 { margin-top:0; }
+.npgw-card-slide > img { display:block;width:100%;height:auto;object-fit:contain; }
+.npgw-card-slide .episodes-wrap { min-width:0; }
+.npgw-card-slide .episodes { --rail-bleed:0px; margin-left:0;margin-right:0; }
+.npgw-guild-usage-carousel { min-width:0; }
+.npgw-maps-page .season td a { white-space:normal;overflow-wrap:anywhere; }

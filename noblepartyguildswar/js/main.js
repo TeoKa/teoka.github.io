@@ -44,12 +44,12 @@ function railOf(el) {
 }
 
 function railItems(rail) {
-    return rail ? rail.querySelectorAll(".episode") : [];
+    return rail ? rail.querySelectorAll(":scope > .episode") : [];
 }
 
 function railDots(rail) {
     const wrap = rail.closest(".episodes-wrap");
-    return wrap ? wrap.querySelector(".rail-dots") : null;
+    return wrap ? wrap.querySelector(":scope > .controls .rail-dots") : null;
 }
 
 // Position along the rail, mapped evenly onto the dots. Nearest-to-centre
@@ -72,8 +72,8 @@ function updateRailCounter(rail) {
     const dots = railDots(rail);
     if (dots) paintRailDots(dots, railIndex(rail));
 
-    const prev = wrap.querySelector(".controls .prev");
-    const next = wrap.querySelector(".controls .next");
+    const prev = wrap.querySelector(":scope > .controls .prev");
+    const next = wrap.querySelector(":scope > .controls .next");
     if (prev) prev.disabled = rail.scrollLeft <= 2;
     if (next) next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
 }
@@ -147,8 +147,8 @@ function initEpisodeRails() {
         wrap.appendChild(rail);
 
         // lift the counter and the arrows out of the scrolling rail
-        const counter = rail.querySelector(".episode-number");
-        const controls = rail.querySelector(".controls");
+        const counter = rail.querySelector(":scope > .episode-number");
+        const controls = rail.querySelector(":scope > .controls");
         if (controls) wrap.appendChild(controls);
         if (counter && controls) controls.appendChild(counter);
         else if (counter) wrap.appendChild(counter);

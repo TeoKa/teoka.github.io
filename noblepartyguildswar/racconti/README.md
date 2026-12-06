@@ -21,3 +21,18 @@ I 13 racconti storici di Chronicles sono stati convertiti in Markdown puro:
 contengono soltanto il testo italiano, senza tag HTML, e conservano tutti
 i 54 riferimenti alle immagini nello stesso ordine e negli stessi gruppi.
 Metti le immagini nelle rispettive cartelle mantenendo i nomi indicati.
+
+
+## Nomi delle cartelle e nuove Side Quest
+
+Il nome della cartella è libero: usa minuscole e trattini, per esempio `racconti/chronicles/la-tempesta/`. Il collegamento alla Guerra dipende esclusivamente da `capitolo:` dentro `racconto.md`, che deve coincidere con il CSV. Il titolo mostrato dipende da `titolo:`. Per Leggende usa `racconti/leggende/<autore>/<cartella>/`. Dopo la pubblicazione mantieni stabile il nome della cartella per conservare i collegamenti.
+
+## Errata Corrige per partita
+
+Crea un solo file `racconti/errata-corrige/<nome-libero>.md` per Guerra, copiando TEMPLATE.md (rinomina la copia). Nel frontmatter indica `capitolo: "Nome esatto dal CSV"`. Aggiungi una sezione `## Partita 123` per ogni partita da spiegare: 123 è il numero globale `match n.` del CSV, non la posizione nella Guerra. Il generatore controlla l'associazione Guerra/partita e segnala eventuali duplicati.
+
+Scrivi solo le motivazioni. Nomi, Gilde e importi EC arrivano dal CSV e i punti non sono ricalcolati. Per una nota che riguarda tutta la Guerra usa `## Guerra`: comparirà in ogni partita della Guerra. Facoltativamente separa la traduzione con `### EN`; il testo prima di quella riga è italiano. L'italiano viene mostrato anche in EN quando non fornisci una traduzione.
+
+Il generatore `node racconti/generate.mjs` inserisce le note nella proprietà `errataCorrige` del consueto `racconti.json`. Non devi compilare JSON. Le note usano paragrafi, a capo ed enfasi **grassetto**. Non scrivere HTML.
+
+La tabella EC è visualizzata solo quando esistono importi non zero. Se manca la motivazione, la tabella resta visibile con il messaggio previsto. Le note informative senza EC vengono comunque mostrate. Le note storiche già presenti nel sito sono state trasferite in questa cartella.

@@ -31,8 +31,14 @@ function summarizeMatch(matchNumber, rows, canonicalArmies, issues) {
     armies: actualArmies, guilds, winners,
     points: earningArmies.map(a => Number(a.receivesPoint)),
     isTie: earningArmies.every(a => a.receivesPoint),
+    options: {
+      unbalancedGuilds: rows.some(r => r.twoLeaderSupport === 'Yes')
+        ? unique(rows.filter(r => r.twoLeaderSupport === 'No').map(r => r.guild)) : [],
+      sayans: rows.some(r => r.raw?.['n. PP (Sketch=Indif.)']?.trim().toLowerCase() === 'sayans'),
+      equipmentGA: rows.some(r => r.raw?.GA === 'Yes'),
+    },
     players: rows.map(r => ({ name: r.player, guild: r.guild, army: r.army,
-      status: r.status, ranking: r.ranking, points: r.points, class: r.class })),
+      status: r.status, ranking: r.ranking, points: r.points, class: r.class, ec: r.ec ?? (Number(String(r.raw?.EC || 0).replace(',', '.')) || 0) })),
   };
 }
 

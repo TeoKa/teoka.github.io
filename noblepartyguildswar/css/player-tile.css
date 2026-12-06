@@ -43,3 +43,35 @@
   .npgw-compare-row { grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr); gap:4px; }
   .npgw-compare-label { flex-wrap:wrap; overflow-wrap:anywhere; }
 }
+
+/* Consulta Giocatore: intestazioni e valori separati e allineati su mobile. */
+@media (max-width: 600px) {
+  .npgw-player-tile .npgw-metric-head,
+  .npgw-player-tile .npgw-metric-row {
+    grid-template-columns: minmax(0, 1fr) 58px 64px 32px;
+    column-gap: 6px;
+  }
+  .npgw-player-tile .npgw-metric-head > span {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
+  .npgw-player-tile .npgw-metric-head > span:not(:first-child),
+  .npgw-player-tile .npgw-metric-row > .num {
+    text-align: center;
+  }
+  .npgw-player-tile .npgw-metric-name > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 360px) {
+  .npgw-player-tile .npgw-metric-head,
+  .npgw-player-tile .npgw-metric-row {
+    grid-template-columns: minmax(0, 1fr) 50px 56px 28px;
+    column-gap: 4px;
+  }
+  .npgw-player-tile .npgw-metric-head { font-size: 11px; }
+  .npgw-player-tile .npgw-metric-row > .num { font-size: 14px; }
+}

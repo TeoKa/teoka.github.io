@@ -12,3 +12,13 @@
 .npgw-participant-placeholder { display:grid; flex-shrink:0; place-items:center; width:48px; height:48px; border-radius:10px; color:rgba(255,255,255,.55); background:rgba(255,255,255,.08); font-size:28px; }
 .npgw-participant a.npgw-participant-name { color:inherit; text-decoration:none; }
 .npgw-participant a.npgw-participant-name:hover, .npgw-participant a.npgw-participant-name:focus-visible { text-decoration:underline; text-underline-offset:3px; }
+
+.npgw-participants-list { grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr)); gap:8px; }
+.npgw-participant { padding:7px; gap:7px; }
+.npgw-participant .npgw-participant-avatar { width:36px;height:36px;flex-basis:36px; }
+@media(max-width:600px){
+ .npgw-participants-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+ .npgw-participant { padding:6px; gap:6px; }
+ .npgw-participant-name { font-size:12px; line-height:1.35; min-width:0; }
+ .npgw-participant .npgw-participant-avatar { width:30px;height:30px;flex-basis:30px; }
+}

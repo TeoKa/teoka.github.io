@@ -529,6 +529,71 @@
       "source": "racconti/chronicles/ribellione-veleno/racconto.md"
     }
   ],
+  "errataCorrige": [
+    {
+      "chapter": "Fondatori",
+      "matchNumber": 20,
+      "markdown": "Durante la Guerra Fondatori, Valore VS Bastione, la partita TS Social ha avuto non pochi problemi per essere configurata. Questo ha portato frustazione a tutti i componenti Bastione che hanno richiesto quella modalità. Tutti i componenti di Bastione che hanno giocato quella partita prendono +0.5 punti. Non solo, ma la partita Social \"valida\" è finita in Pareggio, decretando sia Bastione sia Valore (e tutti i loro componenti) vincitori 1st Ranked in termini di punteggio dell'unico scontro Social. Mentre, come Punto di facciata, la vittoria è stata attribuita a Bastione +1.",
+      "markdownEn": "During the Fondatori War, Valore VS Bastione, the TS Social match caused no shortage of setup problems. This frustrated all the Bastione members who had requested that mode. Every Bastione member who played that match receives +0.5 points. On top of that, the \"valid\" Social match ended in a Draw, making both Bastione and Valore (and all their members) 1st Ranked winners in terms of score for the only Social clash. As the headline Point, the win was attributed to Bastione, +1.",
+      "source": "racconti/errata-corrige/fondatori.md"
+    },
+    {
+      "chapter": "Il Terzo Match",
+      "matchNumber": null,
+      "markdown": "Nessun Errata Corrige ma solo info. Durante la Guerra Il Terzo Match, Sciabola VS Bastione, la modalità Invasione (ufficialmente Social) è stata declassata a Sketch. Inoltre, la partita Sketch è stata suddivisa in 3 partite: quindi vittoria al meglio delle 3. Sebbene una di queste partite ha visto in gioco meno giocatori delle altre, sono stati considerati ed assegnati punti a tutti i giocatori.",
+      "markdownEn": "No Errata Corrige, just information. During the War Il Terzo Match, Sciabola VS Bastione, the Invasion mode (officially Social) was downgraded to Sketch. The Sketch match was also split into 3 matches: so, best of 3 wins. Although one of these matches had fewer players than the others, all players were counted and awarded points.",
+      "source": "racconti/errata-corrige/il-terzo-match.md"
+    },
+    {
+      "chapter": "Impatto",
+      "matchNumber": null,
+      "markdown": "Nessun Errata Corrige ma solo info. Durante la Guerra Impatto, Armata Valore (Valore+Aquila) VS Armata Pericolo (Pericolo+Valchiria), la prima partita è finita in pareggio risultando da regolamento le 2 Armate con il ranking più alto: tutte le Gilde in queste due Armate hanno preso lo stesso ranking (1st) e punteggio. Per quanto riguarda il punteggio di facciata, è stato assegnato il punto a l'Armata di Pericolo +1.\n\nPoi, da il Mio Campione, Aquila ha vinto ed essendo con l'Armata Valore ha dato di facciata +1 a l'Armata Valore. Ma i componenti di Aquila e quelli di Valore hanno ricevuto punteggi e ranking differenti (come è stato per i componenti di Valchiria e Pericolo). Questo succede quando le Armate si decompongono in partite Multi-Teams.",
+      "markdownEn": "No Errata Corrige, just information. During the Impatto War, Army Valore (Valore+Aquila) VS Army Pericolo (Pericolo+Valchiria), the first match ended in a draw, which under the rules left the 2 Armies with the highest ranking: all the Guilds in those two Armies took the same ranking (1st) and score. As for the headline score, the point was awarded to Army Pericolo, +1.\n\nThen, from My Champion, Aquila won and, being with Army Valore, gave a headline +1 to Army Valore. But Aquila's members and Valore's members received different scores and rankings (as happened for Valchiria's and Pericolo's members). This is what happens when the Armies break down in Multi-Team matches.",
+      "source": "racconti/errata-corrige/impatto.md"
+    },
+    {
+      "chapter": "Ribellione Amici",
+      "matchNumber": 46,
+      "markdown": "Durante la serata \"Amici\", le regole della partita Sketch, con i 3 territori centrali e le classi da scegliere durante la partita, non sono state comprese pienamente fin dall'inizio dall'Armata composta da Cobra e Pericolo. Per questo motivo, a tutti i giocatori di questa Armata sono stati attribuiti 0,5 punti aggiuntivi.",
+      "markdownEn": "During the \"Amici\" evening, the rules of the Sketch match, featuring 3 central territories and classes to choose during the match, were not fully understood from the start by the Army comprising Cobra and Pericolo. For this reason, all players in this Army were awarded an additional 0.5 points.",
+      "source": "racconti/errata-corrige/ribellione-amici.md"
+    },
+    {
+      "chapter": "Scontro degli Xx",
+      "matchNumber": null,
+      "markdown": "Durante la Guerra Side Quest \"Scontro degli Xx\", la partita SWAT è stata suddivisa in 3 sottopartite. Il punteggio finale ottenuto da ciascuna Armata è stato assegnato a tutti i suoi giocatori, anche a quelli rimasti in panchina durante una o più delle 3 sottopartite.",
+      "markdownEn": "During the Side Quest War \"Scontro degli Xx\", the SWAT match was split into 3 submatches. Each Army's final score was awarded to all its players, including those who were on the bench during one or more of the 3 submatches.",
+      "source": "racconti/errata-corrige/scontro-degli-xx.md"
+    },
+    {
+      "chapter": "The Great LAN pt.1",
+      "matchNumber": 6,
+      "markdown": "Durante la Guerra The Great LAN, Sciabola VS Ade, la partita TS (Standard) Salvation è iniziata senza Guild Arsenal chiesto da Sciabola. Tutti i componenti di Sciabola che hanno giocato quella partita prendono +0.5 punti.",
+      "markdownEn": "During the The Great LAN War, Sciabola VS Ade, the TS (Standard) Salvation match started without the Guild Arsenal that Sciabola had requested. Every Sciabola member who played that match receives +0.5 points.",
+      "source": "racconti/errata-corrige/the-great-lan-1.md"
+    },
+    {
+      "chapter": "The Great LAN pt.2",
+      "matchNumber": 14,
+      "markdown": "Durante la Guerra The Great LAN, Cobra VS Pericolo, ci sono stati 2 adattamenti non irrilevanti. Pericolo ha chiesto una Sketch TS e invece ha dovuto ripiegare obbligatoriamente in una Sketch FFA ed ha perso. Da Valutazione Partita Pericolo avrebbe preso 0.0 punti. Ci scusiamo per questo inconveniente, e tutti i giocatori di Pericolo che hanno giocato quella partita prendono +2.0 punti. Inoltre, Pericolo ha scelto la partita WarCraft (Social) della Gilda stessa: cattura la bandiera (doppia). Ma ha dovuto ripiegare sul scegliere Cattura La Bandiera (singola), della Gilda Bastione -- quindi contro regolamento, al fine di non sbilanciare la partita, ed ha perso. Ci scusiamo con questa scelta forzata e tutti i giocatori di Pericolo che hanno giocato quella partita prendono +0.5 punti.",
+      "markdownEn": "During the The Great LAN War, Cobra VS Pericolo, there were 2 far from trivial adjustments. Pericolo asked for a TS Sketch and instead had to fall back on an FFA Sketch, and lost. By Match Evaluation, Pericolo would have taken 0.0 points. We apologize for this inconvenience, and every Pericolo player who played that match receives +2.0 points. On top of that, Pericolo chose the Guild's own WarCraft (Social) match: capture the flag (double). But they had to fall back on choosing Capture The Flag (single), from the Bastione Guild -- so against the rules, in order not to unbalance the match, and they lost. We apologize for this forced choice and every Pericolo player who played that match receives +0.5 points.",
+      "source": "racconti/errata-corrige/the-great-lan-2.md"
+    },
+    {
+      "chapter": "The Great LAN pt.2",
+      "matchNumber": 16,
+      "markdown": "Durante la Guerra The Great LAN, Cobra VS Pericolo, ci sono stati 2 adattamenti non irrilevanti. Pericolo ha chiesto una Sketch TS e invece ha dovuto ripiegare obbligatoriamente in una Sketch FFA ed ha perso. Da Valutazione Partita Pericolo avrebbe preso 0.0 punti. Ci scusiamo per questo inconveniente, e tutti i giocatori di Pericolo che hanno giocato quella partita prendono +2.0 punti. Inoltre, Pericolo ha scelto la partita WarCraft (Social) della Gilda stessa: cattura la bandiera (doppia). Ma ha dovuto ripiegare sul scegliere Cattura La Bandiera (singola), della Gilda Bastione -- quindi contro regolamento, al fine di non sbilanciare la partita, ed ha perso. Ci scusiamo con questa scelta forzata e tutti i giocatori di Pericolo che hanno giocato quella partita prendono +0.5 punti.",
+      "markdownEn": "During the The Great LAN War, Cobra VS Pericolo, there were 2 far from trivial adjustments. Pericolo asked for a TS Sketch and instead had to fall back on an FFA Sketch, and lost. By Match Evaluation, Pericolo would have taken 0.0 points. We apologize for this inconvenience, and every Pericolo player who played that match receives +2.0 points. On top of that, Pericolo chose the Guild's own WarCraft (Social) match: capture the flag (double). But they had to fall back on choosing Capture The Flag (single), from the Bastione Guild -- so against the rules, in order not to unbalance the match, and they lost. We apologize for this forced choice and every Pericolo player who played that match receives +0.5 points.",
+      "source": "racconti/errata-corrige/the-great-lan-2.md"
+    },
+    {
+      "chapter": "Vasellina",
+      "matchNumber": 26,
+      "markdown": "Durante la Guerra Niente Vasellina per Cobra, Cobra VS Ade, la seconda partita TS Social ha sperimentato una nuova mappa difficile da capire. Questo ha portato frustazione a tutti i componenti Cobra. Tutti i componenti di Cobra che hanno giocato quella partita prendono +0.5 punti.",
+      "markdownEn": "During the War Niente Vasellina per Cobra, Cobra VS Ade, the second TS Social match tried out a new map that was hard to read. This caused frustration for all Cobra members. Every Cobra member who played that match receives +0.5 points.",
+      "source": "racconti/errata-corrige/vasellina.md"
+    }
+  ],
   "diagnostics": {
     "errors": [],
     "notices": []

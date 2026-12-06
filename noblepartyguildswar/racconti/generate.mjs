@@ -1,3 +1,4 @@
+import { readErrataCorrige } from './errata-corrige.mjs';
 // Generatore editoriale NPGW, senza dipendenze npm.
 // Esegui dalla directory noblepartyguildswar: node racconti/generate.mjs
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -133,8 +134,9 @@ if(fileExists(galleryFile)){
   }
 }
 if(!gallery.length)errors.push('home-gallery.md: nessuna immagine selezionata o file assente. Controllare racconti/home-gallery.md.');
+const errataCorrige=readErrataCorrige(site,csvRows,readCsvText,errors);
 const diagnostics={errors,notices};
-writeFileSync(join(root,'racconti.json'),JSON.stringify({version:1,stories,diagnostics},null,2)+'\n');
+writeFileSync(join(root,'racconti.json'),JSON.stringify({version:1,stories,errataCorrige,diagnostics},null,2)+'\n');
 writeFileSync(join(root,'home-gallery.json'),JSON.stringify({version:1,images:gallery,diagnostics},null,2)+'\n');
 console.log(`Racconti: ${stories.length}; immagini Home: ${gallery.length}; errori: ${errors.length}`);
 for(const error of errors)console.warn('ATTENZIONE:',error);

@@ -1,3 +1,4 @@
+import { standardCarousel } from './standard-carousel.js';
 /** Calendari statici NPGW. Leggono solo il JSON e non alterano le classifiche. */
 import { COLORS, GUILDS, GUILD_IMAGES } from './tiles-config.js';
 import { tileActionLink } from './tiles-navigation.js';
@@ -50,7 +51,7 @@ export function renderOfficialCampaign(container,snapshot){
     const result=el('div','npgw-campaign-slot-result');result.append(score(war));row.append(result);
     const note=tieNote(war);if(note)row.append(note);campaignWarLinks(row,war);list.append(row);
   }
-  container.append(list);
+  container.append(standardCarousel([...list.children], 'Campagna Ufficiale'));
 }
 
 function slotLabel(number,perArmy){return `Slot ${number} · ${perArmy} VS ${perArmy}`;}
@@ -79,7 +80,7 @@ export function renderSideQuestCampaign(container,snapshot){
   const header=el('header','npgw-campaign-head');header.append(el('span','npgw-campaign-eyebrow','GUILDS WAR'),el('h2','','Campagna Side Quest'));
   header.append(el('p','','Cinque slot indipendenti per Gilda: due 1 VS 1, due 2 VS 2 e uno 3 VS 3.'));container.append(header);
   const panels=el('div','npgw-campaign-side-grid');for(const guild of GUILDS){const roadmap=roadmaps[guild];if(roadmap)renderSideGuild(panels,roadmap,byChapter);}
-  container.append(panels);
+  container.append(standardCarousel([...panels.children], 'Campagne Side Quest'));
   container.append(el('p','npgw-campaign-footnote','Una Guerra Side Quest può essere nell’archivio globale anche se non occupa uno slot della roadmap di una determinata Gilda.'));
 }
 
@@ -112,7 +113,7 @@ export function renderGuildRoadmap(container,snapshot,guild){
     const result=el('div','npgw-campaign-slot-result');result.append(score(war));row.append(result);
     const note=tieNote(war);if(note)row.append(note);campaignWarLinks(row,war);list.append(row);
   }
-  officialSection.append(list);container.append(officialSection);
+  officialSection.append(standardCarousel([...list.children], 'Campagna Ufficiale'));container.append(officialSection);
 
   const sideSection=el('section','npgw-campaign-roadmap-section');
   sideSection.append(el('h3','','Campagna Side Quest'));
@@ -138,7 +139,7 @@ export function renderGuildOfficialCampaign(container,snapshot,guild){
     const result=el('div','npgw-campaign-slot-result');result.append(score(war));row.append(result);
     const note=tieNote(war);if(note)row.append(note);campaignWarLinks(row,war);list.append(row);
   }
-  container.append(list);
+  container.append(standardCarousel([...list.children], 'Campagna Ufficiale'));
 }
 
 export function renderGuildSideQuestCampaign(container,snapshot,guild){

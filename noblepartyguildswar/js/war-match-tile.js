@@ -1,3 +1,4 @@
+import { renderMatchCorrections } from './war-corrections.js';
 /** Tabellino Guerra NPGW: da snapshot, senza ricalcolare punti o risultati. */
 import { COLORS, GUILD_IMAGES } from './tiles-config.js';
 import { attachWarLinks } from './war-story-links.js';
@@ -59,7 +60,7 @@ function compactCell(value,short){
   return cell;
 }
 
-function matchTable(game){
+function matchTable(game,chapter){
   const section=el('section','npgw-war-panel');section.append(el('h3','','Classifica giocatori e punti'));
   const viewport=el('div','npgw-war-table-scroll');const table=el('table','npgw-war-table');
   const head=el('thead');const headers=el('tr');for(const [label,short] of [['RNK','#'],['Giocatore','Giocatore'],['Gilda','Gilda'],['Classe','Cl.'],['Stato','St.'],['Punti','Punti']]){
@@ -84,7 +85,7 @@ function matchTable(game){
   const en=el('span','','L = Leader · M = Mercenary · P = Participant · B = Bench');
   en.lang='en';
   legend.append(it,en);
-  section.append(legend);
+  section.append(legend,renderMatchCorrections(game,chapter));
   return section;
 }
 
@@ -121,7 +122,7 @@ export function renderWarMatchTile(container,war){
     const game=games.find(item=>item.matchNumber===active);
     const info=el('div','npgw-war-match-heading');info.append(el('h3','',game.name));
     info.append(el('p','',`${game.date} · ${game.category} · ${game.mode} · Partita #${game.matchNumber}`));
-    details.append(info,matchup(war,game),matchTable(game));
+    details.append(info,matchup(war,game),matchTable(game,war.chapter));
   };
   update();
 }
