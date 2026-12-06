@@ -19,7 +19,7 @@ const EN = {
   'Performance BWA':'BWA performance','Posizione in classifica':'Ranking position','Presenze cumulative':'Cumulative appearances',
   'Andamento partita per partita':'Match-by-match progression','Andamento BWA':'BWA progression','Andamento posizione in classifica':'Ranking progression',
   'Confronto storico BWA':'Historical BWA comparison','Confronto Storico':'Historical comparison','Categoria o Gilda dello storico':'Historical category or guild',
-  'Modalità e attrezzatura':'Modes and equipment','Equipaggiamento speciale (GA)':'Special equipment (GA)','Penalità EC':'EC penalties',
+  'Modalità e attrezzatura':'Modes and equipment','Equipaggiamento speciale (GA)':'Special equipment (GA)','Errata Corrige':'Errata Corrige',
   '1 Leader e Mercenari':'1 Leader and Mercenaries','Solo Mercenari':'Mercenaries only',
   '+2 Leaders e Mercenari':'2+ Leaders and Mercenaries','Solo Leaders':'Leaders only',
   'Gilda sbilanciata: penalizzato':'Unbalanced guild: penalized','Gilda sbilanciata':'Unbalanced guild','Composizione Gilda':'Guild composition',

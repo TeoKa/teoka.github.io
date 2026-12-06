@@ -1,6 +1,17 @@
 /* Schede Esplora condivise: aggiorna QUI titoli, testi, immagini e destinazioni. */
 (function () {
   'use strict';
+  // Il componente carica da sé lo stile: vale anche per pagine con CSS della Home in cache.
+  const scriptUrl=document.currentScript?.src;
+  if(!document.getElementById('npgw-explore-styles')){
+    const stylesheet=document.createElement('link');
+    stylesheet.id='npgw-explore-styles';stylesheet.rel='stylesheet';
+    stylesheet.href=scriptUrl
+      ? new URL('../css/esplora.css?v=20261206-2',scriptUrl).href
+      : 'css/esplora.css?v=20261206-2';
+    document.head.appendChild(stylesheet);
+  }
+
   const cards = [
     { page:'regolamento.html', image:'img/game_on/regolamento.webp', alt:'Come si gioca', title:'Come si gioca', enTitle:'How to play',
       it:'Prima di giocare, leggi il Regolamento: tutte le regole e i punteggi di Guilds War.',
@@ -40,13 +51,13 @@
 
   function renderGuilds(current) {
     const article=document.createElement('article');
-    article.className='character npgw-gameon-guild-card';
-    const figure=document.createElement('figure');
+    article.className='npgw-explore-card npgw-gameon-guild-card';
+    const figure=document.createElement('figure');figure.className='npgw-explore-cover';figure.setAttribute('aria-hidden','true');
     const cover=document.createElement('img');
-    cover.src='img/game_on/gilde.webp';cover.alt='Gilde';cover.loading='lazy';cover.decoding='async';
+    cover.src='img/game_on/gilde.webp';cover.alt='';cover.loading='lazy';cover.decoding='async';
     figure.append(cover);
-    const bio=document.createElement('section');bio.className='character-bio';
-    const heading=document.createElement('h1');heading.className='mb-1';
+    const bio=document.createElement('section');bio.className='npgw-explore-body';
+    const heading=document.createElement('h2');heading.className='mb-1';
     const it=document.createElement('span');it.lang='it';it.textContent='Gilde';
     const en=document.createElement('span');en.lang='en';en.textContent='Guilds';
     heading.append(it,en);
@@ -83,20 +94,21 @@
     for (const card of cards) {
       if (card.page === current) continue;
       const article = document.createElement('article');
-      article.className = 'character';
+      article.className = 'npgw-explore-item';
       const figure = document.createElement('figure');
+      figure.className = 'npgw-explore-cover';figure.setAttribute('aria-hidden','true');
       const image = document.createElement('img');
       image.src = card.image;
-      image.alt = card.alt;
+      image.alt = '';
       image.loading = 'lazy';
       image.decoding = 'async';
       figure.appendChild(image);
       const bio = document.createElement('section');
-      bio.className = 'character-bio';
+      bio.className = 'npgw-explore-body';
       const link = document.createElement('a');
-      link.className = 'npgw-gameon-link';
+      link.className = 'npgw-explore-card npgw-gameon-link';
       link.href = card.page;
-      const title = document.createElement('h1');
+      const title = document.createElement('h2');
       title.className = 'mb-1';
       if (card.enTitle) {
         const it = document.createElement('span'); it.lang = 'it'; it.textContent = card.title;
@@ -110,9 +122,9 @@
         span.textContent = card[lang];
         paragraph.appendChild(span);
       }
-      link.append(title,paragraph);
-      bio.appendChild(link);
-      article.append(figure,bio);
+      bio.append(title,paragraph);
+      link.append(figure,bio);
+      article.append(link);
       mount.appendChild(article);
     }
   }

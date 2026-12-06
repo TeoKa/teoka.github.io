@@ -220,7 +220,7 @@ export function renderPlayerTile(container, snapshot, playerName){
   container.append(playerHistoryPanel(snapshot,playerName));
   const stats=el('div','npgw-grid');const s=p.statistics||{};
   stats.append(boxStats('Piazzamenti',[['1°',s.placements?.['1']??0],['2°',s.placements?.['2']??0],['3°',s.placements?.['3']??0],['4°',s.placements?.['4']??0],['5° o inferiore',s.placements?.lower??0]]));
-  stats.append(boxStats('Modalità e attrezzatura',[['TS',s.modes?.TS??0],['FFA',s.modes?.FFA??0],['MTS',s.modes?.MTS??0],['Equipaggiamento speciale (GA)',s.equipmentGA??0],['Sayans',s.sayans??0],['Penalità EC',s.penaltiesEC??0],['Gilda sbilanciata: penalizzato',s.unbalancedGuild??0]]));
+  stats.append(boxStats('Modalità e attrezzatura',[['TS',s.modes?.TS??0],['FFA',s.modes?.FFA??0],['MTS',s.modes?.MTS??0],['Equipaggiamento speciale (GA)',s.equipmentGA??0],['Sayans',s.sayans??0],['Errata Corrige',s.penaltiesEC??0],['Gilda sbilanciata: penalizzato',s.unbalancedGuild??0]]));
   // Le chiavi nel JSON restano quelle del motore; i nomi pubblici seguono il Regolamento.
   const compositionNames={
     '1 Leader + Support':'1 Leader e Mercenari',
@@ -328,7 +328,7 @@ export function renderComparisonTile(container,snapshot,firstName,secondName){
   cumulativeHeading.classList.add('npgw-compare-column-heading');
   stats.append(cumulativeHeading);
   const sa=a.statistics,sb=b.statistics;
-  const pairs=[['Partite',sa.appearances,sb.appearances],['Partecipante',sa.participant,sb.participant],['Panchina',sa.bench,sb.bench],...['1','2','3','4','lower'].map(k=>[k==='lower'?'5° o inferiore':`${k}°`,sa.placements[k],sb.placements[k]]),...CATEGORIES.slice(0,4).map(k=>[`Presenze ${k}`,sa.categories[k],sb.categories[k]]),['GA',sa.equipmentGA,sb.equipmentGA],['Sayans',sa.sayans??0,sb.sayans??0],['Penalità EC',sa.penaltiesEC,sb.penaltiesEC],['Gilda sbilanciata',sa.unbalancedGuild,sb.unbalancedGuild],...['TS','FFA','MTS'].map(k=>[k,sa.modes[k],sb.modes[k]])];
+  const pairs=[['Partite',sa.appearances,sb.appearances],['Partecipante',sa.participant,sb.participant],['Panchina',sa.bench,sb.bench],...['1','2','3','4','lower'].map(k=>[k==='lower'?'5° o inferiore':`${k}°`,sa.placements[k],sb.placements[k]]),...CATEGORIES.slice(0,4).map(k=>[`Presenze ${k}`,sa.categories[k],sb.categories[k]]),['GA',sa.equipmentGA,sb.equipmentGA],['Sayans',sa.sayans??0,sb.sayans??0],['Errata Corrige',sa.penaltiesEC,sb.penaltiesEC],['Gilda sbilanciata',sa.unbalancedGuild,sb.unbalancedGuild],...['TS','FFA','MTS'].map(k=>[k,sa.modes[k],sb.modes[k]])];
   for(const [label,x,y] of pairs)stats.append(comparisonStat(label,x??0,y??0));container.append(stats);
   const together=snapshot.relationships?.together?.[firstName]?.[secondName],against=snapshot.relationships?.against?.[firstName]?.[secondName];
   const head=el('section','npgw-panel');head.append(el('h3','','Incontri diretti'),line('Partite insieme',together??a.relationships?.together?.[secondName]??0),line('Partite contro',against??a.relationships?.against?.[secondName]??0));container.append(head);
