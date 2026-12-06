@@ -132,3 +132,26 @@
 .npgw-embed .npgw-war-ec-table :is(th,td):last-child { width:48px; text-align:center; }
 .npgw-war-ec-notes p { line-height:1.6; white-space:pre-line; }
 @media(max-width:600px){.npgw-war-ec{padding:10px}.npgw-embed .npgw-war-ec-table{font-size:12px}}
+
+/* Tutte le Gilde: la colonna data misura il testo completo, senza invadere il titolo. */
+.npgw-embed .npgw-guild-wars li {
+  grid-template-columns:max-content minmax(160px,1fr) 230px 55px 105px;
+}
+.npgw-guild-wars-date { white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media(max-width:900px){
+  .npgw-embed .npgw-guild-wars li {
+    grid-template-columns:max-content minmax(0,1fr) 36px 80px;
+    column-gap:8px; row-gap:6px;
+  }
+  .npgw-guild-wars-date { grid-column:1; grid-row:1; }
+  .npgw-guild-wars-title { grid-column:2 / -1; grid-row:1; min-width:0; }
+  .npgw-guild-wars-armies { flex-wrap:wrap; }
+}
+/* Intestazioni, nomi, Gilde e importi EC allineati al centro su tutti i dispositivi. */
+.npgw-embed .npgw-war-ec-table th,
+.npgw-embed .npgw-war-ec-table td {
+  text-align:center; vertical-align:middle;
+}
+.npgw-embed .npgw-war-ec-table td > .npgw-action-link {
+  max-width:100%; margin-inline:auto; justify-content:center;
+}

@@ -28,7 +28,20 @@
 .npgw-editor-author{display:inline-flex;box-sizing:border-box;flex:0 0 130px;width:130px;max-width:100%;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:12px;background:#171717;color:#fff;text-align:center;cursor:pointer}
 .npgw-editor-chronicles-author{display:flex;width:130px;max-width:100%;margin:0 auto 22px;cursor:default}
 /* Verde Xbox del confronto giocatori, senza il verde acceso dei bottoni globali. */
-button.npgw-editor-author:hover{background:rgba(16,124,16,.14)!important;border-color:#107C10!important;color:#fff!important;box-shadow:0 0 0 1px rgba(16,124,16,.26)!important}
+/* Lo stato selezionato dipende da aria-pressed, mai dall'hover del tap. */
+button.npgw-editor-author { -webkit-tap-highlight-color:transparent; }
+button.npgw-editor-author[aria-pressed="false"],
+button.npgw-editor-author[aria-pressed="false"]:hover {
+  background:#171717!important; border-color:rgba(255,255,255,.3)!important;
+  color:#fff!important; box-shadow:none!important;
+}
+button.npgw-editor-author[aria-pressed="true"],
+button.npgw-editor-author[aria-pressed="true"]:hover {
+  background:rgba(16,124,16,.14)!important; border-color:#107C10!important;
+  color:#fff!important; box-shadow:0 0 0 1px rgba(16,124,16,.26)!important;
+}
+button.npgw-editor-author:focus-visible { outline:3px solid #e3bc81;outline-offset:4px; }
+
 .npgw-editor-author img,.npgw-editor-face-missing{width:76px;height:76px;border-radius:10px;object-fit:cover;background:#263449;display:grid;place-items:center}
 .npgw-editor-authors{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px;margin-bottom:25px}
 .npgw-editor-select-author{margin:20px 0 16px;font-size:clamp(21px,3vw,28px)}
