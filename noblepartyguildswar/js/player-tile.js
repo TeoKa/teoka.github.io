@@ -208,7 +208,7 @@ export function renderPlayerTile(container, snapshot, playerName){
   const identityValue=MAIN_LEADERS[p.player]||namesList(fav);
   const summary=el('div','npgw-highlights');for(const [name,value] of [['Presenze',p.statistics?.appearances??0],['Partecipante',p.statistics?.participant??0],['Panchina',p.statistics?.bench??0],[identityLabel,identityValue],['Gilda migliore',namesList(best)]]){const item=el('div','npgw-highlight');item.append(el('span','',name),el('strong','',value));summary.append(item);}container.append(summary);
   if(p.viaggiatore?.eligible){
-    const notice=el('aside','npgw-traveler-notice');notice.append(el('strong','','🏅 Accesso all’Award Viaggiatore'),el('p','','Il giocatore resta nella classifica provvisoria Guerre, ma sarà escluso da Guerre durante l’assegnazione degli Award finali. Il BWA Guerre rimane invariato.'));container.append(notice);
+    const notice=el('aside','npgw-traveler-notice');notice.append(el('strong','','🏅 Accesso all’Award Viaggiatore'),el('p','','Per ottenere anche un Award Guerre, la medaglia deve essere superiore a quella ottenuta in Viaggiatore. Classifica provvisoria e BWA Guerre restano invariati.'));container.append(notice);
   }
   const grid=el('div','npgw-grid');
   const catRanks={};for(const c of CATEGORIES)catRanks[c]=snapshot.rankings?.categories?.[c]?.[p.class];
