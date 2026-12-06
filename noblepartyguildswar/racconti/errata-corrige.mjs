@@ -18,8 +18,8 @@ export function readErrataCorrige(site,csvRows,readCsvText,errors) {
    if(matchNumber!==null&&!matches.get(chapter).has(matchNumber)){errors.push(`errata-corrige/${name}: partita ${matchNumber} non appartenente a ${chapter}.`);continue;}
    if(seen.has(key)){errors.push(`errata-corrige/${name}: spiegazione duplicata per ${key}.`);continue;}seen.add(key);
    const text=body.slice(match.index+match[0].length,blocks[i+1]?.index??body.length).trim();
-   const languages=text.split(/^### EN\s*$/m);const markdown=languages[0].replace(/^### IT\s*\r?\n?/m,'').trim();
-   result.push({chapter,matchNumber,markdown,markdownEn:languages[1]?.trim()||null,source:`racconti/errata-corrige/${name}`});
+   const markdown=text;
+   result.push({chapter,matchNumber,markdown,source:`racconti/errata-corrige/${name}`});
   }
  }
  return result;

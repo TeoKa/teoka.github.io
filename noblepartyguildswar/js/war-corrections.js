@@ -34,8 +34,7 @@ export function renderMatchCorrections(game,chapter){
   if(!holder.isConnected)return;
   const found=(data.errataCorrige||[]).filter(note=>note.chapter===chapter&&(note.matchNumber===null||note.matchNumber===game.matchNumber));
   for(const note of found){
-   const text=el('div','npgw-ec-description');const it=el('div');it.lang='it';prose(it,note.markdown);text.append(it);
-   const en=el('div');en.lang='en';prose(en,note.markdownEn||note.markdown);text.append(en);notes.append(text);
+   const text=el('div','npgw-ec-description');prose(text,note.markdown);notes.append(text);
   }
   if(found.length)section.hidden=false;
   else if(penalties.length)notes.append(localized('p','Motivazione non ancora disponibile.','Explanation not yet available.'));

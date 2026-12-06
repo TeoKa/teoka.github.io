@@ -31,7 +31,7 @@ Il nome della cartella è libero: usa minuscole e trattini, per esempio `raccont
 
 Crea un solo file `racconti/errata-corrige/<nome-libero>.md` per Guerra, copiando TEMPLATE.md (rinomina la copia). Nel frontmatter indica `capitolo: "Nome esatto dal CSV"`. Aggiungi una sezione `## Partita 123` per ogni partita da spiegare: 123 è il numero globale `match n.` del CSV, non la posizione nella Guerra. Il generatore controlla l'associazione Guerra/partita e segnala eventuali duplicati.
 
-Scrivi solo le motivazioni. Nomi, Gilde e importi EC arrivano dal CSV e i punti non sono ricalcolati. Per una nota che riguarda tutta la Guerra usa `## Guerra`: comparirà in ogni partita della Guerra. Facoltativamente separa la traduzione con `### EN`; il testo prima di quella riga è italiano. L'italiano viene mostrato anche in EN quando non fornisci una traduzione.
+Scrivi solo le motivazioni. Nomi, Gilde e importi EC arrivano dal CSV e i punti non sono ricalcolati. Per una nota che riguarda tutta la Guerra usa `## Guerra`: comparirà in ogni partita della Guerra. Scrivi il testo solo in italiano, senza sezioni IT/EN. Come nei racconti, le motivazioni restano italiane anche selezionando EN: il pulsante cambia soltanto le etichette dell'interfaccia.
 
 Il generatore `node racconti/generate.mjs` inserisce le note nella proprietà `errataCorrige` del consueto `racconti.json`. Non devi compilare JSON. Le note usano paragrafi, a capo ed enfasi **grassetto**. Non scrivere HTML.
 
