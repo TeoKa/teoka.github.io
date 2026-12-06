@@ -62,7 +62,7 @@ function rankingPanel(snapshot,award,playerClass,final,podium=false){
   return section;
 }
 
-/** final=true applica l'esclusione da Guerre per chi è entrato in Viaggiatore. */
+/** final=true applica l’esclusione per medaglia Viaggiatore uguale o superiore. */
 export function renderAwardTile(container,snapshot,award,{final=false,podium=false}={}){
   container.replaceChildren();container.classList.add('npgw-award-tile');
   if(!CATEGORIES.includes(award)){container.append(el('p','npgw-tile-error',`Award sconosciuto: ${award||'non specificato'}`));return;}
@@ -72,7 +72,7 @@ export function renderAwardTile(container,snapshot,award,{final=false,podium=fal
   heading.append(el('p','npgw-award-title-description',AWARDS[award].title));header.append(heading);container.append(header);
   if(award==='Guerre'){
     container.append(el('p','npgw-award-description',final?
-      'Classifica finale Guerre: esclusi i giocatori che hanno ottenuto accesso a Viaggiatore.':
+      'Award Guerre: la medaglia deve essere superiore a quella già ottenuta in Viaggiatore.':
       'Classifica provvisoria Guerre: i giocatori con accesso a Viaggiatore restano visibili e sono segnalati.'));
   }else if(award==='Champions'){
     container.append(el('p','npgw-award-description','Punteggio Champions: +1 per ogni primo posto da Partecipante. Le presenze in Panchina non assegnano vittorie.'));

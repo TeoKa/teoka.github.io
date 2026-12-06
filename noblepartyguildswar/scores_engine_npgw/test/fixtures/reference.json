@@ -1,0 +1,2942 @@
+{
+  "sourceSha256": "f4d37e0ec84f76f1807434627db746bfbc902aa073dc40e2fa36c4b4a49fe45a",
+  "method": "Python csv + Decimal (50 digits), independent from JS engine; thresholds 4/6/6 and guild 4",
+  "firstRowPoints": 7.1,
+  "parameters": {
+    "Leader": {
+      "Guerre": {
+        "X": 1867.0,
+        "Y": 301,
+        "L": 6.20265780730897,
+        "k": 38.0
+      },
+      "Sketch": {
+        "X": 393.7,
+        "Y": 80,
+        "L": 4.92125,
+        "k": 10.0
+      },
+      "Standard": {
+        "X": 679.5,
+        "Y": 103,
+        "L": 6.597087378640777,
+        "k": 13.0
+      },
+      "Social": {
+        "X": 723.8,
+        "Y": 106,
+        "L": 6.8283018867924525,
+        "k": 12.0
+      },
+      "Champions": {
+        "X": 70.0,
+        "Y": 12,
+        "L": 5.833333333333333,
+        "k": 1.5
+      }
+    },
+    "Mercenario": {
+      "Guerre": {
+        "X": 2603.5,
+        "Y": 420,
+        "L": 6.1988095238095235,
+        "k": 26.0
+      },
+      "Sketch": {
+        "X": 597.5,
+        "Y": 120,
+        "L": 4.979166666666667,
+        "k": 7.0
+      },
+      "Standard": {
+        "X": 875.6,
+        "Y": 135,
+        "L": 6.485925925925926,
+        "k": 7.5
+      },
+      "Social": {
+        "X": 1062.4,
+        "Y": 155,
+        "L": 6.854193548387097,
+        "k": 9.0
+      },
+      "Champions": {
+        "X": 68.0,
+        "Y": 10,
+        "L": 6.8,
+        "k": 1.0
+      }
+    }
+  },
+  "players": {
+    "Apocal": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 25.3,
+          "appearances": 4,
+          "rawBwa": 6.215634920634921,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sketch": {
+          "points": 6.0,
+          "appearances": 1,
+          "rawBwa": 5.106770833333333,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Standard": {
+          "points": 12.2,
+          "appearances": 2,
+          "rawBwa": 6.404678362573099,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Social": {
+          "points": 7.1,
+          "appearances": 1,
+          "rawBwa": 6.878774193548387,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.8,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Bastione": {
+          "points": 25.3,
+          "appearances": 4,
+          "rawBwa": 6.215634920634921,
+          "bwa": 6.215634920634921,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Baudo": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 270.2,
+          "appearances": 44,
+          "rawBwa": 6.1695243497285475,
+          "bwa": 6.1695243497285475,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 51.6,
+          "appearances": 11,
+          "rawBwa": 4.800595238095238,
+          "bwa": 4.800595238095238,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 100.9,
+          "appearances": 15,
+          "rawBwa": 6.666504854368932,
+          "bwa": 6.666504854368932,
+          "eligible": true
+        },
+        "Social": {
+          "points": 109.2,
+          "appearances": 16,
+          "rawBwa": 6.826415094339622,
+          "bwa": 6.826415094339622,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 8.5,
+          "appearances": 2,
+          "rawBwa": 4.928571428571429,
+          "bwa": 4.928571428571429,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 19.1,
+          "appearances": 3,
+          "rawBwa": 6.214658455554655,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Bastione": {
+          "points": 39.4,
+          "appearances": 7,
+          "rawBwa": 6.113355481727575,
+          "bwa": 6.113355481727575,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 43.6,
+          "appearances": 7,
+          "rawBwa": 6.206688815060908,
+          "bwa": 6.206688815060908,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 19.9,
+          "appearances": 4,
+          "rawBwa": 6.085738016136688,
+          "bwa": 6.085738016136688,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 122.3,
+          "appearances": 19,
+          "rawBwa": 6.280719239960366,
+          "bwa": 6.280719239960366,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 25.9,
+          "appearances": 4,
+          "rawBwa": 6.22859515899383,
+          "bwa": 6.22859515899383,
+          "eligible": true
+        }
+      }
+    },
+    "Clavuss": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 225.2,
+          "appearances": 37,
+          "rawBwa": 6.132842025699168,
+          "bwa": 6.132842025699168,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 54.6,
+          "appearances": 11,
+          "rawBwa": 4.969675925925926,
+          "bwa": 4.969675925925926,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 71.0,
+          "appearances": 11,
+          "rawBwa": 6.4672672672672675,
+          "bwa": 6.4672672672672675,
+          "eligible": true
+        },
+        "Social": {
+          "points": 99.6,
+          "appearances": 15,
+          "rawBwa": 6.720322580645162,
+          "bwa": 6.720322580645162,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.8,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.7,
+          "appearances": 4,
+          "rawBwa": 6.262301587301588,
+          "bwa": 6.262301587301588,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 47.0,
+          "appearances": 8,
+          "rawBwa": 6.122619047619048,
+          "bwa": 6.122619047619048,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 73.3,
+          "appearances": 12,
+          "rawBwa": 6.170238095238095,
+          "bwa": 6.170238095238095,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 21.3,
+          "appearances": 4,
+          "rawBwa": 6.082301587301587,
+          "bwa": 6.082301587301587,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 24.1,
+          "appearances": 4,
+          "rawBwa": 6.175634920634921,
+          "bwa": 6.175634920634921,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 32.8,
+          "appearances": 5,
+          "rawBwa": 6.2570660522273425,
+          "bwa": 6.2570660522273425,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Colt": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 256.8,
+          "appearances": 41,
+          "rawBwa": 6.234189831363809,
+          "bwa": 6.234189831363809,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 55.1,
+          "appearances": 11,
+          "rawBwa": 4.967261904761905,
+          "bwa": 4.967261904761905,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 85.1,
+          "appearances": 13,
+          "rawBwa": 6.571620612397312,
+          "bwa": 6.571620612397312,
+          "eligible": true
+        },
+        "Social": {
+          "points": 101.1,
+          "appearances": 15,
+          "rawBwa": 6.779245283018868,
+          "bwa": 6.779245283018868,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 15.5,
+          "appearances": 2,
+          "rawBwa": 6.928571428571429,
+          "bwa": 6.928571428571429,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Bastione": {
+          "points": 19.4,
+          "appearances": 4,
+          "rawBwa": 6.073833254231926,
+          "bwa": 6.073833254231926,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 91.1,
+          "appearances": 15,
+          "rawBwa": 6.16605654108945,
+          "bwa": 6.16605654108945,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 17.0,
+          "appearances": 3,
+          "rawBwa": 6.163438943359533,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 21.0,
+          "appearances": 3,
+          "rawBwa": 6.260999918969289,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 69.4,
+          "appearances": 10,
+          "rawBwa": 6.356270764119602,
+          "bwa": 6.356270764119602,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 25.8,
+          "appearances": 4,
+          "rawBwa": 6.226214206612878,
+          "bwa": 6.226214206612878,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 13.1,
+          "appearances": 2,
+          "rawBwa": 6.2200249169435216,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Copter": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 170.9,
+          "appearances": 29,
+          "rawBwa": 6.068671592205088,
+          "bwa": 6.068671592205088,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 38.0,
+          "appearances": 9,
+          "rawBwa": 4.590131578947369,
+          "bwa": 4.590131578947369,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 63.4,
+          "appearances": 10,
+          "rawBwa": 6.485310257492613,
+          "bwa": 6.485310257492613,
+          "eligible": true
+        },
+        "Social": {
+          "points": 63.0,
+          "appearances": 9,
+          "rawBwa": 6.90188679245283,
+          "bwa": 6.90188679245283,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 6.5,
+          "appearances": 1,
+          "rawBwa": 6.1,
+          "bwa": 6.1,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 25.8,
+          "appearances": 4,
+          "rawBwa": 6.226214206612878,
+          "bwa": 6.226214206612878,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 86.4,
+          "appearances": 15,
+          "rawBwa": 6.077377295806431,
+          "bwa": 6.077377295806431,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 17.1,
+          "appearances": 3,
+          "rawBwa": 6.165877967749777,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 24.6,
+          "appearances": 4,
+          "rawBwa": 6.197642778041449,
+          "bwa": 6.197642778041449,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 11.1,
+          "appearances": 2,
+          "rawBwa": 6.170024916943522,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 5.9,
+          "appearances": 1,
+          "rawBwa": 6.1948973507113045,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Drius": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 175.8,
+          "appearances": 28,
+          "rawBwa": 6.234863586026377,
+          "bwa": 6.234863586026377,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 41.6,
+          "appearances": 8,
+          "rawBwa": 5.045138888888889,
+          "bwa": 5.045138888888889,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 65.3,
+          "appearances": 10,
+          "rawBwa": 6.567918953144787,
+          "bwa": 6.567918953144787,
+          "eligible": true
+        },
+        "Social": {
+          "points": 63.4,
+          "appearances": 9,
+          "rawBwa": 6.92093441150045,
+          "bwa": 6.92093441150045,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 5.5,
+          "appearances": 1,
+          "rawBwa": 5.7,
+          "bwa": 5.7,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.7,
+          "appearances": 4,
+          "rawBwa": 6.247642778041449,
+          "bwa": 6.247642778041449,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 20.0,
+          "appearances": 3,
+          "rawBwa": 6.23660967506685,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 17.1,
+          "appearances": 3,
+          "rawBwa": 6.165877967749777,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 96.3,
+          "appearances": 15,
+          "rawBwa": 6.26416974863662,
+          "bwa": 6.26416974863662,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 15.7,
+          "appearances": 3,
+          "rawBwa": 6.131731626286363,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Gigatzu": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 68.2,
+          "appearances": 12,
+          "rawBwa": 6.0360275689223055,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sketch": {
+          "points": 21.3,
+          "appearances": 5,
+          "rawBwa": 4.679513888888889,
+          "bwa": 4.679513888888889,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 18.7,
+          "appearances": 3,
+          "rawBwa": 6.413756613756614,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Social": {
+          "points": 28.2,
+          "appearances": 4,
+          "rawBwa": 6.9144416873449135,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.8,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Bastione": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 23.2,
+          "appearances": 4,
+          "rawBwa": 6.145634920634921,
+          "bwa": 6.145634920634921,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 21.3,
+          "appearances": 4,
+          "rawBwa": 6.082301587301587,
+          "bwa": 6.082301587301587,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 23.7,
+          "appearances": 4,
+          "rawBwa": 6.162301587301587,
+          "bwa": 6.162301587301587,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Glimpse": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 272.4,
+          "appearances": 44,
+          "rawBwa": 6.193843537414966,
+          "bwa": 6.193843537414966,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 54.7,
+          "appearances": 12,
+          "rawBwa": 4.713377192982456,
+          "bwa": 4.713377192982456,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 112.9,
+          "appearances": 17,
+          "rawBwa": 6.593650793650793,
+          "bwa": 6.593650793650793,
+          "eligible": true
+        },
+        "Social": {
+          "points": 99.3,
+          "appearances": 14,
+          "rawBwa": 6.999467040673212,
+          "bwa": 6.999467040673212,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 5.5,
+          "appearances": 1,
+          "rawBwa": 6.15,
+          "bwa": 6.15,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 41.7,
+          "appearances": 6,
+          "rawBwa": 6.339657738095238,
+          "bwa": 6.339657738095238,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 25.3,
+          "appearances": 4,
+          "rawBwa": 6.215634920634921,
+          "bwa": 6.215634920634921,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 73.3,
+          "appearances": 12,
+          "rawBwa": 6.170238095238095,
+          "bwa": 6.170238095238095,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 29.9,
+          "appearances": 6,
+          "rawBwa": 5.970907738095238,
+          "bwa": 5.970907738095238,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 30.6,
+          "appearances": 5,
+          "rawBwa": 6.186098310291858,
+          "bwa": 6.186098310291858,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 32.7,
+          "appearances": 5,
+          "rawBwa": 6.25384024577573,
+          "bwa": 6.25384024577573,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 38.9,
+          "appearances": 6,
+          "rawBwa": 6.252157738095238,
+          "bwa": 6.252157738095238,
+          "eligible": true
+        }
+      }
+    },
+    "Ifrid": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 154.3,
+          "appearances": 26,
+          "rawBwa": 6.066712454212454,
+          "bwa": 6.066712454212454,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 38.6,
+          "appearances": 8,
+          "rawBwa": 4.896944444444444,
+          "bwa": 4.896944444444444,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 33.8,
+          "appearances": 6,
+          "rawBwa": 6.106995884773663,
+          "bwa": 6.106995884773663,
+          "eligible": true
+        },
+        "Social": {
+          "points": 81.9,
+          "appearances": 12,
+          "rawBwa": 6.837511520737327,
+          "bwa": 6.837511520737327,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.8,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Bastione": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 48.7,
+          "appearances": 8,
+          "rawBwa": 6.1726190476190474,
+          "bwa": 6.1726190476190474,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 21.3,
+          "appearances": 4,
+          "rawBwa": 6.082301587301587,
+          "bwa": 6.082301587301587,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 6.1,
+          "appearances": 1,
+          "rawBwa": 6.1951499118165785,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 33.3,
+          "appearances": 6,
+          "rawBwa": 6.077157738095238,
+          "bwa": 6.077157738095238,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 11.9,
+          "appearances": 2,
+          "rawBwa": 6.181037414965987,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 33.0,
+          "appearances": 5,
+          "rawBwa": 6.263517665130569,
+          "bwa": 6.263517665130569,
+          "eligible": true
+        }
+      }
+    },
+    "Joemoo": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 26.2,
+          "appearances": 4,
+          "rawBwa": 6.24563492063492,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sketch": {
+          "points": 12.0,
+          "appearances": 2,
+          "rawBwa": 5.206018518518518,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Standard": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.485925925925926,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Social": {
+          "points": 14.2,
+          "appearances": 2,
+          "rawBwa": 6.898885630498533,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.8,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.2,
+          "appearances": 4,
+          "rawBwa": 6.24563492063492,
+          "bwa": 6.24563492063492,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Karmic": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 254.4,
+          "appearances": 41,
+          "rawBwa": 6.2038100845283655,
+          "bwa": 6.2038100845283655,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 51.1,
+          "appearances": 10,
+          "rawBwa": 5.015625,
+          "bwa": 5.015625,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 88.1,
+          "appearances": 13,
+          "rawBwa": 6.687005227781927,
+          "bwa": 6.687005227781927,
+          "eligible": true
+        },
+        "Social": {
+          "points": 107.7,
+          "appearances": 16,
+          "rawBwa": 6.772843665768194,
+          "bwa": 6.772843665768194,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 7.5,
+          "appearances": 2,
+          "rawBwa": 4.642857142857143,
+          "bwa": 4.642857142857143,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 45.8,
+          "appearances": 7,
+          "rawBwa": 6.255577703949797,
+          "bwa": 6.255577703949797,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 27.4,
+          "appearances": 4,
+          "rawBwa": 6.264309444708116,
+          "bwa": 6.264309444708116,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 37.8,
+          "appearances": 6,
+          "rawBwa": 6.215931742675929,
+          "bwa": 6.215931742675929,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 77.3,
+          "appearances": 14,
+          "rawBwa": 6.019249936110401,
+          "bwa": 6.019249936110401,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 30.2,
+          "appearances": 5,
+          "rawBwa": 6.183744108784671,
+          "bwa": 6.183744108784671,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 7.1,
+          "appearances": 1,
+          "rawBwa": 6.225666581480535,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 28.8,
+          "appearances": 4,
+          "rawBwa": 6.297642778041449,
+          "bwa": 6.297642778041449,
+          "eligible": true
+        }
+      }
+    },
+    "Khan": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 99.5,
+          "appearances": 15,
+          "rawBwa": 6.357781649245064,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sketch": {
+          "points": 20.0,
+          "appearances": 4,
+          "rawBwa": 4.986742424242424,
+          "bwa": 4.986742424242424,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 30.1,
+          "appearances": 4,
+          "rawBwa": 6.8473429951690825,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Social": {
+          "points": 40.9,
+          "appearances": 6,
+          "rawBwa": 6.839182795698925,
+          "bwa": 6.839182795698925,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 8.5,
+          "appearances": 1,
+          "rawBwa": 7.65,
+          "bwa": 7.65,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 52.6,
+          "appearances": 8,
+          "rawBwa": 6.287324929971989,
+          "bwa": 6.287324929971989,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 6.9,
+          "appearances": 1,
+          "rawBwa": 6.224779541446208,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 40.0,
+          "appearances": 6,
+          "rawBwa": 6.2865327380952385,
+          "bwa": 6.2865327380952385,
+          "eligible": true
+        }
+      }
+    },
+    "Noble": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 245.4,
+          "appearances": 38,
+          "rawBwa": 6.330276272075538,
+          "bwa": 6.330276272075538,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 59.2,
+          "appearances": 10,
+          "rawBwa": 5.420625,
+          "bwa": 5.420625,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 85.2,
+          "appearances": 13,
+          "rawBwa": 6.575466766243466,
+          "bwa": 6.575466766243466,
+          "eligible": true
+        },
+        "Social": {
+          "points": 94.5,
+          "appearances": 14,
+          "rawBwa": 6.786139332365748,
+          "bwa": 6.786139332365748,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 6.5,
+          "appearances": 1,
+          "rawBwa": 6.1,
+          "bwa": 6.1,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 125.4,
+          "appearances": 19,
+          "rawBwa": 6.335105204872646,
+          "bwa": 6.335105204872646,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 17.0,
+          "appearances": 3,
+          "rawBwa": 6.163438943359533,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 32.5,
+          "appearances": 5,
+          "rawBwa": 6.237232480877695,
+          "bwa": 6.237232480877695,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 6.1,
+          "appearances": 1,
+          "rawBwa": 6.20002555583951,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 31.7,
+          "appearances": 5,
+          "rawBwa": 6.218627829714904,
+          "bwa": 6.218627829714904,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 32.7,
+          "appearances": 5,
+          "rawBwa": 6.241883643668392,
+          "bwa": 6.241883643668392,
+          "eligible": true
+        }
+      }
+    },
+    "Patrifu": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 153.0,
+          "appearances": 23,
+          "rawBwa": 6.411613216715257,
+          "bwa": 6.411613216715257,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 40.8,
+          "appearances": 7,
+          "rawBwa": 5.403869047619048,
+          "bwa": 5.403869047619048,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 47.1,
+          "appearances": 7,
+          "rawBwa": 6.603065134099617,
+          "bwa": 6.603065134099617,
+          "eligible": true
+        },
+        "Social": {
+          "points": 55.6,
+          "appearances": 8,
+          "rawBwa": 6.899278937381404,
+          "bwa": 6.899278937381404,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 9.5,
+          "appearances": 1,
+          "rawBwa": 8.15,
+          "bwa": 8.15,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.2,
+          "appearances": 4,
+          "rawBwa": 6.24563492063492,
+          "bwa": 6.24563492063492,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 27.4,
+          "appearances": 4,
+          "rawBwa": 6.28563492063492,
+          "bwa": 6.28563492063492,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 17.7,
+          "appearances": 3,
+          "rawBwa": 6.167898193760263,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 26.1,
+          "appearances": 4,
+          "rawBwa": 6.242301587301587,
+          "bwa": 6.242301587301587,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 29.8,
+          "appearances": 4,
+          "rawBwa": 6.36563492063492,
+          "bwa": 6.36563492063492,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 25.8,
+          "appearances": 4,
+          "rawBwa": 6.2323015873015875,
+          "bwa": 6.2323015873015875,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Penny": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 103.8,
+          "appearances": 16,
+          "rawBwa": 6.308786848072562,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sketch": {
+          "points": 29.5,
+          "appearances": 5,
+          "rawBwa": 5.362847222222222,
+          "bwa": 5.362847222222222,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 27.0,
+          "appearances": 4,
+          "rawBwa": 6.5777777777777775,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Social": {
+          "points": 47.3,
+          "appearances": 7,
+          "rawBwa": 6.811733870967742,
+          "bwa": 6.811733870967742,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.8,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.2,
+          "appearances": 4,
+          "rawBwa": 6.24563492063492,
+          "bwa": 6.24563492063492,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 23.9,
+          "appearances": 4,
+          "rawBwa": 6.168968253968254,
+          "bwa": 6.168968253968254,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 27.6,
+          "appearances": 4,
+          "rawBwa": 6.292301587301587,
+          "bwa": 6.292301587301587,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 26.1,
+          "appearances": 4,
+          "rawBwa": 6.242301587301587,
+          "bwa": 6.242301587301587,
+          "eligible": true
+        }
+      }
+    },
+    "Pino": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 263.6,
+          "appearances": 44,
+          "rawBwa": 6.068129251700681,
+          "bwa": 6.068129251700681,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 52.8,
+          "appearances": 11,
+          "rawBwa": 4.869675925925926,
+          "bwa": 4.869675925925926,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 101.6,
+          "appearances": 16,
+          "rawBwa": 6.39338061465721,
+          "bwa": 6.39338061465721,
+          "eligible": true
+        },
+        "Social": {
+          "points": 109.2,
+          "appearances": 16,
+          "rawBwa": 6.8355096774193544,
+          "bwa": 6.8355096774193544,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 1,
+          "rawBwa": 3.4,
+          "bwa": 3.4,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 38.6,
+          "appearances": 6,
+          "rawBwa": 6.242782738095238,
+          "bwa": 6.242782738095238,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 44.7,
+          "appearances": 8,
+          "rawBwa": 6.0549719887955185,
+          "bwa": 6.0549719887955185,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 23.2,
+          "appearances": 4,
+          "rawBwa": 6.145634920634921,
+          "bwa": 6.145634920634921,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 19.9,
+          "appearances": 4,
+          "rawBwa": 6.03563492063492,
+          "bwa": 6.03563492063492,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 44.6,
+          "appearances": 7,
+          "rawBwa": 6.235425685425685,
+          "bwa": 6.235425685425685,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 25.0,
+          "appearances": 4,
+          "rawBwa": 6.205634920634921,
+          "bwa": 6.205634920634921,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 25.8,
+          "appearances": 4,
+          "rawBwa": 6.2323015873015875,
+          "bwa": 6.2323015873015875,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 41.8,
+          "appearances": 7,
+          "rawBwa": 6.1505772005772,
+          "bwa": 6.1505772005772,
+          "eligible": true
+        }
+      }
+    },
+    "Puffo": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 209.7,
+          "appearances": 32,
+          "rawBwa": 6.362871381110584,
+          "bwa": 6.362871381110584,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 43.3,
+          "appearances": 8,
+          "rawBwa": 5.139583333333333,
+          "bwa": 5.139583333333333,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 75.4,
+          "appearances": 11,
+          "rawBwa": 6.715088996763754,
+          "bwa": 6.715088996763754,
+          "eligible": true
+        },
+        "Social": {
+          "points": 83.5,
+          "appearances": 12,
+          "rawBwa": 6.893317610062893,
+          "bwa": 6.893317610062893,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 7.5,
+          "appearances": 1,
+          "rawBwa": 6.5,
+          "bwa": 6.5,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 45.8,
+          "appearances": 7,
+          "rawBwa": 6.255577703949797,
+          "bwa": 6.255577703949797,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 20.0,
+          "appearances": 3,
+          "rawBwa": 6.23660967506685,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 26.1,
+          "appearances": 4,
+          "rawBwa": 6.233357063755735,
+          "bwa": 6.233357063755735,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 6.9,
+          "appearances": 1,
+          "rawBwa": 6.22053837635233,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 6.9,
+          "appearances": 1,
+          "rawBwa": 6.22053837635233,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 104.0,
+          "appearances": 16,
+          "rawBwa": 6.290759197735942,
+          "bwa": 6.290759197735942,
+          "eligible": true
+        }
+      }
+    },
+    "Skate": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 172.2,
+          "appearances": 27,
+          "rawBwa": 6.289982030548068,
+          "bwa": 6.289982030548068,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 37.6,
+          "appearances": 7,
+          "rawBwa": 5.175297619047619,
+          "bwa": 5.175297619047619,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 57.8,
+          "appearances": 9,
+          "rawBwa": 6.451178451178452,
+          "bwa": 6.451178451178452,
+          "eligible": true
+        },
+        "Social": {
+          "points": 69.3,
+          "appearances": 10,
+          "rawBwa": 6.894091680814941,
+          "bwa": 6.894091680814941,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 7.5,
+          "appearances": 1,
+          "rawBwa": 7.15,
+          "bwa": 7.15,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.7,
+          "appearances": 4,
+          "rawBwa": 6.262301587301588,
+          "bwa": 6.262301587301588,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 25.3,
+          "appearances": 4,
+          "rawBwa": 6.215634920634921,
+          "bwa": 6.215634920634921,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 66.8,
+          "appearances": 11,
+          "rawBwa": 6.161325611325611,
+          "bwa": 6.161325611325611,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 7.9,
+          "appearances": 1,
+          "rawBwa": 6.261816578483245,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 16.7,
+          "appearances": 3,
+          "rawBwa": 6.133415435139573,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 28.8,
+          "appearances": 4,
+          "rawBwa": 6.332301587301587,
+          "bwa": 6.332301587301587,
+          "eligible": true
+        }
+      }
+    },
+    "Sootz": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 219.1,
+          "appearances": 35,
+          "rawBwa": 6.23391881342701,
+          "bwa": 6.23391881342701,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 53.7,
+          "appearances": 11,
+          "rawBwa": 4.919675925925926,
+          "bwa": 4.919675925925926,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 80.9,
+          "appearances": 12,
+          "rawBwa": 6.643304843304843,
+          "bwa": 6.643304843304843,
+          "eligible": true
+        },
+        "Social": {
+          "points": 76.0,
+          "appearances": 11,
+          "rawBwa": 6.884387096774193,
+          "bwa": 6.884387096774193,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 8.5,
+          "appearances": 1,
+          "rawBwa": 7.65,
+          "bwa": 7.65,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 38.8,
+          "appearances": 6,
+          "rawBwa": 6.249032738095238,
+          "bwa": 6.249032738095238,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 44.7,
+          "appearances": 8,
+          "rawBwa": 6.0549719887955185,
+          "bwa": 6.0549719887955185,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 23.2,
+          "appearances": 4,
+          "rawBwa": 6.145634920634921,
+          "bwa": 6.145634920634921,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 22.7,
+          "appearances": 4,
+          "rawBwa": 6.128968253968254,
+          "bwa": 6.128968253968254,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 41.1,
+          "appearances": 6,
+          "rawBwa": 6.320907738095238,
+          "bwa": 6.320907738095238,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 28.8,
+          "appearances": 4,
+          "rawBwa": 6.332301587301587,
+          "bwa": 6.332301587301587,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 19.8,
+          "appearances": 3,
+          "rawBwa": 6.240311986863711,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Spartan": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 166.3,
+          "appearances": 26,
+          "rawBwa": 6.297481684981685,
+          "bwa": 6.297481684981685,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 41.8,
+          "appearances": 8,
+          "rawBwa": 5.110277777777778,
+          "bwa": 5.110277777777778,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 54.0,
+          "appearances": 8,
+          "rawBwa": 6.622222222222222,
+          "bwa": 6.622222222222222,
+          "eligible": true
+        },
+        "Social": {
+          "points": 64.0,
+          "appearances": 9,
+          "rawBwa": 6.982652329749104,
+          "bwa": 6.982652329749104,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 6.5,
+          "appearances": 1,
+          "rawBwa": 6.65,
+          "bwa": 6.65,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.2,
+          "appearances": 4,
+          "rawBwa": 6.24563492063492,
+          "bwa": 6.24563492063492,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 25.3,
+          "appearances": 4,
+          "rawBwa": 6.215634920634921,
+          "bwa": 6.215634920634921,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 24.6,
+          "appearances": 4,
+          "rawBwa": 6.192301587301587,
+          "bwa": 6.192301587301587,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 22.7,
+          "appearances": 4,
+          "rawBwa": 6.128968253968254,
+          "bwa": 6.128968253968254,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 20.7,
+          "appearances": 3,
+          "rawBwa": 6.2713464696223316,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 20.9,
+          "appearances": 3,
+          "rawBwa": 6.278243021346469,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 25.9,
+          "appearances": 4,
+          "rawBwa": 6.23563492063492,
+          "bwa": 6.23563492063492,
+          "eligible": true
+        }
+      }
+    },
+    "Stokes": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 123.5,
+          "appearances": 20,
+          "rawBwa": 6.188457556935818,
+          "bwa": 6.188457556935818,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 28.0,
+          "appearances": 5,
+          "rawBwa": 5.237847222222222,
+          "bwa": 5.237847222222222,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 36.2,
+          "appearances": 6,
+          "rawBwa": 6.284773662551441,
+          "bwa": 6.284773662551441,
+          "eligible": true
+        },
+        "Social": {
+          "points": 52.8,
+          "appearances": 8,
+          "rawBwa": 6.734573055028463,
+          "bwa": 6.734573055028463,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 6.5,
+          "appearances": 1,
+          "rawBwa": 6.65,
+          "bwa": 6.65,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 52.0,
+          "appearances": 8,
+          "rawBwa": 6.26967787114846,
+          "bwa": 6.26967787114846,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 21.3,
+          "appearances": 4,
+          "rawBwa": 6.082301587301587,
+          "bwa": 6.082301587301587,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 26.1,
+          "appearances": 4,
+          "rawBwa": 6.242301587301587,
+          "bwa": 6.242301587301587,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 24.1,
+          "appearances": 4,
+          "rawBwa": 6.175634920634921,
+          "bwa": 6.175634920634921,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Svezio": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 82.5,
+          "appearances": 15,
+          "rawBwa": 5.9431475029036,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sketch": {
+          "points": 21.5,
+          "appearances": 5,
+          "rawBwa": 4.696180555555555,
+          "bwa": 4.696180555555555,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 36.8,
+          "appearances": 6,
+          "rawBwa": 6.329218106995885,
+          "bwa": 6.329218106995885,
+          "eligible": true
+        },
+        "Social": {
+          "points": 24.2,
+          "appearances": 4,
+          "rawBwa": 6.606749379652605,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.8,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Bastione": {
+          "points": 19.6,
+          "appearances": 4,
+          "rawBwa": 6.0256349206349205,
+          "bwa": 6.0256349206349205,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 23.9,
+          "appearances": 4,
+          "rawBwa": 6.168968253968254,
+          "bwa": 6.168968253968254,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 39.0,
+          "appearances": 7,
+          "rawBwa": 6.065728715728715,
+          "bwa": 6.065728715728715,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.1988095238095235,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Swine": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 234.3,
+          "appearances": 40,
+          "rawBwa": 6.025653803560781,
+          "bwa": 6.025653803560781,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 43.3,
+          "appearances": 11,
+          "rawBwa": 4.4053571428571425,
+          "bwa": 4.4053571428571425,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 97.0,
+          "appearances": 15,
+          "rawBwa": 6.527219140083218,
+          "bwa": 6.527219140083218,
+          "eligible": true
+        },
+        "Social": {
+          "points": 81.5,
+          "appearances": 12,
+          "rawBwa": 6.809984276729559,
+          "bwa": 6.809984276729559,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 12.5,
+          "appearances": 2,
+          "rawBwa": 6.071428571428571,
+          "bwa": 6.071428571428571,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.4,
+          "appearances": 4,
+          "rawBwa": 6.240499920898592,
+          "bwa": 6.240499920898592,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 31.5,
+          "appearances": 7,
+          "rawBwa": 5.937799926172019,
+          "bwa": 5.937799926172019,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 17.1,
+          "appearances": 3,
+          "rawBwa": 6.165877967749777,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sciabola": {
+          "points": 17.0,
+          "appearances": 3,
+          "rawBwa": 6.163438943359533,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Ade": {
+          "points": 90.5,
+          "appearances": 15,
+          "rawBwa": 6.154735786372469,
+          "bwa": 6.154735786372469,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 5.9,
+          "appearances": 1,
+          "rawBwa": 6.1948973507113045,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 31.7,
+          "appearances": 5,
+          "rawBwa": 6.218627829714904,
+          "bwa": 6.218627829714904,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 14.2,
+          "appearances": 2,
+          "rawBwa": 6.247524916943521,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "Tigrozzo": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 245.7,
+          "appearances": 39,
+          "rawBwa": 6.2595238095238095,
+          "bwa": 6.2595238095238095,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 51.8,
+          "appearances": 10,
+          "rawBwa": 5.097303921568628,
+          "bwa": 5.097303921568628,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 75.7,
+          "appearances": 12,
+          "rawBwa": 6.376638176638177,
+          "bwa": 6.376638176638177,
+          "eligible": true
+        },
+        "Social": {
+          "points": 110.2,
+          "appearances": 16,
+          "rawBwa": 6.8755096774193545,
+          "bwa": 6.8755096774193545,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 8.0,
+          "appearances": 1,
+          "rawBwa": 7.4,
+          "bwa": 7.4,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 26.2,
+          "appearances": 4,
+          "rawBwa": 6.24563492063492,
+          "bwa": 6.24563492063492,
+          "eligible": true
+        },
+        "Bastione": {
+          "points": 27.4,
+          "appearances": 4,
+          "rawBwa": 6.28563492063492,
+          "bwa": 6.28563492063492,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 24.6,
+          "appearances": 4,
+          "rawBwa": 6.192301587301587,
+          "bwa": 6.192301587301587,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 46.9,
+          "appearances": 8,
+          "rawBwa": 6.119677871148459,
+          "bwa": 6.119677871148459,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 28.4,
+          "appearances": 4,
+          "rawBwa": 6.318968253968254,
+          "bwa": 6.318968253968254,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 24.1,
+          "appearances": 4,
+          "rawBwa": 6.175634920634921,
+          "bwa": 6.175634920634921,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 31.9,
+          "appearances": 5,
+          "rawBwa": 6.228033794162826,
+          "bwa": 6.228033794162826,
+          "eligible": true
+        },
+        "Pericolo": {
+          "points": 36.2,
+          "appearances": 6,
+          "rawBwa": 6.167782738095238,
+          "bwa": 6.167782738095238,
+          "eligible": true
+        }
+      }
+    },
+    "Trimrex": {
+      "class": "Leader",
+      "categories": {
+        "Guerre": {
+          "points": 49.5,
+          "appearances": 8,
+          "rawBwa": 6.20002166690741,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Sketch": {
+          "points": 10.5,
+          "appearances": 2,
+          "rawBwa": 4.976041666666666,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Standard": {
+          "points": 19.1,
+          "appearances": 3,
+          "rawBwa": 6.553883495145631,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Social": {
+          "points": 19.9,
+          "appearances": 3,
+          "rawBwa": 6.789308176100629,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Champions": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 5.833333333333333,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Bastione": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Cobra": {
+          "points": 23.9,
+          "appearances": 4,
+          "rawBwa": 6.1809761113747825,
+          "bwa": 6.1809761113747825,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 25.6,
+          "appearances": 4,
+          "rawBwa": 6.221452301850973,
+          "bwa": 6.221452301850973,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Aquila": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Valchiria": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 0.0,
+          "appearances": 0,
+          "rawBwa": 6.20265780730897,
+          "bwa": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "WC": {
+      "class": "Mercenario",
+      "categories": {
+        "Guerre": {
+          "points": 202.7,
+          "appearances": 33,
+          "rawBwa": 6.16727199354318,
+          "bwa": 6.16727199354318,
+          "eligible": true
+        },
+        "Sketch": {
+          "points": 32.8,
+          "appearances": 8,
+          "rawBwa": 4.510277777777778,
+          "bwa": 4.510277777777778,
+          "eligible": true
+        },
+        "Standard": {
+          "points": 79.8,
+          "appearances": 12,
+          "rawBwa": 6.586894586894587,
+          "bwa": 6.586894586894587,
+          "eligible": true
+        },
+        "Social": {
+          "points": 82.6,
+          "appearances": 12,
+          "rawBwa": 6.87084485407066,
+          "bwa": 6.87084485407066,
+          "eligible": true
+        },
+        "Champions": {
+          "points": 7.5,
+          "appearances": 1,
+          "rawBwa": 7.15,
+          "bwa": 7.15,
+          "eligible": true
+        }
+      },
+      "guilds": {
+        "Valore": {
+          "points": 14.6,
+          "appearances": 2,
+          "rawBwa": 6.277465986394557,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Bastione": {
+          "points": 44.7,
+          "appearances": 8,
+          "rawBwa": 6.0549719887955185,
+          "bwa": 6.0549719887955185,
+          "eligible": true
+        },
+        "Cobra": {
+          "points": 23.9,
+          "appearances": 4,
+          "rawBwa": 6.168968253968254,
+          "bwa": 6.168968253968254,
+          "eligible": true
+        },
+        "Sciabola": {
+          "points": 22.7,
+          "appearances": 4,
+          "rawBwa": 6.128968253968254,
+          "bwa": 6.128968253968254,
+          "eligible": true
+        },
+        "Ade": {
+          "points": 26.1,
+          "appearances": 4,
+          "rawBwa": 6.242301587301587,
+          "bwa": 6.242301587301587,
+          "eligible": true
+        },
+        "Aquila": {
+          "points": 27.6,
+          "appearances": 4,
+          "rawBwa": 6.292301587301587,
+          "bwa": 6.292301587301587,
+          "eligible": true
+        },
+        "Valchiria": {
+          "points": 19.9,
+          "appearances": 3,
+          "rawBwa": 6.24376026272578,
+          "bwa": 0.0,
+          "eligible": false
+        },
+        "Pericolo": {
+          "points": 23.2,
+          "appearances": 4,
+          "rawBwa": 6.145634920634921,
+          "bwa": 6.145634920634921,
+          "eligible": true
+        }
+      }
+    }
+  },
+  "rankings": {
+    "Guerre": {
+      "Leader": [
+        {
+          "rank": 1,
+          "score": 6.362871381110584,
+          "players": [
+            "Puffo"
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 6.330276272075538,
+          "players": [
+            "Noble"
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 6.234863586026377,
+          "players": [
+            "Drius"
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 6.234189831363809,
+          "players": [
+            "Colt"
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 6.2038100845283655,
+          "players": [
+            "Karmic"
+          ]
+        },
+        {
+          "rank": 6,
+          "score": 6.1695243497285475,
+          "players": [
+            "Baudo"
+          ]
+        },
+        {
+          "rank": 7,
+          "score": 6.068671592205088,
+          "players": [
+            "Copter"
+          ]
+        },
+        {
+          "rank": 8,
+          "score": 6.025653803560781,
+          "players": [
+            "Swine"
+          ]
+        }
+      ],
+      "Mercenario": [
+        {
+          "rank": 1,
+          "score": 6.411613216715257,
+          "players": [
+            "Patrifu"
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 6.297481684981685,
+          "players": [
+            "Spartan"
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 6.289982030548068,
+          "players": [
+            "Skate"
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 6.2595238095238095,
+          "players": [
+            "Tigrozzo"
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 6.23391881342701,
+          "players": [
+            "Sootz"
+          ]
+        },
+        {
+          "rank": 6,
+          "score": 6.193843537414966,
+          "players": [
+            "Glimpse"
+          ]
+        },
+        {
+          "rank": 7,
+          "score": 6.188457556935818,
+          "players": [
+            "Stokes"
+          ]
+        },
+        {
+          "rank": 8,
+          "score": 6.16727199354318,
+          "players": [
+            "WC"
+          ]
+        },
+        {
+          "rank": 9,
+          "score": 6.132842025699168,
+          "players": [
+            "Clavuss"
+          ]
+        },
+        {
+          "rank": 10,
+          "score": 6.068129251700681,
+          "players": [
+            "Pino"
+          ]
+        },
+        {
+          "rank": 11,
+          "score": 6.066712454212454,
+          "players": [
+            "Ifrid"
+          ]
+        }
+      ]
+    },
+    "guilds": [
+      {
+        "rank": 1,
+        "score": 6.261215072861616,
+        "players": [
+          "Valore"
+        ]
+      },
+      {
+        "rank": 2,
+        "score": 6.241178605715855,
+        "players": [
+          "Pericolo"
+        ]
+      },
+      {
+        "rank": 3,
+        "score": 6.236798097938709,
+        "players": [
+          "Valchiria"
+        ]
+      },
+      {
+        "rank": 4,
+        "score": 6.232955079545192,
+        "players": [
+          "Aquila"
+        ]
+      },
+      {
+        "rank": 5,
+        "score": 6.2178256624124115,
+        "players": [
+          "Ade"
+        ]
+      },
+      {
+        "rank": 6,
+        "score": 6.173280422377164,
+        "players": [
+          "Cobra"
+        ]
+      },
+      {
+        "rank": 7,
+        "score": 6.138353428818507,
+        "players": [
+          "Bastione"
+        ]
+      },
+      {
+        "rank": 8,
+        "score": 6.09719945174779,
+        "players": [
+          "Sciabola"
+        ]
+      }
+    ],
+    "Ade": {
+      "Leader": [
+        {
+          "rank": 1,
+          "score": 6.237232480877695,
+          "players": [
+            "Noble"
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 6.233357063755735,
+          "players": [
+            "Puffo"
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 6.197642778041449,
+          "players": [
+            "Copter"
+          ]
+        }
+      ],
+      "Mercenario": [
+        {
+          "rank": 1,
+          "score": 6.320907738095238,
+          "players": [
+            "Sootz"
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 6.318968253968254,
+          "players": [
+            "Tigrozzo"
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 6.242301587301587,
+          "players": [
+            "Patrifu",
+            "Stokes",
+            "WC"
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 6.235425685425685,
+          "players": [
+            "Pino"
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 5.970907738095238,
+          "players": [
+            "Glimpse"
+          ]
+        }
+      ]
+    }
+  },
+  "guilds": {
+    "Valore": {
+      "score": 6.261215072861616,
+      "leaderAverage": 6.26010291972086,
+      "mercAverage": 6.261771149431995,
+      "leaderCount": 6,
+      "mercenaryCount": 12
+    },
+    "Bastione": {
+      "score": 6.138353428818507,
+      "leaderAverage": 6.093335080529213,
+      "mercAverage": 6.158816314404549,
+      "leaderCount": 5,
+      "mercenaryCount": 11
+    },
+    "Cobra": {
+      "score": 6.173280422377164,
+      "leaderAverage": 6.192413302550268,
+      "mercAverage": 6.1669027956527955,
+      "leaderCount": 4,
+      "mercenaryCount": 12
+    },
+    "Sciabola": {
+      "score": 6.09719945174779,
+      "leaderAverage": 6.108813418032687,
+      "mercAverage": 6.093715261862321,
+      "leaderCount": 3,
+      "mercenaryCount": 10
+    },
+    "Ade": {
+      "score": 6.2178256624124115,
+      "leaderAverage": 6.205742027261837,
+      "mercAverage": 6.224730596784168,
+      "leaderCount": 4,
+      "mercenaryCount": 7
+    },
+    "Aquila": {
+      "score": 6.232955079545192,
+      "leaderAverage": 6.273578037621546,
+      "mercAverage": 6.221876090978913,
+      "leaderCount": 3,
+      "mercenaryCount": 11
+    },
+    "Valchiria": {
+      "score": 6.236798097938709,
+      "leaderAverage": 6.231909903669826,
+      "mercAverage": 6.240708653353814,
+      "leaderCount": 4,
+      "mercenaryCount": 5
+    },
+    "Pericolo": {
+      "score": 6.241178605715855,
+      "leaderAverage": 6.264720194609903,
+      "mercAverage": 6.2307156773185,
+      "leaderCount": 4,
+      "mercenaryCount": 9
+    }
+  }
+}

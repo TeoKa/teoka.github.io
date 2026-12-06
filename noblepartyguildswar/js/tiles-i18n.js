@@ -77,7 +77,7 @@ const EN = {
   'la migliore performance sulle partite Sketch':'the best performance in Sketch matches',
   'la migliore performance come Viaggiatore':'the best Traveler performance',
   'la migliore performance come Guerre':'the best overall War performance',
-  'Classifica finale Guerre: esclusi i giocatori che hanno ottenuto accesso a Viaggiatore.':'Final War ranking: players eligible for Traveler are excluded.',
+  'Award Guerre: la medaglia deve essere superiore a quella già ottenuta in Viaggiatore.':'War Award: the medal must be higher than the one already earned in Traveler.',
   'Classifica provvisoria Guerre: i giocatori con accesso a Viaggiatore restano visibili e sono segnalati.':'Provisional War ranking: Traveler-eligible players remain visible and are flagged.',
   'Punteggio Champions: +1 per ogni primo posto da Partecipante. Le presenze in Panchina non assegnano vittorie.':'Champions score: +1 for each first place as Participant. Bench appearances do not award wins.',
   'Valori Champions: numero di vittorie.':'Champions values: number of wins.',

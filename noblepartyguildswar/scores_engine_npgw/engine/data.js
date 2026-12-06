@@ -2,6 +2,20 @@ import { CAMPAIGN_ALIASES, CLASSES, GUILDS, MATCH_CATEGORIES, MODES, OFFICIAL_WA
 
 // Lettore CSV RFC4180 minimale: virgolette, virgole e ritorni a capo nei campi.
 export function parseCsv(source) {
+  // Conta i separatori fuori dalle virgolette nella prima riga logica.
+  let inQuotes = false, commas = 0, semicolons = 0;
+  for (let i = 0; i < source.length; i++) {
+    const c = source[i];
+    if (c === '"') {
+      if (inQuotes && source[i + 1] === '"') { i++; continue; }
+      inQuotes = !inQuotes;
+    } else if (!inQuotes) {
+      if (c === '\n' || c === '\r') break;
+      if (c === ',') commas++;
+      if (c === ';') semicolons++;
+    }
+  }
+  const delimiter = semicolons > commas ? ';' : ',';
   const table = [];
   let row = [], field = '', quoted = false;
   for (let i = 0; i < source.length; i++) {
@@ -9,7 +23,7 @@ export function parseCsv(source) {
     if (c === '"') {
       if (quoted && source[i + 1] === '"') { field += '"'; i++; }
       else quoted = !quoted;
-    } else if (c === ',' && !quoted) { row.push(field); field = ''; }
+    } else if (c === delimiter && !quoted) { row.push(field); field = ''; }
     else if ((c === '\n' || c === '\r') && !quoted) {
       if (c === '\r' && source[i + 1] === '\n') i++;
       row.push(field); field = '';
@@ -76,7 +90,7 @@ export function readResults(csv) {
     rows.push({ sourceRow: i + 1, raw, matchNumber, player: raw.Player, class: raw.Classe, guild: raw.Gilda,
       points, chapter: raw.Capitolo, campaign, campaignType: type, status, category, mode: raw.Mode,
       ranking, army, twoLeaderSupport: raw['2L Support Point'],
-      date: raw.Data, eventName: raw['note pt.'] });
+      date: raw.Data.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, (_, day, month, year) => `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year}`), eventName: raw['note pt.'] });
   }
   return { rows, issues, headers };
 }

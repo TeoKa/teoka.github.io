@@ -27,12 +27,30 @@ const perClass = entries => Object.fromEntries(CLASSES.map(cls =>
   [cls, rank(entries.filter(entry => entry.class === cls))]
 ));
 
+/** Assegna Guerre dopo Viaggiatore, per classe e con parimeriti esatti.
+ * Ogni gruppo compete per la prossima medaglia ancora disponibile.
+ * Un gruppo interamente escluso non consuma la medaglia.
+ */
+export function buildFinalGuerre(guerre, viaggiatore) {
+  return Object.fromEntries(CLASSES.map(cls => {
+    const medals = new Map((viaggiatore[cls] || []).filter(row => row.rank <= 3)
+      .flatMap(row => row.players.map(name => [name, row.rank])));
+    const awarded = [];
+    for (const row of guerre[cls] || []) {
+      const position = awarded.length + 1;
+      const players = row.players.filter(name => position > 3 || !medals.has(name) || medals.get(name) > position);
+      if (players.length) awarded.push({ rank: position, score: row.score, players: orderedNames(players) });
+    }
+    return [cls, awarded];
+  }));
+}
+
 /**
  * Classifiche calcolate solo da Risultati.csv.
  * - Parimeriti con BWA numericamente identico (mai arrotondato per ordinare).
  * - Champions: un punto per primo posto soltanto da Partecipante.
  * - Paladini: esclusione del Leader Principale della relativa Gilda.
- * - Guerre: Viaggiatori visibili durante la stagione; esclusi solo dalla finale.
+ * - Guerre: Viaggiatori visibili durante la stagione; esclusione finale per medaglia uguale o superiore.
  * - Gilde: media ponderata delle medie BWA dei Leader e Mercenari qualificati,
  *   minimo due Leader e tre Mercenari.
  */
@@ -67,9 +85,7 @@ export function buildRankings(parsed, { bwa = null, access = null } = {}) {
   }
 
   const provisionalGuerre = categories.Guerre;
-  const finalGuerre = perClass(players.filter(player =>
-    player.categories.Guerre.eligible && !player.viaggiatore.eligible
-  ).map(player => ({ name: player.player, class: player.class, score: player.categories.Guerre.bwa })));
+  const finalGuerre = buildFinalGuerre(provisionalGuerre, categories.Viaggiatore);
 
   const paladins = {};
   const guildScores = [];

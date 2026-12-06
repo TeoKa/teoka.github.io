@@ -4,13 +4,14 @@ import { readFileSync } from 'node:fs';
 import { readResults } from '../engine/data.js';
 import { buildWars } from '../engine/wars.js';
 
+const reference = JSON.parse(readFileSync(new URL('./fixtures/reference.json', import.meta.url), 'utf8'));
 const sample = readFileSync(new URL('./fixtures/risultati.csv', import.meta.url)).toString('latin1');
 
 test('intestazioni e lettura numeri, codifiche e alias', () => {
   const parsed = readResults(sample);
   assert.equal(parsed.headers.length, 35);
   assert.equal(parsed.rows.length, 721);
-  assert.equal(parsed.rows[0].points, 6.4);
+  assert.equal(parsed.rows[0].points, reference.firstRowPoints);
   assert.equal(parsed.rows[0].category, 'Social');
   assert.ok(parsed.rows.some(r => r.category === 'Champions' && r.status === 'Panchina'));
   assert.ok(parsed.rows.some(r => r.campaign === 'Onniscienza'));
