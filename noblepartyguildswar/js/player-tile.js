@@ -41,7 +41,10 @@ function metricTable(title, names, source, ranking, player, isGuild=false){
   const head=el('div','npgw-metric-head');head.append(el('span','','Voce'),el('span','','Presenze'),el('span','','BWA'),el('span','','Pos.'));panel.append(head);
   for(const name of names){
     const d=source?.[name]||{},row=el('div','npgw-metric-row');
-    const nameCell=el('span','npgw-metric-name');nameCell.append(identityIcon(name,isGuild));
+    const nameCell=el('span','npgw-metric-name');
+    const iconLink=tileActionLink('',isGuild?'guild':'category',name);iconLink.className='npgw-identity-link';
+    iconLink.setAttribute('aria-label',`${isGuild?'Consulta Gilda':'Consulta categoria'}: ${name}`);
+    iconLink.append(identityIcon(name,isGuild));nameCell.append(iconLink);
     if(isGuild)nameCell.append(guildName(name));else nameCell.append(el('span','',name));
     const eligible=d.eligible===true;const bw=eligible?fmt(d.rawBwa??d.bwa):'—';
     const position=ranking?.[name]?rankOf(ranking[name],player):'—';

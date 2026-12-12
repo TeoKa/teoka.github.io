@@ -75,3 +75,10 @@
   .npgw-player-tile .npgw-metric-head { font-size: 11px; }
   .npgw-player-tile .npgw-metric-row > .num { font-size: 14px; }
 }
+
+/* Jump integrati in nomi e simboli: mantengono le dimensioni originali. */
+.npgw-embed a.npgw-identity-link { display:inline-flex;align-items:center;vertical-align:middle;min-width:0;color:inherit;text-decoration:none; }
+.npgw-embed a.npgw-identity-link:hover { text-decoration:underline; }
+.npgw-embed a.npgw-identity-link:focus-visible,
+.npgw-embed a.npgw-guild-ranking-image:focus-visible { outline:3px solid #ffe290;outline-offset:3px; }
+.npgw-metric-name > a.npgw-identity-link { flex:0 0 auto; }

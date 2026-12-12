@@ -91,7 +91,7 @@
   .npgw-matrix-group-count { font-size: 18px; }
 }
 
-/* Accesso: tabella unica su desktop, due blocchi leggibili alle larghezze ridotte. */
+/* Accesso: gruppi Gilde e Categorie, con intestazioni fisse e colonne compatte. */
 .npgw-access-layout, .npgw-access-full, .npgw-access-compact, .npgw-access-group { min-width: 0; max-width: 100%; }
 .npgw-access-compact { display: none; }
 .npgw-embed .npgw-access-scroll {
@@ -194,3 +194,6 @@
   border: 1px solid #465261 !important;
   box-shadow: 0 1px 0 #465261, 1px 0 0 #465261;
 }
+
+/* Gilde e Categorie visibili anche su desktop, ciascuna nel proprio riquadro. */
+.npgw-access-layout > .npgw-access-compact { display:grid;grid-template-columns:minmax(0,1fr);gap:16px; }

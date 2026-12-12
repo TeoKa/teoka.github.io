@@ -1,5 +1,6 @@
 /** Navigazione fra tile NPGW, nella stessa pagina oppure fra pagine diverse. */
 const defaults = {
+  category: { target: '#consulta-award', page: 'scores.html' },
   player: { target: '#consulta-giocatore', page: 'scores.html' },
   compare: { target: '#consulta-giocatore', page: 'scores.html' },
   guild: { target: '#consulta-classifica-gilde', page: 'scores.html' },
@@ -20,7 +21,7 @@ function config(kind) {
 function params(kind, player) {
   return kind === 'compare' ? { first: player,mode:'compare' } :
     kind === 'guild-compare' ? { firstGuild:player,mode:'compare' } :
-    kind === 'guild' ? { guild: player } : { player };
+    kind === 'guild' ? { guild: player } : kind === 'category' ? { award: player } : { player };
 }
 
 export function tileDestination(kind, player) {
@@ -34,12 +35,14 @@ export function tileDestination(kind, player) {
 function localHost(kind) {
   const { target } = config(kind);
   const configured = target ? document.querySelector(target) : null;
-  const compatible=kind==='compare'?'player':kind==='guild-compare'?'guild':kind;
+  const compatible=kind==='compare'?'player':kind==='guild-compare'?'guild':kind==='category'?'award':kind;
   return [kind,compatible].includes(configured?.dataset.npgwTile) ? configured :
     document.querySelector(`[data-npgw-tile="${compatible}"]`)||document.querySelector(`[data-npgw-tile="${kind}"]`);
 }
 
 export function selectTilePlayer(host, kind, player) {
+  // Apri anche la sezione Scores se l’utente l’aveva compressa.
+  document.dispatchEvent(new CustomEvent('npgw:reveal-section', { detail: { id: host.id } }));
   if(host.npgwCompositeController)return host.npgwCompositeController.navigate(kind,player);
   const first = host.querySelector('[data-npgw-select="first"]');
   if (!first || ![...first.options].some(option => option.value === player)) return false;

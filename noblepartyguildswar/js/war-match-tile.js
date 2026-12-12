@@ -62,6 +62,7 @@ function compactCell(value,short){
 
 function matchTable(game,chapter){
   const section=el('section','npgw-war-panel');section.append(el('h3','','Classifica giocatori e punti'));
+  section.append(tileActionLink('Consulta la Classifica Provvisoria di questa Categoria','category',game.category));
   const viewport=el('div','npgw-war-table-scroll');const table=el('table','npgw-war-table');
   const head=el('thead');const headers=el('tr');for(const [label,short] of [['RNK','#'],['Giocatore','Giocatore'],['Gilda','Gilda'],['Classe','Cl.'],['Stato','St.'],['Punti','Punti']]){
     const cell=el('th');

@@ -1,6 +1,8 @@
 /** Traduzioni UI delle tile, collegate al selettore IT/EN già presente in main.js.
  * Non traduce mai dati JSON, nomi propri, punteggi o calcoli. */
 const EN = {
+  'Risultati della Guerra':'War results',
+  'Consulta la Classifica Provvisoria di questa Categoria':'View the Provisional Ranking for this Category',
   'L — Media della Lega':'L — League average',
   'k — Mediana delle presenze':'k — Median appearances',
   'Storico non disponibile: rigenera lo snapshot con il motore aggiornato.':'History unavailable: regenerate the snapshot with the updated engine.',

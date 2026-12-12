@@ -1,4 +1,5 @@
 import { COLORS, GUILDS, GUILD_IMAGES } from './tiles-config.js';
+import { warScoresUrl } from './war-story-links.js';
 
 const key = names => [...names].sort((a,b)=>a.localeCompare(b,'it')).join('|');
 const sameArmies = (a,b) => (key(a[0])===key(b[0]) && key(a[1])===key(b[1])) || (key(a[0])===key(b[1]) && key(a[1])===key(b[0]));
@@ -16,6 +17,7 @@ export function checkWarProposal(wars, armA, armB) {
     const finale=official.find(w=>w.chapter==='Guerra Finale');
     return {
       status:'unavailable',
+      playedChapter:finale?.played?finale.chapter:null,
       detail:'Le Guerre 4 VS 4 non possono essere proposte. Esiste soltanto la Guerra Finale della Campagna Ufficiale, con due Armate fisse e un’unica combinazione ammessa.',
       fixedArmies:finale?.armies??[['Ade','Sciabola','Pericolo','Valore'],['Aquila','Bastione','Cobra','Valchiria']],
     };
@@ -84,6 +86,10 @@ export function renderWarProposalTile(container,snapshot){
         for(const guild of result.fixedArmies[i])row.append(badge(guild));
         feedback.append(row);
       }
+    }
+    if((result.status==='played'&&result.chapter)||result.playedChapter){
+      const jump=node('a','npgw-action-link','Risultati della Guerra');
+      jump.href=warScoresUrl(result.playedChapter||result.chapter);feedback.append(jump);
     }
     if(result.score)feedback.append(node('div','npgw-proposal-score',`${result.score[0]} – ${result.score[1]}`));
     if(result.available?.length)feedback.append(node('p','',`Slot disponibili per: ${result.available.join(', ')}.`));

@@ -1,5 +1,6 @@
 import { getNpgwSnapshot } from './tiles-loader.js';
 import { COLORS, GUILD_IMAGES } from './tiles-config.js';
+import { tileActionLink } from './tiles-navigation.js';
 import { warScoresUrl } from './war-story-links.js';
 
 const element = (tag, className, text) => {
@@ -60,7 +61,9 @@ export function renderLatestWar(host, snapshot, actionHost = host){
     if(index) matchup.append(element('span', 'npgw-campaign-vs', 'VS'));
     const group = element('div', 'npgw-home-war-army npgw-campaign-army');
     for(const guild of army){
-      const badge = element('span', 'npgw-home-war-guild');
+      const badge = tileActionLink('', 'guild', guild);
+      badge.className = 'npgw-home-war-guild';
+      badge.setAttribute('aria-label', `Consulta Gilda: ${guild}`);
       badge.title = guild;
       const image = element('img');
       image.src = GUILD_IMAGES[guild];

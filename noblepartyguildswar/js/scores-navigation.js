@@ -77,12 +77,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!target||!sections.some(s=>s===target||s.contains(target)))return;
     requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
   };
+  document.addEventListener('npgw:reveal-section',event=>activate(event.detail?.id,false));
   window.addEventListener('hashchange',openHash);window.addEventListener('popstate',openHash);openHash();
   // Le tile vengono riempite asincronamente dal JSON: lo scroll nativo
   // iniziale precede spesso il caricamento della Gilda sopra il Giocatore.
   // Aspettiamo la tile effettiva per completare il jump profondo.
   const deepId=decodeURIComponent(location.hash.slice(1));
-  if(['consulta-giocatore','consulta-classifica-gilde','tabellino-guerra','con-contro','giocato-con','giocato-contro'].includes(deepId)){
+  if(['consulta-award','consulta-giocatore','consulta-classifica-gilde','tabellino-guerra','con-contro','giocato-con','giocato-contro'].includes(deepId)){
     const host=document.getElementById(['con-contro','giocato-con','giocato-contro'].includes(deepId)?'consulta-giocatore':deepId);
     if(host){
       let completed=false;

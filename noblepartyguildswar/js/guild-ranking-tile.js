@@ -1,3 +1,4 @@
+import { tileActionLink } from './tiles-navigation.js';
 /** Classifica provvisoria delle Gilde: otto Gilde, senza selettori o barre. */
 import { GUILDS, COLORS, GUILD_IMAGES, MAIN_LEADERS, playerImagePath } from './tiles-config.js';
 
@@ -14,11 +15,19 @@ function image(src,alt,cls,fallback){
 function guildEntry(guild){
   const leader=leaderFor(guild),entry=create('div','npgw-guild-ranking-entry');
   entry.style.setProperty('--npgw-guild-ranking-accent',COLORS[guild]||'#aaa');
-  entry.append(image(GUILD_IMAGES[guild],`Stemma di ${guild}`,'crest',guild.slice(0,2).toUpperCase()));
+  const crest=tileActionLink('', 'guild', guild);crest.className='npgw-guild-ranking-image crest';
+  crest.setAttribute('aria-label',`Consulta Gilda: ${guild}`);
+  const crestImage=image(GUILD_IMAGES[guild],`Stemma di ${guild}`,'',guild.slice(0,2).toUpperCase());
+  crest.append(...crestImage.childNodes);entry.append(crest);
   const name=create('div','npgw-guild-ranking-name');
   const guildTitle=create('strong','',guild);guildTitle.style.color=COLORS[guild]||'#fff';name.append(guildTitle);
   name.append(create('span','',`Leader Principale: ${leader||'—'}`));entry.append(name);
-  if(leader)entry.append(image(playerImagePath(leader),`Immagine di ${leader}`,'leader',leader.slice(0,2).toUpperCase()));
+  if(leader){
+    const portrait=tileActionLink('', 'player', leader);portrait.className='npgw-guild-ranking-image leader';
+    portrait.setAttribute('aria-label',`Consulta giocatore: ${leader}`);
+    const portraitImage=image(playerImagePath(leader),`Immagine di ${leader}`,'',leader.slice(0,2).toUpperCase());
+    portrait.append(...portraitImage.childNodes);entry.append(portrait);
+  }
   return entry;
 }
 

@@ -77,15 +77,13 @@ export function renderAccessMatrixTile(host,data){
       table.append(body);scroll.append(table);
       return scroll;
     }
-    const full=node('div','npgw-access-full');
-    full.append(renderTable(fields));
     const compact=node('div','npgw-access-compact');
     for(const [kind,title] of [['guild','Gilde'],['category','Categorie']]){
       const group=node('section','npgw-access-group');
       group.append(node('h3','',title),renderTable(fields.filter(field=>field.kind===kind)));
       compact.append(group);
     }
-    tables.append(full,compact);
+    tables.append(compact);
   }
   filter.select.addEventListener('change',render);render();
 }
