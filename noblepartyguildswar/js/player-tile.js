@@ -1,6 +1,7 @@
 /** NPGW — tile riutilizzabile. Nessuna dipendenza, nessun calcolo BWA nel browser. */
 import { GUILDS, CATEGORIES, COLORS, CATEGORY_COLORS, GUILD_IMAGES, CATEGORY_IMAGES, playerImagePath, COMPARISON_COLORS, MAIN_LEADERS } from './tiles-config.js';
 import { tileActionLink } from './tiles-navigation.js';
+import { savedChoice, rememberChoice, choiceButtons } from './tile-view-state.js';
 import { warScoresUrl } from './war-story-links.js';
 const ICON_ABBR = { Sketch:'SK', Standard:'ST', Social:'SO', Champions:'CH', Guerre:'GU', Viaggiatore:'VI' };
 function classLabel(p){return MAIN_LEADERS[p.player]?'Leader Principale':p.class;}
@@ -38,7 +39,7 @@ function line(label,value,append) {const row=el('div','npgw-line');row.append(el
 function rankOf(groups,player){for(const row of groups||[])if(row.players?.includes(player))return `#${row.rank}`;return '—';}
 function topKeys(object){const entries=Object.entries(object||{});const max=Math.max(0,...entries.map(([,v])=>v));return max>0?entries.filter(([,v])=>v===max).map(([k])=>k):[];}
 function metricTable(title, names, source, ranking, player, isGuild=false){
-  const panel=el('section','npgw-panel');panel.append(el('h3','',title));
+  const panel=el(title?'section':'div',title?'npgw-panel':'npgw-performance-table');if(title)panel.append(el('h3','',title));
   const head=el('div','npgw-metric-head');head.append(el('span','','Voce'),el('span','','Presenze'),el('span','','BWA'),el('span','','Pos.'));panel.append(head);
   for(const name of names){
     const d=source?.[name]||{},row=el('div','npgw-metric-row');
@@ -57,6 +58,19 @@ function metricTable(title, names, source, ranking, player, isGuild=false){
     panel.append(row);
   }
   return panel;
+}
+function performancePanel(key,renderBody){
+  const panel=el('section','npgw-panel npgw-performance');panel.append(el('h3','','Performance'));
+  const controls=el('div'),body=el('div','npgw-performance-body');panel.append(controls,body);
+  let group=savedChoice(key,['categories','guilds'],'categories');
+  const render=()=>{
+    panel.dataset.group=group;
+    controls.replaceChildren(choiceButtons([['categories','Categoria'],['guilds','Gilda']],group,value=>{
+      group=value;rememberChoice(key,value);render();
+    },'Performance'));
+    body.replaceChildren(renderBody(group));
+  };
+  render();return panel;
 }
 function boxStats(title, entries){const panel=el('section','npgw-panel');panel.append(el('h3','',title));for(const [name,value] of entries)panel.append(line(name,value));return panel;}
 function namesList(names){return names?.length?names.join(', '):'—';}
@@ -130,41 +144,38 @@ function plotHistory(holder, history, names, kind, group, active) {
 }
 
 function playerHistoryPanel(snapshot,playerName){
-  const section=el('section','npgw-panel npgw-history');
-  section.append(el('h3','','Andamento partita per partita'));
-  const points=snapshot.history?.players?.[playerName];
-  if(!points?.length){section.append(el('p','npgw-empty','Questo JSON non contiene ancora lo storico. Usa il current.json generato dallo Step 15.'));return section;}
-  const controls=el('div','npgw-chart-tabs');const charts=el('div','npgw-history-charts');
-  const note=el('p','npgw-chart-note');section.append(controls,charts,note);
+  const section=el('section','npgw-panel npgw-history');section.append(el('h3','','Andamento'));
+  const points=snapshot.history?.players?.[playerName]||[];
+  const controls=el('div'),metrics=el('div'),charts=el('div','npgw-history-charts');
+  const note=el('p','npgw-chart-note');section.append(controls,metrics,charts,note);
   const profile=snapshot.players[playerName];
-  // Default: performance non ancora accessibili nascoste; i tre Award
-  // Champions/Guerre/Viaggiatore restano inizialmente spenti anche se accessibili.
-  let group='categories';const inactive={
-    categories:new Set(CATEGORIES.filter(name=>
-      ['Champions','Guerre','Viaggiatore'].includes(name)
+  let group=savedChoice('player-history-group',['categories','guilds'],'categories');
+  let kind=savedChoice('player-history-metric',['bwa','rank','count'],'rank');
+  const inactive={
+    categories:new Set(CATEGORIES.filter(name=>['Champions','Guerre','Viaggiatore'].includes(name)
       || !(name==='Viaggiatore'?profile.viaggiatore:profile.categories?.[name])?.eligible)),
     guilds:new Set(GUILDS.filter(name=>!profile.guilds?.[name]?.eligible)),
   };
   const render=()=>{
-    controls.replaceChildren();charts.replaceChildren();
-    for(const [key,label] of [['categories','Categorie'],['guilds','Gilde']]){
-      const button=el('button','npgw-chart-tab'+(group===key?' selected':''),label);button.type='button';button.setAttribute('aria-pressed',String(group===key));button.addEventListener('click',()=>{group=key;render();});controls.append(button);
-    }
-    const names=group==='categories'?CATEGORIES:GUILDS;
-    const legend=el('div','npgw-chart-legend');const selected=new Set(names.filter(name=>!inactive[group].has(name)));
+    section.dataset.group=group;section.dataset.metric=kind;
+    controls.replaceChildren(choiceButtons([['categories','Categorie'],['guilds','Gilde']],group,value=>{
+      group=value;rememberChoice('player-history-group',value);render();
+    },'Categorie o Gilde'));
+    metrics.replaceChildren(choiceButtons([['bwa','BWA'],['rank','Classifica'],['count','Presenze']],kind,value=>{
+      kind=value;rememberChoice('player-history-metric',value);render();
+    },'Metrica dello storico'));
+    charts.replaceChildren();const names=group==='categories'?CATEGORIES:GUILDS;
+    const legend=el('div','npgw-chart-legend'),selected=new Set(names.filter(name=>!inactive[group].has(name)));
     for(const name of names){
       const button=el('button','npgw-icon-toggle'+(selected.has(name)?' active':''));button.type='button';
       button.title=name;button.setAttribute('aria-label',`${selected.has(name)?'Nascondi':'Mostra'} andamento ${name}`);
-      button.setAttribute('aria-pressed',String(selected.has(name)));
-      button.append(identityIcon(name,group==='guilds'));
-      button.addEventListener('click',()=>{if(selected.has(name))inactive[group].add(name);else inactive[group].delete(name);render();});
-      legend.append(button);
+      button.setAttribute('aria-pressed',String(selected.has(name)));button.append(identityIcon(name,group==='guilds'));
+      button.addEventListener('click',()=>{if(selected.has(name))inactive[group].add(name);else inactive[group].delete(name);render();});legend.append(button);
     }
-    charts.append(legend);
-    for(const [kind,title] of [['bwa','Performance BWA'],['rank','Posizione in classifica'],['count','Presenze cumulative']]){
-      const wrap=el('div','npgw-chart-wrap');wrap.append(el('h4','',title),el('small','npgw-player-subtitle',playerName));const graphic=el('div','npgw-chart-svg');plotHistory(graphic,points,names,kind,group,selected);wrap.append(graphic);charts.append(wrap);
-    }
-    note.textContent=group==='guilds'?'Posizione = classifica Paladini (Leader e Mercenari separati; Leader Principali esclusi). Le assenze possono comunque modificare il BWA.':'Posizione = classifica della propria classe. Per Champions il ranking dipende solo dai primi posti da Partecipante, mentre il grafico BWA mostra la performance Champions.';
+    const graphic=el('div','npgw-chart-svg');plotHistory(graphic,points,names,kind,group,selected);charts.append(legend,graphic);
+    note.textContent=kind==='count'?'Le presenze sono cumulative: ogni punto mostra il totale fino a quella partita.':group==='guilds'
+      ?'Posizione = classifica Paladini (Leader e Mercenari separati; Leader Principali esclusi). Le assenze possono comunque modificare il BWA.'
+      :'Posizione = classifica della propria classe. Per Champions il ranking dipende solo dai primi posti da Partecipante, mentre il grafico BWA mostra la performance Champions.';
   };
   render();return section;
 }
@@ -237,13 +248,11 @@ export function renderPlayerTile(container, snapshot, playerName){
   if(p.viaggiatore?.eligible){
     const notice=el('aside','npgw-traveler-notice');notice.append(el('strong','','🏅 Accesso all’Award Viaggiatore'),el('p','','Per ottenere anche un Award Guerre, la medaglia deve essere superiore a quella ottenuta in Viaggiatore. Classifica provvisoria e BWA Guerre restano invariati.'));container.append(notice);
   }
-  const grid=el('div','npgw-grid');
   const catRanks={};for(const c of CATEGORIES)catRanks[c]=snapshot.rankings?.categories?.[c]?.[p.class];
-  grid.append(metricTable('Performance per categoria',CATEGORIES,{...p.categories,Viaggiatore:p.viaggiatore},catRanks,p.player));
-  // Ogni posizione per Gilda è quella nella corrispondente classifica Paladini,
-  // separata per classe; il Leader Principale non compare nella propria Gilda.
   const guildRanks={};for(const g of GUILDS)guildRanks[g]=snapshot.rankings?.paladins?.[g]?.[p.class];
-  grid.append(metricTable('Performance per Gilda',GUILDS,p.guilds,guildRanks,p.player,true));container.append(grid);
+  container.append(performancePanel('player-performance-group',group=>group==='categories'
+    ?metricTable(null,CATEGORIES,{...p.categories,Viaggiatore:p.viaggiatore},catRanks,p.player)
+    :metricTable(null,GUILDS,p.guilds,guildRanks,p.player,true)));
   container.append(playerHistoryPanel(snapshot,playerName));
   const stats=el('div','npgw-grid');const s=p.statistics||{};
   stats.append(boxStats('Piazzamenti',[['1°',s.placements?.['1']??0],['2°',s.placements?.['2']??0],['3°',s.placements?.['3']??0],['4°',s.placements?.['4']??0],['5° o inferiore',s.placements?.lower??0]]));
@@ -279,7 +288,7 @@ function comparisonStat(label,first,second){
   const row=el('div','npgw-compare-row');row.append(el('span','npgw-compare-value',first),el('span','npgw-compare-label',label),el('span','npgw-compare-value',second));return row;
 }
 function comparisonSection(title, names, first, second, firstPlayer, secondPlayer, guild=false){
-  const section=el('section','npgw-panel npgw-compare-section');section.append(el('h3','',title));
+  const section=el(title?'section':'div',title?'npgw-panel npgw-compare-section':'npgw-compare-section');if(title)section.append(el('h3','',title));
   const heading=el('div','npgw-compare-row npgw-compare-column-heading');
   heading.append(el('span','npgw-compare-value',firstPlayer),el('span','npgw-compare-label',''),el('span','npgw-compare-value',secondPlayer));
   section.append(heading);
@@ -300,43 +309,61 @@ function comparisonSection(title, names, first, second, firstPlayer, secondPlaye
   return section;
 }
 function comparisonTrend(container,snapshot,first,second){
-  const section=el('section','npgw-panel npgw-compare-trend');section.append(el('h3','','Confronto storico BWA'));
-  const picker=el('select','npgw-compare-picker');picker.setAttribute('aria-label','Categoria o Gilda dello storico');
-  for(const [names,prefix] of [[CATEGORIES,'Categoria'],[GUILDS,'Gilda']])for(const name of names){const option=el('option','',`${prefix}: ${name}`);option.value=(prefix==='Categoria'?'categories':'guilds')+'|'+name;picker.append(option);}
-  const legend=el('div','npgw-compare-legend');
-  const chart=el('div','npgw-chart-svg'),caption=el('p','npgw-chart-note');section.append(picker,legend,chart,caption);
-  let activePlayers=new Set([first,second]);
+  const section=el('section','npgw-panel npgw-compare-trend');section.append(el('h3','','Confronto storico'));
+  section.append(el('small','npgw-player-subtitle',`${first} · ${second}`));
+  const metrics=el('div'),picker=el('select','npgw-compare-picker');picker.setAttribute('aria-label','Categoria o Gilda dello storico');
+  for(const [names,prefix] of [[CATEGORIES,'Categoria'],[GUILDS,'Gilda']])for(const name of names){
+    const option=el('option','',`${prefix}: ${name}`);option.value=(prefix==='Categoria'?'categories':'guilds')+'|'+name;picker.append(option);
+  }
+  const legend=el('div','npgw-compare-legend'),chart=el('div','npgw-chart-svg'),caption=el('p','npgw-chart-note');
+  section.append(metrics,picker,legend,chart,caption);
+  let kind=savedChoice('compare-player-history-metric',['bwa','rank'],'rank');
+  const inactivePlayers=new Set();
   const redraw=()=>{
-    chart.replaceChildren();legend.replaceChildren();const [group,name]=picker.value.split('|');
+    section.dataset.metric=kind;chart.replaceChildren();legend.replaceChildren();caption.textContent='';
+    metrics.replaceChildren(choiceButtons([['bwa','BWA'],['rank','Classifica']],kind,value=>{
+      kind=value;rememberChoice('compare-player-history-metric',value);redraw();
+    },'Metrica dello storico'));
+    const [group,name]=picker.value.split('|'),isRank=kind==='rank';
+    const valueOf=row=>row[group]?.[name]?.[isRank?(group==='guilds'?'paladinRank':'rank'):'bwa'];
     const paths=[first,second].map(player=>snapshot.history?.players?.[player]||[]);
-    const hasData=paths.map(rows=>rows.some(r=>Number.isFinite(r[group]?.[name]?.bwa)));
+    const hasData=paths.map(rows=>rows.some(row=>Number.isFinite(valueOf(row))));
+    const metricName=isRank?'Classifica':'BWA';
     [first,second].forEach((player,idx)=>{
-      const available=hasData[idx];if(!available)activePlayers.delete(player);
-      const button=el('button','npgw-compare-icon-button'+(activePlayers.has(player)?' active':''));button.type='button';button.disabled=!available;
-      button.title=available?`${player} · clicca per ${activePlayers.has(player)?'nascondere':'mostrare'} la curva`:`${player} · BWA non disponibile per ${name}`;
-      button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed',String(activePlayers.has(player)));
-      button.style.setProperty('--line-color',COMPARISON_COLORS[idx]);button.append(comparisonAvatar(player));
-      const label=el('span','npgw-compare-legend-name',player);button.append(label);
-      button.addEventListener('click',()=>{if(!available)return;if(activePlayers.has(player))activePlayers.delete(player);else activePlayers.add(player);redraw();});legend.append(button);
+      const available=hasData[idx],active=available&&!inactivePlayers.has(player);
+      const button=el('button','npgw-compare-icon-button'+(active?' active':''));button.type='button';button.disabled=!available;
+      button.title=available?`${player} · clicca per ${active?'nascondere':'mostrare'} la curva`:`${player} · ${metricName} non disponibile per ${name}`;
+      button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed',String(active));
+      button.style.setProperty('--line-color',COMPARISON_COLORS[idx]);button.append(comparisonAvatar(player),el('span','npgw-compare-legend-name',player));
+      button.addEventListener('click',()=>{if(inactivePlayers.has(player))inactivePlayers.delete(player);else inactivePlayers.add(player);redraw();});legend.append(button);
     });
-    const values=paths.flatMap((rows,idx)=>activePlayers.has(idx?second:first)?rows.map(r=>r[group]?.[name]?.bwa).filter(Number.isFinite):[]);
-    if(!hasData.some(Boolean)){chart.append(el('p','npgw-empty','Nessun giocatore ha ancora BWA disponibile per questa selezione.'));return;}
+    caption.textContent=isRank?'Posizioni relative alla classe di ciascun giocatore; per le Gilde si usa la classifica Paladini. Clicca sulle foto per mostrare o nascondere le curve.'
+      :'Clicca sulle foto per mostrare o nascondere i giocatori. Le icone senza BWA disponibile non sono selezionabili.';
+    const values=paths.flatMap((rows,idx)=>!inactivePlayers.has(idx?second:first)?rows.map(valueOf).filter(Number.isFinite):[]);
+    if(!hasData.some(Boolean)){chart.append(el('p','npgw-empty',isRank?'Nessun giocatore ha ancora una posizione disponibile per questa selezione.':'Nessun giocatore ha ancora BWA disponibile per questa selezione.'));return;}
     if(!values.length){chart.append(el('p','npgw-empty','Attiva un’icona giocatore per visualizzare il grafico.'));return;}
-    const W=Math.min(900,Math.max(280,(document.documentElement.clientWidth||980)-80)),H=250,L=55,R=20,T=20,B=35,matches=snapshot.history.matches.map(x=>x.matchNumber);
-    const minimum=Math.min(...values),maximum=Math.max(...values),range=Math.max(maximum-minimum,.02),min=minimum-range*.08,max=maximum+range*.08;
-    const x=n=>L+(n-matches[0])/Math.max(1,matches.at(-1)-matches[0])*(W-L-R);
-    const y=n=>T+(max-n)/(max-min)*(H-T-B);
-    const graphic=svg('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`Confronto BWA ${name}: ${first} e ${second}`});
-    for(let i=0;i<=4;i++){const yy=T+i/4*(H-T-B),v=max-i/4*(max-min);graphic.append(svg('line',{x1:L,x2:W-R,y1:yy,y2:yy,stroke:'#385067','stroke-dasharray':'3 5'}),svg('text',{x:L-7,y:yy+4,'text-anchor':'end',fill:'#b4c5d9','font-size':13},fmt(v)));}
-    for(let i=0;i<=4;i++){const n=matches[0]+(matches.at(-1)-matches[0])*i/4;graphic.append(svg('text',{x:x(n),y:H-9,'text-anchor':'middle',fill:'#b4c5d9','font-size':13},`#${Math.round(n)}`));}
+    const allMatches=paths.flat().map(row=>row.matchNumber).filter(Number.isFinite);
+    const firstMatch=Math.min(...allMatches),lastMatch=Math.max(...allMatches);
+    const W=Math.min(900,Math.max(280,(document.documentElement.clientWidth||980)-80)),H=250,L=55,R=20,T=20,B=35;
+    const minimum=Math.min(...values),maximum=Math.max(...values),range=Math.max(maximum-minimum,.02);
+    const min=isRank?minimum:minimum-range*.08,max=isRank?maximum:maximum+range*.08;
+    const x=n=>L+(n-firstMatch)/Math.max(1,lastMatch-firstMatch)*(W-L-R);
+    const y=n=>isRank?(min===max?T+(H-T-B)/2:T+(n-min)/(max-min)*(H-T-B)):T+(max-n)/(max-min)*(H-T-B);
+    const graphic=svg('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`Confronto ${metricName} ${name}: ${first} e ${second}`});
+    const ranks=[...new Set(values)].sort((a,b)=>a-b);
+    const ticks=isRank?(ranks.length<=9?ranks:ranks.filter((_,i)=>i===0||i===ranks.length-1||i%Math.ceil((ranks.length-1)/8)===0))
+      :Array.from({length:5},(_,i)=>max-i*(max-min)/4);
+    for(const v of ticks){const yy=y(v);graphic.append(svg('line',{x1:L,x2:W-R,y1:yy,y2:yy,stroke:'#385067','stroke-dasharray':'3 5'}),svg('text',{x:L-7,y:yy+4,'text-anchor':'end',fill:'#b4c5d9','font-size':13},isRank?String(v):fmt(v)));}
+    for(let i=0;i<=4;i++){const n=firstMatch+(lastMatch-firstMatch)*i/4;graphic.append(svg('text',{x:x(n),y:H-9,'text-anchor':'middle',fill:'#b4c5d9','font-size':13},`#${Math.round(n)}`));}
     paths.forEach((rows,idx)=>{
-      const player=idx?second:first,color=COMPARISON_COLORS[idx];if(!activePlayers.has(player))return;let points=[];
+      const player=idx?second:first,color=COMPARISON_COLORS[idx];if(inactivePlayers.has(player))return;let points=[];
       const flush=()=>{if(points.length)graphic.append(svg('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-linecap':'round'}));points=[];};
-      for(const row of rows){const v=row[group]?.[name]?.bwa;if(!Number.isFinite(v)){flush();continue;}points.push([x(row.matchNumber),y(v)]);const dot=svg('circle',{cx:x(row.matchNumber),cy:y(v),r:3,fill:color});dot.append(svg('title',{},`${player} · Partita #${row.matchNumber} · BWA ${fmt(v)}`));graphic.append(dot);}flush();
-    });
-    chart.append(graphic);caption.textContent='Clicca sulle foto per mostrare o nascondere i giocatori. Le icone senza BWA disponibile non sono selezionabili.';
+      for(const row of rows){const v=valueOf(row);if(!Number.isFinite(v)){flush();continue;}points.push([x(row.matchNumber),y(v)]);
+        const dot=svg('circle',{cx:x(row.matchNumber),cy:y(v),r:3,fill:color});dot.append(svg('title',{},`${player} · Partita #${row.matchNumber} · ${metricName} ${isRank?'#'+v:fmt(v)}`));graphic.append(dot);
+      }flush();
+    });chart.append(graphic);
   };
-  picker.addEventListener('change',()=>{activePlayers=new Set([first,second]);redraw();});redraw();return section;
+  picker.addEventListener('change',redraw);redraw();return section;
 }
 /** Confronto affiancato con esattamente due giocatori. */
 export function renderComparisonTile(container,snapshot,firstName,secondName){
@@ -349,8 +376,10 @@ export function renderComparisonTile(container,snapshot,firstName,secondName){
     info.append(tileActionLink('Consulta giocatore','player',p.player));card.append(info);top.append(card);
   }
   container.append(top);
-  const grid=el('div','npgw-grid');grid.append(comparisonSection('Performance per categoria',CATEGORIES,{...a.categories,Viaggiatore:a.viaggiatore},{...b.categories,Viaggiatore:b.viaggiatore},firstName,secondName),comparisonSection('Performance per Gilda',GUILDS,a.guilds,b.guilds,firstName,secondName,true));container.append(grid);
-  const stats=el('section','npgw-panel npgw-compare-section');stats.append(el('h3','','Statistiche cumulative'));
+  container.append(performancePanel('compare-performance-group',group=>group==='categories'
+    ?comparisonSection(null,CATEGORIES,{...a.categories,Viaggiatore:a.viaggiatore},{...b.categories,Viaggiatore:b.viaggiatore},firstName,secondName)
+    :comparisonSection(null,GUILDS,a.guilds,b.guilds,firstName,secondName,true)));
+  const stats=el('section','npgw-panel npgw-compare-section');stats.append(el('h3','','Statistiche'));
   const cumulativeHeading=comparisonStat('',firstName,secondName);
   cumulativeHeading.classList.add('npgw-compare-column-heading');
   stats.append(cumulativeHeading);
@@ -358,7 +387,7 @@ export function renderComparisonTile(container,snapshot,firstName,secondName){
   const pairs=[['Partite',sa.appearances,sb.appearances],['Partecipante',sa.participant,sb.participant],['Panchina',sa.bench,sb.bench],...['1','2','3','4','lower'].map(k=>[k==='lower'?'5° o inferiore':`${k}°`,sa.placements[k],sb.placements[k]]),...CATEGORIES.slice(0,4).map(k=>[`Presenze ${k}`,sa.categories[k],sb.categories[k]]),['GA',sa.equipmentGA,sb.equipmentGA],['Sayans',sa.sayans??0,sb.sayans??0],['Errata Corrige',sa.penaltiesEC,sb.penaltiesEC],['Gilda sbilanciata',sa.unbalancedGuild,sb.unbalancedGuild],...['TS','FFA','MTS'].map(k=>[k,sa.modes[k],sb.modes[k]])];
   for(const [label,x,y] of pairs)stats.append(comparisonStat(label,x??0,y??0));container.append(stats);
   const together=snapshot.relationships?.together?.[firstName]?.[secondName],against=snapshot.relationships?.against?.[firstName]?.[secondName];
-  const head=el('section','npgw-panel');head.append(el('h3','','Incontri diretti'),line('Partite insieme',together??a.relationships?.together?.[secondName]??0),line('Partite contro',against??a.relationships?.against?.[secondName]??0));container.append(head);
+  const head=el('section','npgw-panel');head.append(el('h3','','Incontri diretti'),el('small','npgw-player-subtitle',`${firstName} · ${secondName}`),line('Partite insieme',together??a.relationships?.together?.[secondName]??0),line('Partite contro',against??a.relationships?.against?.[secondName]??0));container.append(head);
   container.append(comparisonTrend(container,snapshot,firstName,secondName));
   container.append(el('p','npgw-footer','BWA mostrati a tre decimali; confronto basato sui valori non arrotondati. Posizioni di classifica diverse per classe non sono confrontate direttamente.'));
 }

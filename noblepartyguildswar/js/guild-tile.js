@@ -1,6 +1,7 @@
 /** Step 18 — Consulta Classifica Gilde. Usa esclusivamente lo snapshot NPGW. */
 import { GUILDS, COLORS, GUILD_IMAGES, MAIN_LEADERS, playerImagePath } from './tiles-config.js';
 import { tileActionLink } from './tiles-navigation.js';
+import { savedChoice, rememberChoice, choiceButtons } from './tile-view-state.js';
 import { paladinColumn } from './guild-paladins.js';
 
 const HOMES = {
@@ -30,7 +31,7 @@ function picture(src, description, className) {
 }
 
 function historyChart(title, history, key, color, rank = false) {
-  const panel = $('section', 'npgw-guild-chart-panel');panel.append($('h3', '', title));
+  const panel = $('div', 'npgw-guild-history-content');if(title)panel.append($('h3', '', title));
   const points = (history || []).filter(item => Number.isFinite(item.matchNumber));
   const available = points.filter(item => item.eligible && Number.isFinite(item[key]));
   if (!available.length) {
@@ -51,7 +52,7 @@ function historyChart(title, history, key, color, rank = false) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `${title}. Andamento dopo ogni partita dal numero ${minX} al ${maxX}.`);
+  svg.setAttribute('aria-label', `${rank?'Classifica':'BWA'}. Andamento dopo ogni partita dal numero ${minX} al ${maxX}.`);
   svg.classList.add('npgw-guild-chart');
   const node = (tag, attrs = {}, content) => {
     const e = document.createElementNS(ns, tag);
@@ -131,10 +132,17 @@ export function renderGuildTile(container, snapshot, guild, { showActions = true
   paladinsGrid.append(paladinColumn(snapshot,guild,'Leader'),paladinColumn(snapshot,guild,'Mercenario'));
   paladins.append(paladinsGrid);container.append(paladins);
 
-  const charts = $('div','npgw-guild-charts');
-  charts.append(historyChart('Andamento BWA',history,'bwa',color));
-  charts.append(historyChart('Andamento posizione in classifica',history,'rank',color,true));
-  container.append(charts);
+  const charts = $('section','npgw-guild-chart-panel npgw-guild-history');charts.append($('h3','','Andamento'));
+  const controls=$('div'),plot=$('div');charts.append(controls,plot);
+  let metric=savedChoice('guild-history-metric',['bwa','rank'],'rank');
+  const redraw=()=>{
+    charts.dataset.metric=metric;
+    controls.replaceChildren(choiceButtons([['bwa','BWA'],['rank','Classifica']],metric,value=>{
+      metric=value;rememberChoice('guild-history-metric',value);redraw();
+    },'Metrica dello storico'));
+    plot.replaceChildren(historyChart(null,history,metric,color,metric==='rank'));
+  };
+  redraw();container.append(charts);
   container.append($('p','npgw-guild-footer','Storico aggiornato dopo ogni partita. Prima dell’accesso alla classifica non vengono disegnati valori fittizi. Il BWA è arrotondato a tre decimali solo nella visualizzazione.'));
 }
 

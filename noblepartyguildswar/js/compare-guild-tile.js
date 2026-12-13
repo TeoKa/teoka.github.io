@@ -1,6 +1,7 @@
 /** Confronto Gilde: Paladini e due andamenti storici, dal medesimo snapshot. */
 import { GUILDS, COLORS, GUILD_IMAGES, MAIN_LEADERS, playerImagePath } from './tiles-config.js';
 import { tileActionLink } from './tiles-navigation.js';
+import { savedChoice, rememberChoice, choiceButtons } from './tile-view-state.js';
 import { comparePaladinColumn, formatBwa } from './guild-paladins.js';
 
 const el=(tag,cls='',label)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(label!==undefined)node.textContent=String(label);return node;};
@@ -75,13 +76,20 @@ export function renderGuildComparisonTile(container,snapshot,first,second){
   pair.append(comparePaladinColumn(snapshot,first,second,'Leader'),comparePaladinColumn(snapshot,first,second,'Mercenario'));
   container.append(pair);
   const panel=el('section','npgw-guild-chart-panel npgw-guild-compare-history');panel.append(el('h3','','Confronto Storico'));
-  const control=el('label','npgw-guild-compare-filter','Visualizza ');
-  const select=el('select');for(const [value,label] of [['bwa','BWA'],['rank','Classifica']]){const option=el('option','',label);option.value=value;select.append(option);}control.append(select);panel.append(control);
+  const controls=el('div');panel.append(controls);
+  let metric=savedChoice('compare-guild-history-metric',['bwa','rank'],'rank');
   const legend=el('div','npgw-guild-compare-legend');for(const guild of [first,second]){
     const item=el('span');item.append(el('span','npgw-guild-compare-swatch'));item.firstChild.style.background=COLORS[guild];item.append(el('span','',guild));legend.append(item);
   }panel.append(legend);
   const graph=el('div','npgw-guild-chart-viewport npgw-guild-compare-plot');panel.append(graph);
-  const redraw=()=>historyGraph(snapshot,first,second,select.value,graph);select.addEventListener('change',redraw);redraw();container.append(panel);
+  const redraw=()=>{
+    panel.dataset.metric=metric;
+    controls.replaceChildren(choiceButtons([['bwa','BWA'],['rank','Classifica']],metric,value=>{
+      metric=value;rememberChoice('compare-guild-history-metric',value);redraw();
+    },'Metrica dello storico'));
+    historyGraph(snapshot,first,second,metric,graph);
+  };
+  redraw();container.append(panel);
   container.append(el('p','npgw-guild-footer','BWA mostrati a tre decimali soltanto nella visualizzazione. I Paladini sono classificati separatamente per classe.'));
 }
 

@@ -155,3 +155,6 @@
 .npgw-embed .npgw-war-ec-table td > .npgw-action-link {
   max-width:100%; margin-inline:auto; justify-content:center;
 }
+
+/* Nascondi le iniziali di riserva quando è presente lo stemma trasparente. */
+.npgw-embed .npgw-war-crest:has(> img) > span { visibility: hidden; }

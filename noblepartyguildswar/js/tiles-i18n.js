@@ -1,6 +1,11 @@
 /** Traduzioni UI delle tile, collegate al selettore IT/EN già presente in main.js.
  * Non traduce mai dati JSON, nomi propri, punteggi o calcoli. */
 const EN = {
+  'Andamento':'Progression','Confronto storico':'Historical comparison','Statistiche':'Statistics',
+  'Categorie o Gilde':'Categories or Guilds','Metrica dello storico':'History metric',
+  'Le presenze sono cumulative: ogni punto mostra il totale fino a quella partita.':'Appearances are cumulative: each point shows the total up to that match.',
+  'Posizioni relative alla classe di ciascun giocatore; per le Gilde si usa la classifica Paladini. Clicca sulle foto per mostrare o nascondere le curve.':'Ranks are relative to each player’s class; Guilds use the Paladin rankings. Click the portraits to show or hide the curves.',
+  'Nessun giocatore ha ancora una posizione disponibile per questa selezione.':'Neither player has an available rank for this selection.',
   'Classifica Gilde':'Guild Ranking',
   'La sua ultima Guerra':'Their latest War',
   'Risultati della Guerra':'War results',
@@ -101,6 +106,7 @@ const EN = {
 };
 
 const PATTERNS = [
+  [/^(.+) · Classifica non disponibile per (.+)$/, '$1 · Ranking unavailable for $2'],
   [/^Consulta la Classifica Provvisoria di (.+)$/, 'View the Provisional Ranking for $1'],
   [/^L \/ k — (.+)$/, 'L / k — $1'],
   [/^Parametri finali L \/ k — (.+)$/, 'Final L / k parameters — $1'],

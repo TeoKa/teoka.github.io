@@ -82,3 +82,19 @@
 .npgw-embed a.npgw-identity-link:focus-visible,
 .npgw-embed a.npgw-guild-ranking-image:focus-visible { outline:3px solid #ffe290;outline-offset:3px; }
 .npgw-metric-name > a.npgw-identity-link { flex:0 0 auto; }
+
+/* Selettori compatti condivisi da profili e confronti Giocatori/Gilde. */
+.npgw-embed .npgw-view-tabs { display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px;min-width:0; }
+.npgw-embed .npgw-view-button { appearance:none;min-height:40px;padding:8px 14px;border:1px solid #66788c;border-radius:9px;background:#1a2532;color:#d4dfeb;font:inherit;font-size:14px;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent; }
+.npgw-embed .npgw-view-button[aria-pressed="true"] { background:#294764;color:#fff;border-color:#bad5ed; }
+.npgw-embed .npgw-view-button[aria-pressed="false"] { background:#1a2532;color:#d4dfeb;border-color:#66788c; }
+.npgw-embed .npgw-view-button:focus-visible { outline:3px solid #ffe290;outline-offset:3px; }
+.npgw-embed .npgw-performance { margin:14px 0;min-width:0; }
+.npgw-embed .npgw-performance-body,.npgw-embed .npgw-performance-table { min-width:0;max-width:100%; }
+.npgw-embed .npgw-guild-history { margin-top:14px; }
+.npgw-embed .npgw-guild-history-content { min-width:0; }
+.npgw-embed .npgw-chart-note { font-size:12px;line-height:1.5; }
+@media(max-width:600px){
+ .npgw-embed .npgw-view-tabs { gap:6px; }
+ .npgw-embed .npgw-view-button { min-height:42px;padding:8px 12px; }
+}
