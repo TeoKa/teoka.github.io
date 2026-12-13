@@ -1,5 +1,6 @@
 /** Navigazione fra tile NPGW, nella stessa pagina oppure fra pagine diverse. */
 const defaults = {
+  'guild-ranking': { target: '#classifica-gilde', page: 'scores.html' },
   category: { target: '#consulta-award', page: 'scores.html' },
   player: { target: '#consulta-giocatore', page: 'scores.html' },
   compare: { target: '#consulta-giocatore', page: 'scores.html' },
@@ -19,6 +20,7 @@ function config(kind) {
 }
 
 function params(kind, player) {
+  if(kind==='guild-ranking')return {};
   return kind === 'compare' ? { first: player,mode:'compare' } :
     kind === 'guild-compare' ? { firstGuild:player,mode:'compare' } :
     kind === 'guild' ? { guild: player } : kind === 'category' ? { award: player } : { player };
@@ -43,6 +45,9 @@ function localHost(kind) {
 export function selectTilePlayer(host, kind, player) {
   // Apri anche la sezione Scores se l’utente l’aveva compressa.
   document.dispatchEvent(new CustomEvent('npgw:reveal-section', { detail: { id: host.id } }));
+  if(kind==='guild-ranking'){
+    host.scrollIntoView({ behavior: 'smooth', block: 'start' });return true;
+  }
   if(host.npgwCompositeController)return host.npgwCompositeController.navigate(kind,player);
   const first = host.querySelector('[data-npgw-select="first"]');
   if (!first || ![...first.options].some(option => option.value === player)) return false;

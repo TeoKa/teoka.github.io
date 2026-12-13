@@ -109,12 +109,18 @@ export function renderGuildTile(container, snapshot, guild, { showActions = true
   const score = $('div');score.append($('span','','BWA GILDA'),$('strong','',detail?.eligible ? fmt(detail.score) : '—'));
   const rankBlock = $('div');rankBlock.append($('span','','CLASSIFICA'),$('strong','',position === null ? '—' : `#${position}`));
   metrics.append(score,rankBlock);header.append(metrics);
-  if (leader) header.append(picture(playerImagePath(leader),`Ritratto ${leader}`,'npgw-guild-leader'));
+  if (leader) {
+    const portrait=tileActionLink('', 'player', leader);
+    portrait.className='npgw-guild-picture npgw-guild-leader';
+    portrait.setAttribute('aria-label',`Consulta giocatore: ${leader}`);
+    const frame=picture(playerImagePath(leader),`Ritratto ${leader}`,'npgw-guild-leader');
+    portrait.append(...frame.childNodes);header.append(portrait);
+  }
   container.append(header);
 
   if(showActions){
     const actions=$('div','npgw-guild-actions');actions.setAttribute('role','navigation');actions.setAttribute('aria-label','Collegamenti della Gilda');
-    if(leader)actions.append(tileActionLink('Consulta Leader Principale','player',leader));
+    actions.append(tileActionLink('Classifica Gilde','guild-ranking'));
     actions.append(tileActionLink('Confronta Gilda','guild-compare',guild));
     const home=$('a','npgw-action-link',`Esplora la dimora ${HOMES[guild]}`);home.href=`https://boxalmatch.com/noblepartyguildswar/${guild.toLowerCase()}`;actions.append(home);
     container.append(actions);

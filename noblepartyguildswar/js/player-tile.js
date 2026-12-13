@@ -1,6 +1,7 @@
 /** NPGW — tile riutilizzabile. Nessuna dipendenza, nessun calcolo BWA nel browser. */
 import { GUILDS, CATEGORIES, COLORS, CATEGORY_COLORS, GUILD_IMAGES, CATEGORY_IMAGES, playerImagePath, COMPARISON_COLORS, MAIN_LEADERS } from './tiles-config.js';
 import { tileActionLink } from './tiles-navigation.js';
+import { warScoresUrl } from './war-story-links.js';
 const ICON_ABBR = { Sketch:'SK', Standard:'ST', Social:'SO', Champions:'CH', Guerre:'GU', Viaggiatore:'VI' };
 function classLabel(p){return MAIN_LEADERS[p.player]?'Leader Principale':p.class;}
 const fmt = value => Number.isFinite(value) ? value.toFixed(3) : '—';
@@ -179,6 +180,24 @@ function firstAppearanceDate(snapshot,name){
   if(parsed.getUTCDate()!==day||parsed.getUTCMonth()!==month-1)return date;
   return new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(parsed);
 }
+/** Ultima partecipazione effettivamente giocata: date del CSV, poi numero partita.
+ * La Panchina non indica una partita giocata. Nessun ricalcolo dei risultati. */
+export function latestPlayerWar(snapshot,playerName){
+  const dateValue=value=>{
+    const match=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value||'');
+    if(!match)return 0;
+    return Date.UTC(Number(match[3]),Number(match[2])-1,Number(match[1]));
+  };
+  let latest=null;
+  for(const war of [...(snapshot.wars?.official||[]),...(snapshot.wars?.sideQuest||[])]){
+    for(const game of war.games||[]){
+      if(!game.players?.some(p=>p.name===playerName&&p.status==='Partecipante'))continue;
+      const date=dateValue(game.date),number=Number(game.matchNumber)||0;
+      if(!latest||date>latest.date||(date===latest.date&&number>latest.number))latest={war,date,number};
+    }
+  }
+  return latest?.war||null;
+}
 export function renderPlayerTile(container, snapshot, playerName){
   container.replaceChildren();container.classList.add('npgw-player-tile');
   const p=snapshot?.players?.[playerName];if(!p){container.append(el('p','npgw-empty','Giocatore non trovato.'));return;}
@@ -199,6 +218,11 @@ export function renderPlayerTile(container, snapshot, playerName){
     link.append(el('span','','Consulta'),identityIcon(guild,true),el('span','',guild));actions.append(link);
   }
   actions.append(deedsLink(p.player));
+  const lastWar=latestPlayerWar(snapshot,p.player);
+  if(lastWar){
+    const jump=el('a','npgw-action-link','La sua ultima Guerra');
+    jump.href=warScoresUrl(lastWar.chapter);actions.append(jump);
+  }
   const overall=el('div','overall');overall.append(el('span','','BWA GUERRE'),el('strong','',p.categories?.Guerre?.eligible?fmt(p.categories.Guerre.rawBwa):'—'),el('small','',`#${rankOf(snapshot.rankings?.categories?.Guerre?.[p.class],playerName).replace('#','')}`));
   if(!p.categories?.Guerre?.eligible)overall.lastChild.textContent='Non classificato';header.append(avatar,title,overall,actions);container.append(header);
   const fav=topKeys(p.statistics?.guilds);

@@ -1,8 +1,9 @@
 /** Traduzioni UI delle tile, collegate al selettore IT/EN già presente in main.js.
  * Non traduce mai dati JSON, nomi propri, punteggi o calcoli. */
 const EN = {
+  'Classifica Gilde':'Guild Ranking',
+  'La sua ultima Guerra':'Their latest War',
   'Risultati della Guerra':'War results',
-  'Consulta la Classifica Provvisoria di questa Categoria':'View the Provisional Ranking for this Category',
   'L — Media della Lega':'L — League average',
   'k — Mediana delle presenze':'k — Median appearances',
   'Storico non disponibile: rigenera lo snapshot con il motore aggiornato.':'History unavailable: regenerate the snapshot with the updated engine.',
@@ -100,6 +101,7 @@ const EN = {
 };
 
 const PATTERNS = [
+  [/^Consulta la Classifica Provvisoria di (.+)$/, 'View the Provisional Ranking for $1'],
   [/^L \/ k — (.+)$/, 'L / k — $1'],
   [/^Parametri finali L \/ k — (.+)$/, 'Final L / k parameters — $1'],
   [/^Guerra già disputata: (.+)\.$/, 'War already played: $1.'],

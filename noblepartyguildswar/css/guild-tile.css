@@ -65,3 +65,5 @@
   .npgw-embed .npgw-paladins-grid,.npgw-embed .npgw-paladins-compare-grid,.npgw-embed .npgw-guild-compare-head {grid-template-columns:1fr;}
   .npgw-embed .npgw-guild-paladins {padding:12px;}
 }
+
+.npgw-embed a.npgw-guild-picture:focus-visible { outline:3px solid #ffe290;outline-offset:3px; }

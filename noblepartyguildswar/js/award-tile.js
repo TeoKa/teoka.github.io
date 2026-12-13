@@ -1,4 +1,5 @@
 /** Classifiche Award NPGW: unica UI per selettore live e istanze statiche. */
+import { tileActionLink } from './tiles-navigation.js';
 import { CATEGORIES, CATEGORY_COLORS, CATEGORY_IMAGES, playerImagePath } from './tiles-config.js';
 
 const AWARDS={
@@ -22,7 +23,9 @@ function awardIcon(name){
 }
 
 function playerWithPortrait(name){
-  const item=el('span','npgw-award-player');
+  const item=name?tileActionLink('', 'player', name):el('span');
+  item.className='npgw-award-player'+(name?' npgw-identity-link':'');
+  if(name)item.setAttribute('aria-label',`Consulta giocatore: ${name}`);
   const portrait=el('span','npgw-award-player-portrait');
   portrait.append(el('span','npgw-award-player-placeholder','♟'));
   if(name){
