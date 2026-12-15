@@ -58,7 +58,8 @@
   text-align: left;
   color: #fff;
 }
-.npgw-embed button,
+/* I controlli dei caroselli ereditano integralmente lo stile comune di main.css. */
+.npgw-embed button:where(:not(.controls button)),
 .npgw-embed select,
 .npgw-embed input {
   width: auto;
@@ -66,8 +67,8 @@
   margin-top: 0;
   font-family: inherit;
 }
-.npgw-embed button { color: inherit; }
-.npgw-embed button:hover { background-color: rgba(255,255,255,.12); }
+.npgw-embed button:where(:not(.controls button)) { color: inherit; }
+.npgw-embed button:where(:not(.controls button)):hover { background-color: rgba(255,255,255,.12); }
 .npgw-embed .npgw-chart-tab.selected { background-color: rgba(255,255,255,.18); }
 .npgw-embed .npgw-chart-tab { border-radius: 10px; }
 .npgw-embed .npgw-action-link { color: #fff; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.25); }
