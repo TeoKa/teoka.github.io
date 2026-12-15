@@ -69,3 +69,19 @@ button.npgw-editor-author:focus-visible { outline:3px solid #e3bc81;outline-offs
 @media(max-width:600px){.npgw-editor-index-list{grid-template-columns:1fr}.npgw-editor-story{padding:14px}.npgw-editor-author img{width:66px;height:66px}}
 .npgw-editor-score-link{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(168,173,180,.55);border-radius:9px;background:#1a1d1b;color:#e3e7e5!important;padding:8px 12px;text-decoration:none!important;font-size:.88rem;font-weight:600;min-height:36px;margin:6px 10px 6px auto;}
 .npgw-editor-score-link:hover{border-color:#107c10;background:#253429;}
+
+/* Indice Racconti/Leggende: stesso carosello episodes del resto del sito. */
+#npgw-story-index .npgw-editor-index-list { display:block;margin:12px 0 18px; }
+.npgw-editor-index-list > .episodes-wrap { width:100%;max-width:100%;min-width:0;overflow:hidden;--rail-bleed:0px; }
+.npgw-editor-index-list .episodes.npgw-editor-story-rail { width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;padding:4px 0 8px;align-items:stretch;--rail-bleed:0px; }
+.npgw-editor-index-list .episodes.npgw-editor-story-rail > .episode {
+  width:min(86%,340px);flex:0 0 min(86%,340px);height:auto;aspect-ratio:auto;
+  min-width:0;box-sizing:border-box;padding:14px;overflow:visible;
+}
+.npgw-editor-open-summary { box-sizing:border-box;max-width:100%;margin:12px 0 20px;padding:13px 15px;border:1px solid rgba(221,184,122,.35);border-radius:10px;background:rgba(221,184,122,.06);color:#e7d6bc;line-height:1.6;overflow-wrap:anywhere; }
+.npgw-editor-open-summary a { color:#f0d2a4;text-decoration:underline;text-underline-offset:3px; }
+.npgw-editor-open-summary a:focus-visible { outline:2px solid #e3bc81;outline-offset:3px; }
+@media(max-width:600px){
+ .npgw-editor-index-list .episodes.npgw-editor-story-rail > .episode { width:min(88%,340px);flex-basis:min(88%,340px);padding:12px; }
+ .npgw-editor-open-summary { padding:11px 12px;font-size:.92rem; }
+}

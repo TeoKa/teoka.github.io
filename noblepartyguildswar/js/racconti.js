@@ -98,36 +98,65 @@ function storyResultLink(story){
   const a=localized('a','npgw-editor-score-link','Risultati della Guerra','War results');
   a.href=scoresJump(story);return a;
 }
-function indexFor(root,stories){
-  const top=make('div','npgw-editor-toolbar');const show=localized('button','','Mostra tutti','Show all'),hide=localized('button','','Nascondi tutti','Hide all');
-  show.type=hide.type='button';top.append(show,hide);root.append(top);
-  const list=make('div','npgw-editor-index-list'),read=make('div','npgw-editor-selected');root.append(list,read);
-  const chosen=new Set();
+function indexFor(root,stories,standardCarousel){
+  const top=make('div','npgw-editor-toolbar');
+  const show=localized('button','','Mostra tutti','Show all'),hide=localized('button','','Nascondi tutti','Hide all');
+  show.type=hide.type='button';top.append(show,hide);
+  const list=make('div','npgw-editor-index-list'),read=make('div','npgw-editor-selected');
+  const summary=make('p','npgw-editor-open-summary');summary.setAttribute('role','status');summary.setAttribute('aria-live','polite');summary.setAttribute('aria-atomic','true');
+  root.append(top,list,summary,read);
+  const chosen=new Set(),entries=new Map(),opened=new Map();
   const initiallySelected=stories.find(s=>requestedStory?s.id===requestedStory:requestedChapter&&s.type==='guerra'&&s.chapter===requestedChapter);
   if(initiallySelected)chosen.add(initiallySelected.id);
-  const render=()=>{
-    list.replaceChildren();read.replaceChildren();
+  const renderSelection=()=>{
     for(const story of stories){
-      const row=make('div','npgw-editor-entry'+(chosen.has(story.id)?' selected':''));
-      const label=make('label','npgw-editor-entry-label');
-      const input=document.createElement('input');input.type='checkbox';input.checked=chosen.has(story.id);
-      input.addEventListener('change',()=>{input.checked?chosen.add(story.id):chosen.delete(story.id);render();});
-      label.append(input);
-      const marker=make('span','npgw-editor-entry-marker',chosen.has(story.id)?'✓':'+');
-      marker.setAttribute('aria-hidden','true');
-      const copy=make('span','npgw-editor-entry-copy');
-      copy.append(make('strong','',story.title),make('small','',`${story.date||'—'} · ${story.type==='guerra'?'Guerra':'Intermezzo'}`));
-      label.append(marker,copy);row.append(label);
-      if(story.videos?.length){const buttons=make('div','npgw-editor-videos');story.videos.forEach(v=>{const link=make('a','npgw-editor-video','▶ '+v.nome);link.href=v.url;link.target='_blank';link.rel='noopener noreferrer';buttons.append(link);});row.append(buttons);}
-      if(story.type==='guerra')row.append(storyResultLink(story));
-      list.append(row);
+      const active=chosen.has(story.id),entry=entries.get(story.id);
+      entry.row.classList.toggle('selected',active);entry.input.checked=active;entry.marker.textContent=active?'✓':'+';
+      if(!active&&opened.has(story.id)){opened.get(story.id).remove();opened.delete(story.id);}
     }
-    for(const story of stories)if(chosen.has(story.id))read.append(storyCard(story));
+    let previous=null;
+    for(const story of stories)if(chosen.has(story.id)){
+      let card=opened.get(story.id);
+      if(!card){card=storyCard(story);opened.set(story.id,card);}
+      const next=previous?previous.nextSibling:read.firstChild;
+      if(next!==card)read.insertBefore(card,next);
+      previous=card;
+    }
+    summary.replaceChildren();
+    if(!chosen.size)summary.append(localized('span','','Nessun racconto aperto. Usa + per scegliere cosa leggere.','No stories open. Use + to choose what to read.'));
+    else{
+      summary.append(localized('strong','',`Racconti aperti (${chosen.size}): `,`Open stories (${chosen.size}): `));
+      let index=0;
+      for(const story of stories)if(chosen.has(story.id)){
+        if(index++)summary.append(document.createTextNode(', '));
+        const jump=make('a','',story.title);jump.href='#'+opened.get(story.id).id;
+        summary.append(jump);
+      }
+    }
     initializeOriginalCarousels();
   };
-  show.onclick=()=>{stories.forEach(s=>chosen.add(s.id));render();};hide.onclick=()=>{chosen.clear();render();};render();
+  const rows=stories.map(story=>{
+    const row=make('div','npgw-editor-entry');
+    const label=make('label','npgw-editor-entry-label');
+    const input=document.createElement('input');input.type='checkbox';input.checked=chosen.has(story.id);
+    input.addEventListener('change',()=>{input.checked?chosen.add(story.id):chosen.delete(story.id);renderSelection();});
+    const marker=make('span','npgw-editor-entry-marker',chosen.has(story.id)?'✓':'+');marker.setAttribute('aria-hidden','true');
+    const copy=make('span','npgw-editor-entry-copy');
+    copy.append(make('strong','',story.title),localized('small','',`${story.date||'—'} · ${story.type==='guerra'?'Guerra':'Intermezzo'}`,`${story.date||'—'} · ${story.type==='guerra'?'War':'Interlude'}`));
+    label.append(input,marker,copy);row.append(label);
+    if(story.videos?.length){const buttons=make('div','npgw-editor-videos');story.videos.forEach(v=>{const link=make('a','npgw-editor-video','▶ '+v.nome);link.href=v.url;link.target='_blank';link.rel='noopener noreferrer';buttons.append(link);});row.append(buttons);}
+    if(story.type==='guerra')row.append(storyResultLink(story));
+    entries.set(story.id,{row,input,marker});return row;
+  });
+  // Adattatore condiviso: frecce, pallini e scorrimento restano quelli di main.js.
+  const rail=standardCarousel(rows,phrase('Scegli un racconto','Choose a story'));
+  rail.classList.add('npgw-editor-story-rail');list.append(rail);
+  show.onclick=()=>{stories.forEach(s=>chosen.add(s.id));renderSelection();};
+  hide.onclick=()=>{chosen.clear();renderSelection();};renderSelection();
   if(initiallySelected)requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    const target=read.querySelector('.npgw-editor-story');target?.scrollIntoView({block:'start'});
+    const entry=entries.get(initiallySelected.id)?.row;
+    if(entry)rail.scrollLeft=entry.offsetLeft-(rail.clientWidth-entry.offsetWidth)/2;
+    read.querySelector('.npgw-editor-story')?.scrollIntoView({block:'start'});
   }));
 }
 async function mountStories(root){
@@ -147,10 +176,13 @@ async function mountStories(root){
     showProblems(root,data.diagnostics);return;
   }
   document.querySelectorAll(root.dataset.legacyTarget).forEach(old=>{old.hidden=true;});
+  let standardCarousel;
+  try{({standardCarousel}=await import('./standard-carousel.js'));}
+  catch(error){root.append(msg('Impossibile caricare la lista dei racconti.','Cannot load the story list.'));console.error(error);return;}
   if(scope==='chronicles'){
     const noble=make('div','npgw-editor-author npgw-editor-chronicles-author');
     const face=new Image();face.src='img/faces/noble.png';face.alt='';face.onerror=()=>face.replaceWith(make('span','npgw-editor-face-missing','♟'));
-    noble.append(face,make('strong','', 'Noble'));root.append(noble);indexFor(root,stories);
+    noble.append(face,make('strong','', 'Noble'));root.append(noble);indexFor(root,stories,standardCarousel);
   }else{
     const authors=[...new Set(stories.map(s=>s.author))].sort((a,b)=>a.localeCompare(b,'it'));
     const heading=localized('h2','npgw-editor-select-author','Scegli un autore','Choose an author');
@@ -165,7 +197,7 @@ async function mountStories(root){
         b.setAttribute('aria-pressed',String(active));
       });
       selected.replaceChildren();
-      if(author)indexFor(selected,stories.filter(s=>s.author===author));
+      if(author)indexFor(selected,stories.filter(s=>s.author===author),standardCarousel);
       else selected.append(localized('p','npgw-editor-author-hint','Seleziona una foto per visualizzare la Lista dei racconti di quell’autore.','Select an author portrait to see their story list.'));
     };
     for(const name of authors){const b=make('button','npgw-editor-author');b.type='button';b.dataset.author=name;
